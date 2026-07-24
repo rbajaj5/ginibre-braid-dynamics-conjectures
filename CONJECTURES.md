@@ -79,6 +79,100 @@ numerical regression gives level-two Euclidean distance `sqrt(2)`.
 observable. This proposition does not assert that it is a complete braid or
 knot invariant.
 
+## T4. The Modular Shadow of B3
+
+Define
+
+```text
+rho_-1(sigma_1) = [[1, 1], [0, 1]]
+rho_-1(sigma_2) = [[1, 0], [-1, 1]].
+```
+
+These matrices lie in `SL(2,Z)` and satisfy the braid relation. Moreover,
+
+```text
+rho_-1((sigma_1 sigma_2)^3) = -I.
+```
+
+Projectivizing gives the classical quotient
+
+```text
+B3 / center(B3) is isomorphic to PSL(2,Z).
+```
+
+**Status:** `standard_theorem`, with the defining matrix identities proved
+directly in `proofs/README.md`.
+
+## T5. Closed Three-Braid Determinant Is a Modular Trace
+
+Let `beta` be a B3 word whose standard closure is a knot `K`. Then
+
+```text
+det(K) = |Delta_K(-1)|
+       = |det(I - rho_-1(beta))|
+       = |2 - trace(rho_-1(beta))|.
+```
+
+The first equality is the definition of knot determinant, the second is the
+classical reduced Burau-Alexander formula at `t=-1`, and the third follows
+from `det(M)=1` for `M` in `SL(2,Z)`.
+
+**Status:** `standard_theorem` plus an exact two-line determinant calculation.
+
+**Scope warning:** For a multi-component closure the same matrix expression is
+retained only as an arithmetic shadow; it is not labelled a knot determinant.
+
+## T6. Parity of the Three-Braid Knot Determinant
+
+If the closure of a B3 word is a knot, then
+
+```text
+|2 - trace(rho_-1(beta))|
+```
+
+is odd. Modulo two, the Burau generators realize the adjacent transpositions
+inside `SL(2,F_2)`, which is isomorphic to `S3`. A one-component three-braid
+closure has a three-cycle permutation, and the corresponding order-three
+matrix has trace one in `F_2`.
+
+**Status:** `proved_exact`; it is also a special case of the classical fact
+that every knot determinant is odd.
+
+## T7. Trace Recurrence for Repeated Braid Packets
+
+For `M = rho_-1(beta)` with trace `r`, put `u_n = trace(M^n)`. Then
+
+```text
+u_0 = 2
+u_1 = r
+u_(n+1) = r u_n - u_(n-1).
+```
+
+This is Cayley-Hamilton for a determinant-one matrix. Whenever the closure of
+`beta^n` is a knot, its determinant is `|2-u_n|`. For `|r|>2`, the associated
+eigenvalues are reciprocal real quadratic units.
+
+**Status:** `proved_exact`.
+
+## T8. Two-Bridge Arithmetic Does Not Identify All Prime Knots
+
+For a nontrivial two-bridge knot `K(p,q)`, the double branched cover is the
+lens space `L(p,q)`. Consequently,
+
+```text
+det(K(p,q)) = |H_1(L(p,q); Z)| = p.
+```
+
+Schubert's theorem says every nontrivial two-bridge knot is prime. However,
+prime knot and prime integer determinant are different notions: determinant
+is multiplicative under connected sum, and nontrivial determinant-one knots
+exist. Thus a composite knot can have prime determinant.
+
+**Status:** `standard_theorem`.
+
+**Scope warning:** A prime value of `|2-trace(rho_-1(beta))|` is an arithmetic
+feature, not a primality certificate for the closed knot.
+
 ## C1. Overlap-Conditioned Local Crossing Law
 
 For stationary complex or elliptic Ginibre matrix OU dynamics, local projected
@@ -233,6 +327,36 @@ minimal word length.
 
 **Falsifier:** Dependence remains long-range at every proposed block scale, or
 no controlled additive decomposition exists.
+
+## C14. Modular-Trace Law Separates Local Driver Ensembles
+
+After matching reliable B3 words by reduced length, exponent sum, and closure
+component count, the distribution of
+
+```text
+trace(rho_-1(beta))
+```
+
+still differs between matrix Ginibre, locally perturbed GOE/GUE, and direct
+random-word sources.
+
+**Proposed route:** Treat modular trace and its reductions modulo small primes
+as preregistered arithmetic observables, then compare held-out source laws.
+
+**Falsifier:** All trace and congruence discrepancies vanish after the declared
+matching.
+
+## C15. Arithmetic Bias Within Validated Prime-Knot Closures
+
+Among independently validated prime-knot closures, Ginibre-derived B3 sources
+show a non-null distribution of odd determinant shadows and modular conjugacy
+classes after matching reduced length and exponent sum.
+
+**Scope:** Prime-knot status must come from topology validation, not from a
+prime determinant or a modular trace value.
+
+**Falsifier:** The arithmetic distribution agrees with the matched word-null
+model, or any apparent effect is explained by length and component filtering.
 
 ## Continuous-Object Note
 

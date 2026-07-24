@@ -1,6 +1,6 @@
 # Finite Check Results
 
-Generated: `2026-07-24T21:18:59.480981+00:00`
+Generated: `2026-07-24T21:35:24.891037+00:00`
 
 All requested bounded checks passed.
 
@@ -11,6 +11,13 @@ All requested bounded checks passed.
 | L6 | `proved_bounded` | 8 | 87381 |
 | T1-regression | `verified_bounded_numeric` | 6 | 5461 |
 | T3-regression | `verified_bounded_numeric` | 4 | 2 |
+| T4-T7 | `proved_bounded` | 8 | 87381 |
+
+## Modular-Arithmetic Regression
+
+- One-component closures checked for odd determinant shadow: `46376`.
+- Exact trace-recurrence comparisons: `611667`.
+- Known determinant fixtures: `unknot=1`, `trefoil_T_3_2=3`, `figure_eight=5`, `torus_8_19_T_3_4=3`.
 
 ## Interpretation
 

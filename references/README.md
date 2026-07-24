@@ -106,6 +106,30 @@ These references establish that KZ flat connections, infinitesimal braid
 relations, and Chen iterated integrals are classical machinery. The open
 question here is their stochastic law under Ginibre matrix dynamics.
 
+## Burau Arithmetic, Modular B3, and Prime Knots
+
+- Joan S. Birman and Tara E. Brendle, "Braids: A Survey," in *Handbook
+  of Knot Theory* (2005), 19-103.
+  https://www.math.columbia.edu/~jb/Handbook-21.pdf
+- Hugh R. Morton, "The multivariable Alexander polynomial for a closed
+  braid," *Contemporary Mathematics* 233 (1999), 167-172.
+  https://arxiv.org/abs/math/9803138
+- Horst Schubert, "Knoten mit zwei Bruecken," *Mathematische Zeitschrift*
+  65 (1956), 133-170.
+  https://doi.org/10.1007/BF01473875
+- Richard E. Goodrick, "Two bridge knots are alternating knots," *Pacific
+  Journal of Mathematics* 40 (1972), 561-564.
+  https://msp.org/pjm/1972/40-3/pjm-v40-n3-p06-s.pdf
+- Stefan Friedl and Taehee Kim, "Thurston norm, fibered manifolds and twisted
+  Alexander polynomials," *Topology* 45 (2006), 929-953.
+  https://arxiv.org/abs/math/0505594
+
+The Burau-Alexander formula makes `|2-tr(rho_-1(beta))|` the determinant
+of a knot closure of a three-braid. Schubert's theorem supplies a separate
+geometric statement: nontrivial two-bridge knots are prime. The existence of
+nontrivial Alexander-one knots prevents determinant primality from becoming a
+general prime-knot test.
+
 ## Pardon Methodological Analogy
 
 - John Pardon, "Central limit theorems for random polygons in an arbitrary

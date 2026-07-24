@@ -6,6 +6,11 @@
 | T1 | Discriminant winding equals braid exponent sum | `proved_exact` | Generator calculation plus homomorphism property |
 | T2 | Conjugation-invariant path law gives mirror-symmetric braid law | `proved_exact` | Pushforward of path-law symmetry under equivariant extraction |
 | T3 | Level-two pair-log signature detects canonical packet order | `proved_exact` | Chen concatenation; bounded numerical regression |
+| T4 | B3 has the displayed `SL(2,Z)` modular shadow | `standard_theorem` | Generator matrices and full twist checked exactly |
+| T5 | B3 knot determinant equals `|2-trace(rho_-1(beta))|` | `standard_theorem` | Reduced Burau-Alexander formula plus `det(I-M)=2-tr(M)` |
+| T6 | One-component B3 closures have odd determinant shadow | `proved_exact` | Reduction modulo two and `SL(2,F_2)=S3` |
+| T7 | Traces of repeated braid packets obey a second-order recurrence | `proved_exact` | Cayley-Hamilton |
+| T8 | Two-bridge knots are prime and have determinant equal to the Schubert numerator | `standard_theorem` | Schubert classification and double branched cover |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -25,7 +30,10 @@
 | C11 | Degree-two holonomy predicts interleaving | `open` | Canonical order fixture passes; corpus prediction is untested |
 | C12 | Discriminant-stratum packetization | `open` | Requires time-refined paths and overlap data |
 | C13 | Local-dependence CLT for additive holonomy shadows | `open` | Pardon-style architecture only; no mixing proof |
+| C14 | Modular-trace law separates local driver ensembles | `open` | Exact observable; no held-out source comparison |
+| C15 | Arithmetic bias within validated prime-knot closures | `open` | Requires independent prime-knot validation |
 
 The automated checker proves only its explicitly discrete statements and
-numerically verifies the canonical T1 and T3 fixtures. It does not prove
-C1-C13 or a new Ginibre asymptotic theorem.
+numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
+the exact integer arithmetic behind T4-T7. It does not prove C1-C15 or a new
+Ginibre asymptotic theorem.

@@ -9,6 +9,16 @@ from itertools import product
 
 ALPHABET = (-2, -1, 1, 2)
 PAIR_CHANNELS = ((0, 1), (0, 2), (1, 2))
+Matrix2 = tuple[tuple[int, int], tuple[int, int]]
+IDENTITY_MATRIX_2: Matrix2 = ((1, 0), (0, 1))
+
+# Reduced Burau representation of B3 specialized at t = -1.
+BURAU_MINUS_ONE: dict[int, Matrix2] = {
+    1: ((1, 1), (0, 1)),
+    -1: ((1, -1), (0, 1)),
+    2: ((1, 0), (-1, 1)),
+    -2: ((1, 0), (1, 1)),
+}
 
 
 def validate_word(word: Sequence[int]) -> None:
@@ -130,6 +140,76 @@ def braid_inverse(word: Sequence[int]) -> tuple[int, ...]:
 def swap_generators(word: Sequence[int]) -> tuple[int, ...]:
     validate_word(word)
     return tuple((1 if x > 0 else -1) * (3 - abs(x)) for x in word)
+
+
+def matrix2_multiply(left: Matrix2, right: Matrix2) -> Matrix2:
+    """Multiply two 2x2 integer matrices."""
+    return (
+        (
+            left[0][0] * right[0][0] + left[0][1] * right[1][0],
+            left[0][0] * right[0][1] + left[0][1] * right[1][1],
+        ),
+        (
+            left[1][0] * right[0][0] + left[1][1] * right[1][0],
+            left[1][0] * right[0][1] + left[1][1] * right[1][1],
+        ),
+    )
+
+
+def matrix2_power(matrix: Matrix2, exponent: int) -> Matrix2:
+    """Raise a 2x2 integer matrix to a nonnegative integer power."""
+    if exponent < 0:
+        raise ValueError("exponent must be nonnegative")
+    result = IDENTITY_MATRIX_2
+    factor = matrix
+    remaining = exponent
+    while remaining:
+        if remaining & 1:
+            result = matrix2_multiply(result, factor)
+        factor = matrix2_multiply(factor, factor)
+        remaining >>= 1
+    return result
+
+
+def matrix2_trace(matrix: Matrix2) -> int:
+    return matrix[0][0] + matrix[1][1]
+
+
+def matrix2_determinant(matrix: Matrix2) -> int:
+    return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
+
+
+def reduced_burau_minus_one(word: Sequence[int]) -> Matrix2:
+    """Evaluate the reduced B3 Burau representation at t = -1."""
+    validate_word(word)
+    result = IDENTITY_MATRIX_2
+    for letter in word:
+        result = matrix2_multiply(result, BURAU_MINUS_ONE[letter])
+    return result
+
+
+def three_braid_determinant_shadow(word: Sequence[int]) -> int:
+    """Return |det(I-rho_-1(word))| = |2-tr(rho_-1(word))|.
+
+    When the standard closure of the B3 word is a knot, the Burau-Alexander
+    formula identifies this integer with the knot determinant. For a
+    multi-component closure it remains an arithmetic shadow and is not labelled
+    as a knot determinant.
+    """
+    matrix = reduced_burau_minus_one(word)
+    return abs(2 - matrix2_trace(matrix))
+
+
+def sl2_trace_power_sequence(trace: int, max_exponent: int) -> tuple[int, ...]:
+    """Return tr(M^n), 0 <= n <= max_exponent, for det(M)=1."""
+    if max_exponent < 0:
+        raise ValueError("max_exponent must be nonnegative")
+    if max_exponent == 0:
+        return (2,)
+    values = [2, trace]
+    for _ in range(1, max_exponent):
+        values.append(trace * values[-1] - values[-2])
+    return tuple(values)
 
 
 def point_discriminant(points: Sequence[complex]) -> complex:

@@ -1,6 +1,9 @@
 # External Proof Review
 
-Requested reviewer: Ben Burns.
+Formalization supervisor designated by the repository owner: Ben Burns.
+
+This records an intended supervisory role. It does not imply that Ben has
+reviewed, approved, or endorsed any current statement.
 
 The repository owner should invite the reviewer through GitHub using the
 privately supplied email address. The address is intentionally not stored here.
@@ -21,6 +24,11 @@ privately supplied email address. The address is intentionally not stored here.
 8. Check that gap and overlap normalization in C3 is fixed before comparison.
 9. Flag every place where a bounded computation could be mistaken for a general
    proof.
+10. Verify the reduced-Burau convention and T5's specialization at `t=-1`.
+11. Check the modulo-two proof of the odd determinant shadow in T6.
+12. Confirm that no prime determinant is treated as a prime-knot certificate.
+13. Select a proof assistant and review the dependency order in
+    `FORMALIZATION_BLUEPRINT.md`.
 
 ## Suggested Review Output
 

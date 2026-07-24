@@ -73,6 +73,10 @@ promoted to asymptotic theorems.
 - [GINIBRE_MODEL_BOUNDARY.md](GINIBRE_MODEL_BOUNDARY.md): precise model distinctions.
 - [CONTINUOUS_BRAID_GENERATOR_AND_MONODROMY.md](CONTINUOUS_BRAID_GENERATOR_AND_MONODROMY.md):
   diffusion generators, deck laws, KZ holonomy, and new conjectures.
+- [NUMBER_THEORY_AND_PRIME_KNOTS.md](NUMBER_THEORY_AND_PRIME_KNOTS.md):
+  the B3 modular representation, determinant traces, and prime-knot cautions.
+- [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
+  proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
 - [conjectures.csv](conjectures.csv): machine-readable conjecture registry.
 - [PROOF_STATUS.md](PROOF_STATUS.md): proof and evidence ledger.
@@ -114,6 +118,12 @@ with three precise objects: a configuration-space diffusion generator, its
 lift to a cover with braid-group deck labels, and KZ/Chen holonomy. A bounded
 fixture verifies that second-level pair-log iterated integrals distinguish two
 ordered pure-braid packets whose first-level pair winding agrees.
+
+The arithmetic branch adds a second exact shadow. The reduced Burau
+representation at `t=-1` maps B3 into `SL(2,Z)`. For a knot closure, its
+determinant is `|2-trace(M)|`; powers of a braid packet therefore obey an exact
+Cayley-Hamilton trace recurrence. This is a useful number-theoretic observable,
+but a prime determinant is not a proof that the closure is a prime knot.
 
 ## Research Discipline
 

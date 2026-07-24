@@ -17,19 +17,29 @@ sys.path.insert(0, str(ROOT))
 
 from src.braid_stats import (  # noqa: E402
     ALPHABET,
+    BURAU_MINUS_ONE,
+    IDENTITY_MATRIX_2,
     all_words,
     artin_word_point_path,
+    closure_component_count,
     discriminant_winding,
     dominant_generator_fraction,
     exponent_sums,
     free_reduce,
     generator_balance,
     induced_permutation,
+    matrix2_determinant,
+    matrix2_multiply,
+    matrix2_power,
+    matrix2_trace,
     mirror,
     motif_count,
     pair_switch_count,
+    reduced_burau_minus_one,
     signature_level_two_distance,
+    sl2_trace_power_sequence,
     swap_generators,
+    three_braid_determinant_shadow,
     truncated_pair_log_signature,
 )
 
@@ -184,6 +194,61 @@ def check_pair_log_order_fixture() -> dict[str, object]:
     }
 
 
+def check_burau_arithmetic(max_length: int) -> dict[str, object]:
+    sigma1 = BURAU_MINUS_ONE[1]
+    sigma2 = BURAU_MINUS_ONE[2]
+    assert matrix2_determinant(sigma1) == 1
+    assert matrix2_determinant(sigma2) == 1
+    assert reduced_burau_minus_one((1, 2, 1)) == reduced_burau_minus_one((2, 1, 2))
+    assert matrix2_multiply(sigma1, BURAU_MINUS_ONE[-1]) == IDENTITY_MATRIX_2
+    assert matrix2_multiply(sigma2, BURAU_MINUS_ONE[-2]) == IDENTITY_MATRIX_2
+    assert reduced_burau_minus_one((1, 2) * 3) == ((-1, 0), (0, -1))
+
+    checked_words = 0
+    knot_closures = 0
+    recurrence_comparisons = 0
+    for length in range(max_length + 1):
+        for word in all_words(length):
+            checked_words += 1
+            matrix = reduced_burau_minus_one(word)
+            assert matrix2_determinant(matrix) == 1
+            if closure_component_count(word) == 1:
+                knot_closures += 1
+                assert three_braid_determinant_shadow(word) % 2 == 1
+
+            recurrence = sl2_trace_power_sequence(matrix2_trace(matrix), 6)
+            for exponent, expected_trace in enumerate(recurrence):
+                assert matrix2_trace(matrix2_power(matrix, exponent)) == expected_trace
+                recurrence_comparisons += 1
+
+    fixtures = {
+        "unknot": ((1, 2), 1),
+        "trefoil_T_3_2": ((1, 2, 1, 2), 3),
+        "figure_eight": ((1, -2, 1, -2), 5),
+        "torus_8_19_T_3_4": ((1, 2) * 4, 3),
+    }
+    for word, expected in fixtures.values():
+        assert closure_component_count(word) == 1
+        assert three_braid_determinant_shadow(word) == expected
+
+    return {
+        "claim_id": "T4-T7",
+        "status": "proved_bounded",
+        "max_word_length": max_length,
+        "checked_words": checked_words,
+        "knot_closures_checked": knot_closures,
+        "trace_recurrence_comparisons": recurrence_comparisons,
+        "known_knot_fixtures": {
+            name: expected for name, (_, expected) in fixtures.items()
+        },
+        "statement": (
+            "The t=-1 reduced Burau matrices lie in SL(2,Z), obey the B3 "
+            "relation, send the full twist to -I, give odd determinant shadows "
+            "for knot closures, and obey the Cayley-Hamilton trace recurrence."
+        ),
+    }
+
+
 def render_markdown(payload: dict[str, object]) -> str:
     lines = [
         "# Finite Check Results",
@@ -201,8 +266,30 @@ def render_markdown(payload: dict[str, object]) -> str:
         lines.append(
             f"| {claim['claim_id']} | `{claim['status']}` | {bound} | {instances} |"
         )
+    arithmetic = next(
+        claim for claim in payload["claims"] if claim["claim_id"] == "T4-T7"
+    )
     lines.extend(
         [
+            "",
+            "## Modular-Arithmetic Regression",
+            "",
+            (
+                f"- One-component closures checked for odd determinant shadow: "
+                f"`{arithmetic['knot_closures_checked']}`."
+            ),
+            (
+                f"- Exact trace-recurrence comparisons: "
+                f"`{arithmetic['trace_recurrence_comparisons']}`."
+            ),
+            (
+                "- Known determinant fixtures: "
+                + ", ".join(
+                    f"`{name}={value}`"
+                    for name, value in arithmetic["known_knot_fixtures"].items()
+                )
+                + "."
+            ),
             "",
             "## Interpretation",
             "",
@@ -234,6 +321,7 @@ def main() -> int:
             check_motif_expectations(args.max_word_length),
             check_discriminant_winding(min(args.max_word_length, 6)),
             check_pair_log_order_fixture(),
+            check_burau_arithmetic(args.max_word_length),
         ],
         "asymptotic_conjectures_proved": [],
     }

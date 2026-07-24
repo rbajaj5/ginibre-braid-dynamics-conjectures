@@ -174,9 +174,105 @@ application is not claimed as a literature-new theorem. It does not establish
 that the unquotiented tensor signature is a homotopy invariant or a complete
 braid invariant.
 
+## T4. The B3 Modular Representation
+
+Let
+
+```text
+A = [[1,1],[0,1]], B = [[1,0],[-1,1]].
+```
+
+Direct multiplication gives
+
+```text
+ABA = [[0,1],[-1,0]] = BAB.
+```
+
+Thus the Artin relation defines a homomorphism `rho_-1:B3->SL(2,Z)`.
+Both determinants are one, the displayed inverse matrices in the code are
+exact, and
+
+```text
+(AB)^3 = -I.
+```
+
+The final identity records how the central full twist is seen before passing
+to `PSL(2,Z)`.
+
+## T5. Closed Three-Braid Determinant
+
+The reduced Burau-Alexander formula for an `n`-braid is
+
+```text
+Delta_cl(beta)(t)
+  = det(rho_bar(beta)-I)/(1+t+...+t^(n-1))
+```
+
+up to multiplication by an Alexander unit. At `n=3,t=-1`, the denominator is
+one. Taking absolute values removes the unit ambiguity. For
+`M=rho_-1(beta)` in `SL(2,Z)`,
+
+```text
+det(I-M)
+  = (1-m11)(1-m22)-m12*m21
+  = 1-(m11+m22)+(m11*m22-m12*m21)
+  = 2-tr(M).
+```
+
+Therefore a knot closure has determinant `|2-tr(M)|`.
+
+## T6. Oddness from the Closure Permutation
+
+Modulo two,
+
+```text
+A = [[1,1],[0,1]], B = [[1,0],[1,1]]
+```
+
+are involutions satisfying the braid relation. They generate all six elements
+of `SL(2,F_2)`, giving its standard isomorphism with `S3`. The permutation of a
+three-braid closure is obtained from the same adjacent-transposition word.
+
+A one-component closure has a three-cycle. The two order-three matrices in
+`SL(2,F_2)` have trace one. Hence
+
+```text
+2-tr(rho_-1(beta)) = 1 mod 2.
+```
+
+Its absolute value is odd.
+
+## T7. Trace Recurrence
+
+For `M` in `SL(2,Z)` with trace `r`, Cayley-Hamilton is
+
+```text
+M^2-rM+I=0.
+```
+
+Multiply by `M^(n-1)` and take traces:
+
+```text
+tr(M^(n+1)) = r*tr(M^n)-tr(M^(n-1)).
+```
+
+The initial values are `tr(I)=2` and `tr(M)=r`. This proves the stated
+recurrence for every nonnegative exponent.
+
+## T8. Prime-Knot Boundary
+
+The two-fold branched cover of `K(p,q)` is `L(p,q)`, whose first integral
+homology has order `p`. The standard branched-cover interpretation of knot
+determinant gives `det(K(p,q))=p`. Schubert's bridge-number theorem proves
+that every nontrivial two-bridge knot is prime.
+
+This does not make determinant a primality test. Alexander polynomials, and
+therefore determinants, multiply under connected sum. If `J` is a nontrivial
+Alexander-one knot, then `J#3_1` is composite and has determinant three.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
-It is not a substitute for the arguments above and does not prove C1-C13.
+It is not a substitute for the arguments above and does not prove C1-C15.
