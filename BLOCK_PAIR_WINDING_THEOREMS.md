@@ -155,7 +155,7 @@ a useful proxy for activity and an exact abelian shadow, but it cannot replace
 noncommutative braid or monodromy data. The level-two pair-log calculation in
 T3 detects precisely this fixture's missing order.
 
-## 4. A Deterministic No-Winding Threshold
+## 4. A Deterministic Trivial-Braid Threshold
 
 Let
 
@@ -187,8 +187,8 @@ If
 2r < g_min,
 ```
 
-then every labelled pair winding of the eigenvalue loop of
-`Lambda_3 + epsilon C(t)` is zero.
+then the eigenvalue loop of `Lambda_3 + epsilon C(t)` represents the identity
+braid.
 
 ### Proof
 
@@ -211,24 +211,32 @@ For every pair,
                                           < |lambda_i-lambda_j|.
 ```
 
-The relative path `mu_i-mu_j` remains in a disk that excludes zero. Because
-the endpoints return to `lambda_i-lambda_j`, this loop is null-homotopic in
-`C minus {0}` and has winding zero.
+More strongly, the labelled configuration path remains in
 
-Consequently, nonzero active pair winding requires
+```text
+D_1 x D_2 x D_3,
+```
+
+which is contractible and lies entirely inside ordered configuration space
+because the disks are disjoint. The complete configuration loop is therefore
+null-homotopic. Its pure braid is the identity. The relative path
+`mu_i-mu_j` is consequently null-homotopic in `C minus {0}` and has winding
+zero as a corollary.
+
+Consequently, any nontrivial active braid requires
 
 ```text
 2 epsilon sup_t ||C(t)||_2 >= g_min.
 ```
 
-This is a necessary amplitude condition, not a sufficient condition for
-braiding. It also supplies a dimensionless control parameter
+This is a necessary amplitude condition, not a sufficient condition for a
+nontrivial braid. It also supplies a dimensionless control parameter
 
 ```text
 kappa = 2 epsilon sup_t ||C(t)||_2 / g_min.
 ```
 
-All local winding is forbidden for `kappa < 1`.
+Every local braid and finite-quotient output is trivial for `kappa < 1`.
 
 ## 5. Weak Coupling and the Exact Schur Complement
 
@@ -302,7 +310,7 @@ read.
 2. Pair winding is an efficient exact proxy for pure-braid abelianization.
 3. Pair winding cannot detect packet order, even when all pair coordinates are
    retained.
-4. The normalized amplitude `kappa` has a rigorous zero-winding region.
+4. The normalized amplitude `kappa` has a rigorous trivial-braid region.
 5. Genuine outside-background dynamics require a nonzero coupling block and
    are organized by a resolvent self-energy.
 

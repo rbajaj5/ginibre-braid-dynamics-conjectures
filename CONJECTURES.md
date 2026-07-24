@@ -239,7 +239,7 @@ pair-winding vector is therefore order blind.
 
 **Status:** `proved_exact`.
 
-## T12. A Gap-Normalized No-Winding Region
+## T12. A Gap-Normalized Trivial-Braid Region
 
 Let `Lambda_3=diag(lambda_1,lambda_2,lambda_3)` have minimum pair gap `g_min`.
 Let `C(0)=C(T)=0`, and set
@@ -248,14 +248,16 @@ Let `C(0)=C(T)=0`, and set
 r = epsilon sup_t ||C(t)||_2.
 ```
 
-If `2r < g_min`, the eigenvalue loop of `Lambda_3+epsilon C(t)` has zero
-winding in every labelled pair coordinate.
+If `2r < g_min`, the eigenvalue loop of `Lambda_3+epsilon C(t)` is
+null-homotopic in ordered configuration space. Its braid is the identity. In
+particular, every labelled pair winding and every finite-quotient shadow
+vanishes.
 
 **Status:** `proved_exact` from Bauer-Fike, disjoint spectral clusters, and a
-null-homotopy of every relative-coordinate loop.
+null-homotopy inside the product of the three disjoint spectral disks.
 
 **Scope warning:** The reverse implication is false in general. Crossing the
-amplitude threshold permits winding but does not force it.
+amplitude threshold permits a nontrivial braid but does not force one.
 
 ## T13. Weak Off-Block Coupling Produces a Resolvent Self-Energy
 
@@ -305,6 +307,89 @@ The Gaussian law may be degenerate.
 
 **Scope warning:** The theorem does not prove that Ginibre-derived episodes are
 stationary, finite-range dependent, or even canonically decomposable.
+
+## T15. Burau Reduction Surjects onto `SL(2,F_p)`
+
+For every prime `p`, reduce the `t=-1` Burau generators modulo `p`:
+
+```text
+A_p = [[1,1],[0,1]]
+B_p = [[1,0],[-1,1]].
+```
+
+Their powers supply all upper and lower elementary matrices. Elementary
+matrices generate `SL(2,F_p)`, so
+
+```text
+rho_p(B3) = SL(2,F_p)
+|SL(2,F_p)| = p(p^2-1).
+```
+
+**Status:** `proved_exact` from elementary generation. The repository
+enumerates the complete image for small primes as a convention check.
+
+## T16. The Lazy IID Quotient Walk Converges to Uniform
+
+On `SL(2,F_p)`, let each step independently right-multiply by one of
+
+```text
+I, A_p, A_p^-1, B_p, B_p^-1
+```
+
+with equal probability. The resulting finite Markov chain is irreducible by
+T15, aperiodic because of the identity step, and doubly stochastic. Its unique
+stationary law is uniform, and every initial law converges to it.
+
+**Status:** `proved_exact` from elementary finite Markov-chain theory.
+
+## T17. The IID Burau Quotient Baseline Mixes Rapidly
+
+The fixed integer generators `A` and `B` generate the non-elementary group
+`SL(2,Z)`. The Bourgain-Gamburd expansion theorem therefore gives a spectral
+gap bounded away from zero for their congruence Cayley graphs
+`SL(2,F_p)` as `p` varies. Laziness preserves a constant-factor gap.
+Consequently, the total-variation mixing time of the lazy IID baseline is
+
+```text
+O(log |SL(2,F_p)| + log(1/delta))
+  = O(log p + log(1/delta)).
+```
+
+**Status:** `standard_theorem`.
+
+**Scope warning:** This theorem concerns IID Artin letters. It does not give a
+spectral gap for dependent letters extracted from a Ginibre path.
+
+## T18. Deterministic Braid Projections Cannot Create Min-Entropy
+
+For a discrete random braid `Beta` and deterministic projection `f`,
+
+```text
+H_infinity(f(Beta)) <= H_infinity(Beta).
+```
+
+Indeed, the most likely output fiber has probability at least that of the most
+likely input braid. Finite quotients can regularize, compress, and expose
+mixing, but cannot manufacture entropy absent from the source.
+
+**Status:** `proved_exact` by the data-processing inequality for min-entropy.
+
+## T19. Small-Amplitude Drivers Force an Identity Atom
+
+For a random closed local driver satisfying T12's hypotheses, define
+
+```text
+kappa = 2 epsilon sup_t ||C(t)||_2 / g_min.
+```
+
+Then for the braid `Beta` and every homomorphism `rho` into a finite group,
+
+```text
+P(Beta = identity) >= P(kappa < 1)
+P(rho(Beta) = identity) >= P(kappa < 1).
+```
+
+**Status:** `proved_exact` as a probabilistic corollary of T12.
 
 ## C1. Overlap-Conditioned Local Crossing Law
 
@@ -582,6 +667,110 @@ holonomy laws can remain different.
 
 **Falsifier:** First-level winding discrepancies remain bounded away from zero
 under the declared matching and scaling limit.
+
+## C23. Bulk Ginibre Quotient Equidistribution
+
+Let `mu_(N,p)` be the one-episode law on `SL(2,F_p)` obtained from independent,
+closed, bulk-scaled Ginibre spectral episodes. For every fixed prime in a
+predeclared range, the support of `mu_(N,p)` generates the full group and the
+lazy convolution operator has a spectral gap bounded below as `N` grows.
+
+**Why useful:** This is the minimum mathematical requirement for using
+cumulative quotient states as approximately uniform finite outputs.
+
+**Falsifier:** The source remains trapped in a proper subgroup or coset, or the
+second singular value tends to one after event-clock matching.
+
+## C24. Abelian Mixing Can Hide Nonabelian Source Dependence
+
+There are matched regimes in which exponent sum modulo `m`, permutation, and
+pair winding modulo `m` are close to their reference laws while nontrivial
+characters of `rho_p(Beta)` still distinguish Ginibre, bridge, and IID-word
+sources.
+
+**Why useful:** It tests whether the nonabelian projection contributes
+information beyond familiar winding-number diagnostics.
+
+**Falsifier:** Every nonabelian character discrepancy vanishes whenever the
+declared abelian projections and word length are matched.
+
+## C25. Spectral-Edge Quotient Entropy Deficit
+
+After matching local gaps, episode duration, and reliable event count, triples
+near the boundary of a finite Ginibre spectrum have lower conditional
+min-entropy in `rho_p(Beta)` and a larger identity atom than bulk triples.
+
+**Falsifier:** Edge and bulk quotient laws agree under the declared matching,
+or the proposed deficit is not stable with matrix size.
+
+## C26. Eigenvector Overlaps Predict Quotient Entropy Loss
+
+Conditioning on integrated left/right eigenvector overlaps improves prediction
+of the next quotient increment beyond gaps, position, and prior quotient
+state. Large overlap episodes have lower conditional min-entropy because a
+small set of crossing packets becomes more predictable.
+
+**Falsifier:** Overlap variables add no held-out predictive information and do
+not change conditional quotient entropy after the declared controls.
+
+## C27. Endpoint Bridges Produce Identity or Central Bias
+
+Closed Brownian and OU bridge drivers place excess probability on the identity
+or center-visible states `+I` and `-I` in `SL(2,F_p)` relative to free drivers
+matched by reliable event count and reduced length.
+
+**Falsifier:** The central-state excess disappears after the declared matching
+or reverses inconsistently across primes.
+
+## C28. Threshold-Corrected Identity Mass Collapses Across Gap Scales
+
+After subtracting the exact lower-bound contribution `P(kappa<1)` from T19,
+the residual identity probability is primarily a function of a
+gap-normalized event clock rather than the unscaled minimum gap.
+
+**Falsifier:** Residual identity mass retains order-one dependence on the
+unscaled gap under matched driver and event-clock conditions.
+
+## C29. Weak Coupling Has an Interior Quotient-Entropy Optimum
+
+In the weakly coupled block model of T13, increasing off-block coupling first
+increases nonabelian quotient entropy by diversifying packet order, then
+decreases usable entropy as intrusion and tracking ambiguity dominate. The
+best reliable regime occurs at a nonzero intermediate coupling.
+
+**Falsifier:** Quotient entropy is monotone in coupling or every apparent
+interior optimum disappears after reliability conditioning.
+
+## C30. Twisted-Generator Gap Controls Quotient Mixing
+
+Augment the collision-free eigenvalue diffusion by the finite monodromy state
+`rho_p(Beta_t)`. Decay of each nontrivial finite-group character is governed by
+the bottom spectral gap of the corresponding `rho_p`-twisted diffusion
+generator on a configuration-space fundamental domain.
+
+**Why useful:** This is the direct bridge between the infinitesimal generator
+of the continuous process and the mixing rate of the projected random output.
+
+**Falsifier:** Character decay rates disagree with every consistently defined
+twisted-generator spectral gap after discretization and boundary conventions
+are controlled.
+
+## C31. Multi-Prime Outputs Require Joint Equidistribution
+
+For distinct primes `p_1,...,p_r`, the joint reduction of one cumulative braid
+approaches the uniform law on
+
+```text
+SL(2,F_(p_1)) x ... x SL(2,F_(p_r))
+```
+
+under a common event clock. Marginal uniformity alone is insufficient.
+
+**Why useful:** This determines whether residues from several primes may be
+concatenated without silently double-counting shared randomness.
+
+**Falsifier:** Persistent cross-prime character correlations remain after each
+marginal has mixed.
 
 ## Continuous-Object Note
 

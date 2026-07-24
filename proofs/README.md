@@ -333,7 +333,7 @@ The unequal images prove `PQ != QP`. Thus pair winding cannot recover packet
 order. T3 supplies an order-sensitive level-two observable on this same
 fixture.
 
-## T12. Gap-Normalized No-Winding Region
+## T12. Gap-Normalized Trivial-Braid Region
 
 Let `r=epsilon sup_t ||C(t)||_2` and let `g_min` be the smallest separation
 between the diagonal entries of `Lambda_3`. Bauer-Fike for the normal matrix
@@ -349,9 +349,20 @@ The ranks of their spectral projections remain one along the homotopy
                                       < |lambda_i-lambda_j|.
 ```
 
-The relative-coordinate loop lies in a disk avoiding zero and is
-null-homotopic. Its winding is zero. This proves a necessary amplitude
-threshold, not a sufficient braiding criterion.
+Each labelled eigenvalue loop remains in its own disk. Their product is a
+contractible subset of ordered configuration space because the disks are
+pairwise disjoint. The full configuration loop is therefore null-homotopic and
+represents the identity pure braid. Zero relative-coordinate winding follows
+as a corollary. This proves a necessary amplitude threshold, not a sufficient
+braiding criterion.
+
+For a random driver, the same implication gives the exact atom bound
+
+```text
+P(rho(Beta)=identity) >= P(kappa<1)
+```
+
+for every finite quotient `rho`.
 
 ## T13. Weak-Coupling Schur Complement
 
@@ -400,9 +411,90 @@ proper subspace.
 The theorem is conditional. It does not construct episodes from a Ginibre
 matrix path or prove their stationarity, moments, or dependence range.
 
+## T15. Full Modular Burau Image
+
+Modulo a prime `p`,
+
+```text
+A^a = [[1,a],[0,1]]
+B^b = [[1,0],[-b,1]].
+```
+
+As `a` and `b` range over `F_p`, these are all upper and lower elementary
+unipotent matrices. Gaussian elimination over a field expresses every
+determinant-one `2 x 2` matrix as a product of such elementary matrices.
+Therefore `A` and `B` generate `SL(2,F_p)`.
+
+Counting the first nonzero column and its determinant-one completions gives
+
+```text
+|SL(2,F_p)| = (p^2-1)p = p(p^2-1).
+```
+
+The bounded checker enumerates the entire image for `p=2,3,5,7,11`.
+
+## T16. Uniform Stationarity of the Lazy Quotient Walk
+
+Right multiplication by any fixed group element permutes `SL(2,F_p)`. The
+average of the five permutation matrices associated with
+
+```text
+I,A,A^-1,B,B^-1
+```
+
+is therefore doubly stochastic, so uniform measure is stationary. T15 gives
+irreducibility. The identity step gives a self-loop at every state and hence
+aperiodicity. The standard finite Markov-chain theorem gives uniqueness of the
+stationary law and convergence from every initial state.
+
+## T17. Expander Mixing Baseline
+
+Bourgain and Gamburd prove uniform expansion for reductions modulo primes of a
+fixed non-elementary subgroup of `SL(2,Z)`. Here `A` and `B` generate
+`SL(2,Z)`, so the theorem applies to their symmetric Cayley graphs. Passing to
+the lazy walk changes the spectral gap by a constant factor. Standard
+spectral mixing bounds then give
+
+```text
+t_mix(delta) = O(log |SL(2,F_p)| + log(1/delta))
+             = O(log p + log(1/delta)).
+```
+
+This imported theorem is an IID reference, not a claim about dependent
+spectral crossing events.
+
+## T18. Projection Data Processing
+
+Let `x_star` maximize `P(Beta=x)`, and let `y=f(x_star)`. Then
+
+```text
+P(f(Beta)=y) >= P(Beta=x_star).
+```
+
+Taking the maximum over output values and applying negative base-two logarithm
+gives
+
+```text
+H_infinity(f(Beta)) <= H_infinity(Beta).
+```
+
+The same fiber argument applies conditionally under a fixed side-information
+value.
+
+## T19. Identity-Atom Bound
+
+T12 proves the event inclusion
+
+```text
+{kappa<1} subseteq {Beta=identity}.
+```
+
+Every homomorphism maps the identity braid to the identity of its target.
+Taking probabilities proves both identity-atom inequalities in T19.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
-It is not a substitute for the arguments above and does not prove C1-C22.
+It is not a substitute for the arguments above and does not prove C1-C31.

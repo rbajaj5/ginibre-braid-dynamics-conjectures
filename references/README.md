@@ -153,9 +153,28 @@ first-level shadow is useful but cannot recover packet order.
   22 (1969), 364-366.
   https://doi.org/10.1090/S0002-9939-1969-0255573-1
 
-Bauer-Fike supplies the deterministic no-winding region for a diagonal active
-block. The Schur-complement identity shows exactly how an outside spectral
-block enters after genuine off-block coupling is added.
+Bauer-Fike supplies the deterministic trivial-braid region for a diagonal
+active block. The Schur-complement identity shows exactly how an outside
+spectral block enters after genuine off-block coupling is added.
+
+## Finite Quotients, Expansion, and Entropy Sources
+
+- Jean Bourgain and Alex Gamburd, "Uniform expansion bounds for Cayley graphs
+  of `SL_2(F_p)`," *Annals of Mathematics* 167 (2008), 625-642.
+  https://doi.org/10.4007/annals.2008.167.625
+- Persi Diaconis and Laurent Saloff-Coste, "Comparison techniques for random
+  walk on finite groups," *Annals of Probability* 21 (1993), 2131-2156.
+  https://doi.org/10.1214/aop/1176989013
+- Meltem Sonmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish,
+  and Mike Boyle, *Recommendation for the Entropy Sources Used for Random Bit
+  Generation*, NIST SP 800-90B (2018).
+  https://doi.org/10.6028/NIST.SP.800-90B
+
+Bourgain-Gamburd supplies the rapid-mixing null model for the fixed Burau
+generators reduced modulo primes. Diaconis-Saloff-Coste supplies general
+finite-group random-walk comparison machinery. NIST SP 800-90B marks the
+engineering boundary between studying a projected random process and claiming
+a validated entropy source.
 
 ## Optional Local-Dependence Analogy
 

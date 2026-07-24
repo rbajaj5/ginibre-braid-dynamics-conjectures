@@ -78,6 +78,9 @@ promoted to asymptotic theorems.
 - [BLOCK_PAIR_WINDING_THEOREMS.md](BLOCK_PAIR_WINDING_THEOREMS.md):
   exact local-block reduction, pair-winding coordinates, amplitude threshold,
   and the weak-coupling resolvent identity.
+- [FINITE_QUOTIENT_RANDOMNESS.md](FINITE_QUOTIENT_RANDOMNESS.md):
+  finite arithmetic projections, IID expander baselines, entropy boundaries,
+  and source-dependent randomness conjectures.
 - [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
   proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
@@ -138,6 +141,15 @@ the Schur complement exposes an exact resolvent self-energy. A standard
 finite-range-dependent CLT also settles the abstract additive pair-winding
 limit under explicit stationarity, moment, and dependence assumptions; proving
 that Ginibre-derived episodes satisfy such assumptions remains open.
+
+The finite-quotient branch treats a braid as a random object to be compressed,
+not necessarily closed and named as a knot. Reducing the Burau matrix modulo a
+prime maps onto all of `SL(2,F_p)`. The lazy IID signed-letter baseline mixes
+rapidly by congruence expansion, while the Ginibre-induced transition law
+remains open. The exact amplitude threshold is stronger than a no-winding
+claim: below it the complete braid is trivial, forcing an identity atom in
+every quotient. Deterministic projection can expose or discard dependence but
+cannot create entropy.
 
 ## Research Discipline
 

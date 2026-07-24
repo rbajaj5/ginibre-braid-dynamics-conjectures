@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-07-24T22:34:58.050285+00:00",
+  "generated_utc": "2026-07-24T23:01:11.555433+00:00",
   "scope": "exact exhaustive checks over explicitly bounded signed words",
   "claims": [
     {
@@ -81,6 +81,26 @@
         ]
       },
       "statement": "Pure labelled-pair crossing sums are even; pair winding is additive and mirror/inverse antisymmetric; and the exact 1122 versus 2211 fixture proves that first-level winding is order blind."
+    },
+    {
+      "claim_id": "T15-T16",
+      "status": "proved_bounded",
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "group_orders": {
+        "2": 6,
+        "3": 24,
+        "5": 120,
+        "7": 336,
+        "11": 1320
+      },
+      "transition_checks": 9030,
+      "statement": "The signed t=-1 Burau generators produce every element of SL(2,F_p) for the checked primes, and the lazy right-multiplication transition matrix is doubly stochastic."
     }
   ],
   "asymptotic_conjectures_proved": []

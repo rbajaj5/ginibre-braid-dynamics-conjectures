@@ -14,9 +14,14 @@
 | T9 | An invariant three-dimensional perturbation reduces exactly to its active block | `proved_exact` | Unitary change to the eigenvector basis |
 | T10 | Pure B3 pair winding is an additive integer vector | `standard_theorem` | Pure-braid abelianization plus exact label tracking |
 | T11 | Pair winding does not detect packet order | `proved_exact` | Equal winding vectors and unequal Burau matrices for `1122` and `2211` |
-| T12 | Pair winding vanishes below the gap-normalized amplitude threshold | `proved_exact` | Bauer-Fike enclosure plus null-homotopy |
+| T12 | The local braid is trivial below the gap-normalized amplitude threshold | `proved_exact` | Bauer-Fike enclosure plus contraction inside disjoint spectral disks |
 | T13 | Weak off-block coupling enters through a resolvent self-energy | `proved_exact` | Schur-complement determinant identity |
 | T14 | Stationary finite-range-dependent pair-winding episodes obey a multivariate CLT | `standard_theorem` | Hoeffding-Robbins plus Cramer-Wold |
+| T15 | The modular Burau image is all of `SL(2,F_p)` | `proved_exact` | Upper and lower elementary matrices generate `SL(2,F_p)` |
+| T16 | The lazy IID quotient walk converges to uniform | `proved_exact` | Irreducible aperiodic doubly stochastic finite chain |
+| T17 | The IID quotient baseline has logarithmic mixing time | `standard_theorem` | Bourgain-Gamburd uniform expansion |
+| T18 | Deterministic braid projections cannot increase min-entropy | `proved_exact` | Data processing for maximum point mass |
+| T19 | Small-amplitude drivers force an identity atom in every quotient | `proved_exact` | Probabilistic corollary of T12 |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -38,16 +43,25 @@
 | C13 | Local-dependence CLT for additive holonomy shadows | `open` | No controlled block decomposition or mixing proof |
 | C14 | Modular-trace law separates local driver ensembles | `open` | Exact observable; no held-out source comparison |
 | C15 | Arithmetic bias within validated prime-knot closures | `open` | Requires independent prime-knot validation |
-| C16 | Gap-normalized pair-winding onset | `open` | T12 proves only the zero-winding side of the threshold |
+| C16 | Gap-normalized pair-winding onset | `open` | T12 proves only the trivial-braid side of the threshold |
 | C17 | Exact-block and weak-coupling pocket regimes differ | `open` | T9 and T13 separate the models but do not compare their laws |
 | C18 | Spectral-edge suppression of pair winding | `open` | No edge asymptotic or matched finite-size proof |
 | C19 | Resolvent-clock collapse for weakly coupled blocks | `open` | Exact self-energy exists; its stochastic clock law is unproved |
 | C20 | Ginibre episode reduction beyond finite-range dependence | `open` | T14 resolves the abstract finite-range case; the process reduction is missing |
 | C21 | Overlap-graph locality controls winding covariance | `open` | No covariance decay theorem for overlapping spectral windows |
 | C22 | Closed-driver winding universality after clock matching | `open` | No invariance principle for singular relative-coordinate winding |
+| C23 | Bulk Ginibre quotient equidistribution | `open` | Full quotient image is available but the source transition law is unknown |
+| C24 | Abelian mixing can hide nonabelian source dependence | `open` | T11 proves information loss only on one exact fixture |
+| C25 | Spectral-edge quotient entropy deficit | `open` | No matched bulk-edge quotient analysis |
+| C26 | Eigenvector overlaps predict quotient entropy loss | `open` | Quotient transitions have not been joined to overlap paths |
+| C27 | Endpoint bridges produce identity or central bias | `open` | No length-matched finite-quotient comparison |
+| C28 | Threshold-corrected identity mass collapses across gap scales | `open` | T19 supplies only the mandatory atom lower bound |
+| C29 | Weak coupling has an interior quotient-entropy optimum | `open` | Exact resolvent identity does not imply an entropy law |
+| C30 | Twisted-generator gap controls quotient mixing | `open` | Associated-bundle generator and boundary domain are not yet constructed |
+| C31 | Multi-prime outputs jointly equidistribute | `open` | Marginal mixing does not establish product mixing |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
 the exact integer arithmetic behind T4-T7 and pair-winding identities behind
-T10-T11. It does not prove C1-C22 or a new
+T10-T11 and finite-image conventions behind T15-T16. It does not prove C1-C31 or a new
 Ginibre asymptotic theorem.

@@ -34,13 +34,21 @@ privately supplied email address. The address is intentionally not stored here.
 16. Check that T9's invariant-subspace model cannot be described as having
     dynamical outside-spectrum mixing.
 17. Audit the endpoint closure, strict gap inequality, spectral-labelling
-    argument, and winding conclusion in T12.
+    argument, and full configuration-space contraction in T12.
 18. Verify every sign and invertibility condition in the Schur-complement
     identity T13.
-19. Keep C16-C22 conjectural and separate exact-block predictions from
+19. Keep C16-C31 conjectural and separate exact-block predictions from
     weak-coupling resolvent predictions.
 20. Check that T14 is only conditional and that C20 still carries the burden
     of constructing and controlling Ginibre-derived episodes.
+21. Verify T15's surjectivity and distinguish `SL(2,F_p)` from its projective
+    quotient.
+22. Verify the finite-chain argument in T16 and the exact hypotheses imported
+    from Bourgain-Gamburd in T17.
+23. Check that T18-T19 do not turn statistical mixing into a cryptographic
+    security claim.
+24. Audit C23-C31 for fixed-prime versus growing-prime scope and for marginal
+    versus joint equidistribution.
 
 ## Suggested Review Output
 

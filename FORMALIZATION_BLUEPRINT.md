@@ -9,7 +9,7 @@ any proof has already been reviewed or approved.
 Formalize the exact B3 arithmetic and pair-winding layers before attempting
 stochastic Ginibre claims. The finite-dimensional block identities can follow
 once a matrix library is selected. A Lean, Isabelle, or Coq development should
-not depend on floating point computation or knot-table software for T4-T14.
+not depend on floating point computation or knot-table software for T4-T19.
 
 ## Minimal Definitions
 
@@ -29,6 +29,9 @@ not depend on floating point computation or knot-table software for T4-T14.
 8. Pure words as words with identity induced permutation.
 9. The pair-winding vector obtained by halving pure crossing counts.
 10. Orthogonal decompositions and block matrices over `C`.
+11. Entrywise reduction of `2 x 2` matrices modulo a prime.
+12. Finite-group right-convolution and the lazy Burau step measure.
+13. Maximum point mass and discrete min-entropy.
 
 ## Lemma Dependency Graph
 
@@ -59,9 +62,19 @@ label tracking --> pure pair counts are even --> integer winding vector
 
 invariant eigenspace --> exact block diagonalization
 
-Bauer-Fike + disjoint disks --> no-winding threshold
+Bauer-Fike + disjoint disks --> trivial-braid threshold
+                                      |
+                                      +--> finite-quotient identity atom
 
 block determinant identity --> weak-coupling resolvent self-energy
+
+elementary matrices --> image mod p is SL2(F_p)
+                                      |
+                                      +--> lazy walk is irreducible
+identity step -----------------------> aperiodic
+right multiplication is a permutation --> uniform stationary law
+
+maximum output fiber --> min-entropy data processing
 ```
 
 The Burau-Alexander theorem should initially enter as an imported classical
@@ -108,11 +121,20 @@ invariant_block_reduction:
 schur_complement_characteristic_identity:
   z notin spectrum Hout ->
   det(zI-A_delta) = det(zI-Hout) * det(activeSchur z)
+
+burau_mod_prime_surjective:
+  Prime p -> Set.range (evalMod p) = SL2(F_p)
+
+lazy_burau_uniform_stationary:
+  stationary (uniformMeasure (SL2(F_p))) lazyBurauKernel
+
+projection_min_entropy:
+  Hinf (map f X) <= Hinf X
 ```
 
-The no-winding theorem additionally needs a trusted formal route from spectral
-enclosure and disjoint clusters to continuous eigenvalue labels and winding
-zero. It should not be reduced to sampled numerical paths.
+The trivial-braid theorem additionally needs a trusted formal route from
+spectral enclosure and disjoint clusters to a contraction of the complete
+configuration loop. It should not be reduced to sampled numerical paths.
 
 ## Review Checklist for Ben
 
@@ -133,6 +155,11 @@ zero. It should not be reduced to sampled numerical paths.
 12. Check the signs and invertibility hypothesis in T13's Schur complement.
 13. Treat T14 as an imported probability theorem unless the chosen library
     already formalizes `m`-dependent central limit theory.
+14. Verify elementary generation of `SL(2,F_p)` and the order formula in T15.
+15. Separate T16's elementary convergence theorem from T17's imported uniform
+    expansion theorem.
+16. Check the conditioning convention used for min-entropy in T18.
+17. Confirm that T19 is an event inclusion and not an entropy lower bound.
 
 ## Automation Boundary
 

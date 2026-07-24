@@ -19,19 +19,23 @@ from src.braid_stats import (  # noqa: E402
     discriminant_winding,
     exponent_sums,
     free_reduce,
+    generated_burau_subgroup_mod,
     generator_balance,
     induced_permutation,
     labeled_pair_crossing_sums,
     matrix2_determinant,
     matrix2_multiply,
+    matrix2_multiply_mod,
     matrix2_power,
     matrix2_trace,
     mirror,
     pair_switch_count,
     pure_pair_winding_vector,
     reduced_burau_minus_one,
+    reduced_burau_mod,
     signature_level_two_distance,
     sl2_trace_power_sequence,
+    sl2_matrices_mod_prime,
     swap_generators,
     three_braid_determinant_shadow,
     truncated_pair_log_signature,
@@ -190,6 +194,32 @@ class BraidStatsTests(unittest.TestCase):
             self.assertEqual(
                 sl2_trace_power_sequence(matrix2_trace(matrix), 8),
                 expected,
+            )
+
+    def test_burau_reductions_generate_small_sl2_groups(self) -> None:
+        for prime in (2, 3, 5, 7):
+            generated = generated_burau_subgroup_mod(prime)
+            expected = sl2_matrices_mod_prime(prime)
+            self.assertEqual(generated, expected)
+            self.assertEqual(len(generated), prime * (prime * prime - 1))
+
+    def test_modular_burau_is_a_representation(self) -> None:
+        word = (1, -2, 1, 2, -1, 2)
+        for prime in (2, 3, 5, 7, 11):
+            self.assertEqual(
+                reduced_burau_mod(word, prime),
+                tuple(
+                    tuple(value % prime for value in row)
+                    for row in reduced_burau_minus_one(word)
+                ),
+            )
+            self.assertEqual(
+                matrix2_multiply_mod(
+                    reduced_burau_mod(word, prime),
+                    reduced_burau_mod(braid_inverse(word), prime),
+                    prime,
+                ),
+                ((1, 0), (0, 1)),
             )
 
 

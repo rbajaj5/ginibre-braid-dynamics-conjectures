@@ -27,11 +27,13 @@ from src.braid_stats import (  # noqa: E402
     dominant_generator_fraction,
     exponent_sums,
     free_reduce,
+    generated_burau_subgroup_mod,
     generator_balance,
     induced_permutation,
     labeled_pair_crossing_sums,
     matrix2_determinant,
     matrix2_multiply,
+    matrix2_multiply_mod,
     matrix2_power,
     matrix2_trace,
     mirror,
@@ -39,8 +41,10 @@ from src.braid_stats import (  # noqa: E402
     pair_switch_count,
     pure_pair_winding_vector,
     reduced_burau_minus_one,
+    reduced_burau_mod,
     signature_level_two_distance,
     sl2_trace_power_sequence,
+    sl2_matrices_mod_prime,
     swap_generators,
     three_braid_determinant_shadow,
     truncated_pair_log_signature,
@@ -319,6 +323,46 @@ def check_burau_arithmetic(max_length: int) -> dict[str, object]:
     }
 
 
+def check_finite_burau_quotients() -> dict[str, object]:
+    primes = (2, 3, 5, 7, 11)
+    group_orders: dict[str, int] = {}
+    transition_checks = 0
+    for prime in primes:
+        generated = generated_burau_subgroup_mod(prime)
+        expected = sl2_matrices_mod_prime(prime)
+        expected_order = prime * (prime * prime - 1)
+        assert generated == expected
+        assert len(generated) == expected_order
+        group_orders[str(prime)] = expected_order
+
+        moves = (
+            ((1, 0), (0, 1)),
+            *(reduced_burau_mod((letter,), prime) for letter in ALPHABET),
+        )
+        incoming = Counter()
+        for state in generated:
+            for move in moves:
+                target = matrix2_multiply_mod(state, move, prime)
+                assert target in generated
+                incoming[target] += 1
+                transition_checks += 1
+        assert set(incoming) == set(generated)
+        assert all(count == len(moves) for count in incoming.values())
+
+    return {
+        "claim_id": "T15-T16",
+        "status": "proved_bounded",
+        "primes": list(primes),
+        "group_orders": group_orders,
+        "transition_checks": transition_checks,
+        "statement": (
+            "The signed t=-1 Burau generators produce every element of "
+            "SL(2,F_p) for the checked primes, and the lazy right-multiplication "
+            "transition matrix is doubly stochastic."
+        ),
+    }
+
+
 def render_markdown(payload: dict[str, object]) -> str:
     lines = [
         "# Finite Check Results",
@@ -341,6 +385,9 @@ def render_markdown(payload: dict[str, object]) -> str:
     )
     pair_winding = next(
         claim for claim in payload["claims"] if claim["claim_id"] == "T10-T11"
+    )
+    finite_quotients = next(
+        claim for claim in payload["claims"] if claim["claim_id"] == "T15-T16"
     )
     lines.extend(
         [
@@ -379,6 +426,21 @@ def render_markdown(payload: dict[str, object]) -> str:
                 "winding `(1,0,1)` but have unequal Burau matrices."
             ),
             "",
+            "## Finite-Quotient Regression",
+            "",
+            (
+                "- Exact generated group orders: "
+                + ", ".join(
+                    f"`p={prime}: {order}`"
+                    for prime, order in finite_quotients["group_orders"].items()
+                )
+                + "."
+            ),
+            (
+                f"- Lazy transition incidences checked: "
+                f"`{finite_quotients['transition_checks']}`."
+            ),
+            "",
             "## Interpretation",
             "",
             "These exhaustive checks establish the listed statements only over the",
@@ -411,6 +473,7 @@ def main() -> int:
             check_pair_log_order_fixture(),
             check_burau_arithmetic(args.max_word_length),
             check_pure_pair_winding(args.max_word_length),
+            check_finite_burau_quotients(),
         ],
         "asymptotic_conjectures_proved": [],
     }

@@ -1,6 +1,6 @@
 # Finite Check Results
 
-Generated: `2026-07-24T22:34:58.050285+00:00`
+Generated: `2026-07-24T23:01:11.555433+00:00`
 
 All requested bounded checks passed.
 
@@ -13,6 +13,7 @@ All requested bounded checks passed.
 | T3-regression | `verified_bounded_numeric` | 4 | 2 |
 | T4-T7 | `proved_bounded` | 8 | 87381 |
 | T10-T11 | `proved_bounded` | 8 | 87381 |
+| T15-T16 | `proved_bounded` |  |  |
 
 ## Modular-Arithmetic Regression
 
@@ -25,6 +26,11 @@ All requested bounded checks passed.
 - Pure words checked for parity and symmetry: `23529`.
 - Exact additivity comparisons: `11025`.
 - Order-blindness fixture: `1122` and `2211` share pair winding `(1,0,1)` but have unequal Burau matrices.
+
+## Finite-Quotient Regression
+
+- Exact generated group orders: `p=2: 6`, `p=3: 24`, `p=5: 120`, `p=7: 336`, `p=11: 1320`.
+- Lazy transition incidences checked: `9030`.
 
 ## Interpretation
 
