@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-07-24T21:35:24.891037+00:00",
+  "generated_utc": "2026-07-24T22:34:58.050285+00:00",
   "scope": "exact exhaustive checks over explicitly bounded signed words",
   "claims": [
     {
@@ -53,6 +53,34 @@
         "torus_8_19_T_3_4": 3
       },
       "statement": "The t=-1 reduced Burau matrices lie in SL(2,Z), obey the B3 relation, send the full twist to -I, give odd determinant shadows for knot closures, and obey the Cayley-Hamilton trace recurrence."
+    },
+    {
+      "claim_id": "T10-T11",
+      "status": "proved_bounded",
+      "max_word_length": 8,
+      "checked_words": 87381,
+      "pure_words_checked": 23529,
+      "additivity_comparisons": 11025,
+      "order_blind_fixture": {
+        "first_word": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "second_word": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "shared_pair_winding": [
+          1,
+          0,
+          1
+        ]
+      },
+      "statement": "Pure labelled-pair crossing sums are even; pair winding is additive and mirror/inverse antisymmetric; and the exact 1122 versus 2211 fixture proves that first-level winding is order blind."
     }
   ],
   "asymptotic_conjectures_proved": []

@@ -6,9 +6,10 @@ any proof has already been reviewed or approved.
 
 ## Target
 
-Formalize the exact B3 arithmetic layer before attempting stochastic Ginibre
-claims. A Lean, Isabelle, or Coq development should not depend on floating
-point computation or knot-table software for T4-T7.
+Formalize the exact B3 arithmetic and pair-winding layers before attempting
+stochastic Ginibre claims. The finite-dimensional block identities can follow
+once a matrix library is selected. A Lean, Isabelle, or Coq development should
+not depend on floating point computation or knot-table software for T4-T14.
 
 ## Minimal Definitions
 
@@ -24,6 +25,10 @@ point computation or knot-table software for T4-T7.
 4. The induced permutation in `S3`.
 5. The integer shadow `abs(2-tr(M))`.
 6. The trace recurrence `u_(n+1)=r*u_n-u_(n-1)`.
+7. Fixed strand labels and labelled-pair signed crossing counts.
+8. Pure words as words with identity induced permutation.
+9. The pair-winding vector obtained by halving pure crossing counts.
+10. Orthogonal decompositions and block matrices over `C`.
 
 ## Lemma Dependency Graph
 
@@ -45,6 +50,18 @@ ABA=BAB --------------------> rho_-1 is a B3 representation
 det(M)=1 --> det(I-M)=2-tr(M)
 
 Cayley-Hamilton --> trace-power recurrence
+
+label tracking --> pure pair counts are even --> integer winding vector
+                                             |
+                                             +--> additivity
+                                             +--> mirror/inverse negation
+                                             +--> 1122/2211 order blindness
+
+invariant eigenspace --> exact block diagonalization
+
+Bauer-Fike + disjoint disks --> no-winding threshold
+
+block determinant identity --> weak-coupling resolvent self-energy
 ```
 
 The Burau-Alexander theorem should initially enter as an imported classical
@@ -71,7 +88,31 @@ knot_permutation_odd_shadow:
 
 sl2_trace_power_recurrence:
   det M=1 -> tr(M^(n+2)) = tr(M)*tr(M^(n+1))-tr(M^n)
+
+pure_pair_crossing_even:
+  perm word = identity -> forall pair, Even (crossingSum word pair)
+
+pure_pair_winding_add:
+  Pure alpha -> Pure beta ->
+  pairWinding (alpha ++ beta) =
+    pairWinding alpha + pairWinding beta
+
+pair_winding_order_blind_fixture:
+  pairWinding [1,1,2,2] = pairWinding [2,2,1,1]
+  and eval [1,1,2,2] != eval [2,2,1,1]
+
+invariant_block_reduction:
+  A = H + epsilon * V*C*V^* ->
+  U^* * A * U = blockDiag (Lambda3 + epsilon*C) LambdaOut
+
+schur_complement_characteristic_identity:
+  z notin spectrum Hout ->
+  det(zI-A_delta) = det(zI-Hout) * det(activeSchur z)
 ```
+
+The no-winding theorem additionally needs a trusted formal route from spectral
+enclosure and disjoint clusters to continuous eigenvalue labels and winding
+zero. It should not be reduced to sampled numerical paths.
 
 ## Review Checklist for Ben
 
@@ -84,6 +125,14 @@ sl2_trace_power_recurrence:
 6. Keep Schubert's two-bridge primality theorem as an imported theorem unless
    bridge-number theory is intentionally formalized.
 7. Require topology validation before C15 uses the phrase `prime knot`.
+8. Verify whether T10 should import pure-braid abelianization or prove only the
+   B3 signed-word version first.
+9. Check the left-to-right word evaluation and fixed-label crossing convention.
+10. Check that T9 does not call geometric isolation failure block mixing.
+11. Check every strict inequality and endpoint hypothesis in T12.
+12. Check the signs and invertibility hypothesis in T13's Schur complement.
+13. Treat T14 as an imported probability theorem unless the chosen library
+    already formalizes `m`-dependent central limit theory.
 
 ## Automation Boundary
 

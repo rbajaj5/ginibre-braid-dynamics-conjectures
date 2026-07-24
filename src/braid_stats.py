@@ -67,6 +67,53 @@ def induced_permutation(word: Sequence[int], n_strands: int = 3) -> tuple[int, .
     return tuple(positions)
 
 
+def labeled_pair_crossing_sums(
+    word: Sequence[int],
+    n_strands: int = 3,
+) -> tuple[int, int, int]:
+    """Return signed crossing sums for the fixed label pairs 01, 02, and 12.
+
+    ``positions`` records which initial strand label occupies each horizontal
+    slot. Every Artin letter contributes its sign to the two labels that cross,
+    after which those labels exchange slots. The fixed-label bookkeeping is
+    essential: generator exponent sums alone do not recover pairwise winding.
+    """
+    validate_word(word)
+    if n_strands != 3:
+        raise ValueError("pair crossing coordinates currently require B3")
+
+    positions = list(range(n_strands))
+    totals = {pair: 0 for pair in PAIR_CHANNELS}
+    for letter in word:
+        slot = abs(letter) - 1
+        left_label = positions[slot]
+        right_label = positions[slot + 1]
+        pair = tuple(sorted((left_label, right_label)))
+        totals[pair] += 1 if letter > 0 else -1
+        positions[slot], positions[slot + 1] = right_label, left_label
+    return tuple(totals[pair] for pair in PAIR_CHANNELS)
+
+
+def pure_pair_winding_vector(
+    word: Sequence[int],
+    n_strands: int = 3,
+) -> tuple[int, int, int]:
+    """Return the integral pair-winding vector of a pure B3 word.
+
+    A full winding of one labelled pair contributes two signed crossings.
+    Purity forces every labelled-pair crossing sum to be even, so division by
+    two gives the standard abelianization coordinates of the pure braid group.
+    """
+    permutation = induced_permutation(word, n_strands)
+    if permutation != tuple(range(n_strands)):
+        raise ValueError("pair winding coordinates require a pure braid")
+
+    crossing_sums = labeled_pair_crossing_sums(word, n_strands)
+    if any(value % 2 for value in crossing_sums):
+        raise AssertionError("pure braid has an odd labelled-pair crossing sum")
+    return tuple(value // 2 for value in crossing_sums)
+
+
 def permutation_cycle_count(permutation: Sequence[int]) -> int:
     if sorted(permutation) != list(range(len(permutation))):
         raise ValueError("input is not a permutation of 0..n-1")

@@ -270,9 +270,139 @@ This does not make determinant a primality test. Alexander polynomials, and
 therefore determinants, multiply under connected sum. If `J` is a nontrivial
 Alexander-one knot, then `J#3_1` is composite and has determinant three.
 
+## T9. Exact Invariant Spectral Block
+
+Let `U=[V,V_perp]` be a unitary eigenvector basis for a Hermitian matrix `H`,
+where the three columns of `V` span the selected spectral triple. Then
+
+```text
+U* H U = diag(Lambda_3,Lambda_out)
+U* V C(t) V* U = diag(C(t),0).
+```
+
+Adding the identities gives
+
+```text
+U*(H+epsilon V C(t)V*)U
+  = diag(Lambda_3+epsilon C(t),Lambda_out).
+```
+
+This proves exact active-block reduction and fixes the outside eigenvalues.
+No stochastic or asymptotic premise is used.
+
+## T10. Pure Pair-Winding Coordinates
+
+Follow initial strand labels through a B3 word. Every crossing contributes its
+sign to the fixed pair of labels involved. For a pure braid, the relative
+coordinate `z_i-z_j` is a closed loop. Its winding is an integer, while each
+full turn contributes two signed crossings in a regular braid projection.
+Hence every labelled-pair crossing sum `c_ij` is even and
+
+```text
+ell_ij = c_ij/2.
+```
+
+Concatenating pure braids concatenates each relative-coordinate loop, so
+winding numbers add. Reflection and reversal change their orientations, which
+negates the vector. Summing all pair crossing counts gives the Artin exponent
+sum and therefore
+
+```text
+exp_sum(beta) = 2 sum_{i<j} ell_ij(beta).
+```
+
+This is the classical abelianization `P3 -> Z^3`, expressed directly in the
+signed-word convention used by the repository.
+
+## T11. Exact Order-Blindness
+
+Put `P=sigma_1^2` and `Q=sigma_2^2`. Label tracking gives
+
+```text
+ell(PQ)=ell(QP)=(1,0,1).
+```
+
+Writing `A=rho_-1(sigma_1)` and `B=rho_-1(sigma_2)`, exact multiplication gives
+
+```text
+A^2 B^2 = [[-3,2],[-2,1]]
+B^2 A^2 = [[1,2],[-2,-3]].
+```
+
+The unequal images prove `PQ != QP`. Thus pair winding cannot recover packet
+order. T3 supplies an order-sensitive level-two observable on this same
+fixture.
+
+## T12. Gap-Normalized No-Winding Region
+
+Let `r=epsilon sup_t ||C(t)||_2` and let `g_min` be the smallest separation
+between the diagonal entries of `Lambda_3`. Bauer-Fike for the normal matrix
+`Lambda_3` puts the perturbed spectrum in radius-`r` disks about those entries.
+When `2r<g_min`, the disks are disjoint.
+
+The ranks of their spectral projections remain one along the homotopy
+`Lambda_3+s epsilon C(t)`. Thus branch `mu_i(t)` stays in the disk about
+`lambda_i`. For every pair,
+
+```text
+|(mu_i-mu_j)-(lambda_i-lambda_j)| <= 2r
+                                      < |lambda_i-lambda_j|.
+```
+
+The relative-coordinate loop lies in a disk avoiding zero and is
+null-homotopic. Its winding is zero. This proves a necessary amplitude
+threshold, not a sufficient braiding criterion.
+
+## T13. Weak-Coupling Schur Complement
+
+For
+
+```text
+zI-A_delta =
+  [[zI_3-Lambda_3-epsilon C, -delta B],
+   [-delta D,                 zI-H_out]],
+```
+
+assume `zI-H_out` is invertible. The block determinant identity gives
+
+```text
+det(zI-A_delta)
+  = det(zI-H_out)
+    det(zI_3-Lambda_3-epsilon C
+        -delta^2 B(zI-H_out)^(-1)D).
+```
+
+This exact identity identifies the outside resolvent as the minimal
+background-coupling term. It gives no stochastic estimate without additional
+assumptions on the blocks and spectral location.
+
+## T14. Finite-Range Pair-Winding CLT
+
+Let `(X_k)` be a strictly stationary `m`-dependent sequence in `R^3` with a
+finite `2+eta` moment. The scalar central limit theorem for `m`-dependent
+variables applies to every centered projection
+
+```text
+Y_k = u dot (X_k-E[X_0]).
+```
+
+Its asymptotic variance is
+
+```text
+u*Sigma*u,
+Sigma = sum_{h=-m}^m Cov(X_0,X_h).
+```
+
+The Cramer-Wold device then yields convergence of the vector sums to
+`Normal(0,Sigma)`. If `Sigma` is singular, this is a degenerate Gaussian on a
+proper subspace.
+
+The theorem is conditional. It does not construct episodes from a Ginibre
+matrix path or prove their stationarity, moments, or dependence range.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
-It is not a substitute for the arguments above and does not prove C1-C15.
+It is not a substitute for the arguments above and does not prove C1-C22.

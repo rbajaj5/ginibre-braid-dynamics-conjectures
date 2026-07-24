@@ -173,6 +173,139 @@ exist. Thus a composite knot can have prime determinant.
 **Scope warning:** A prime value of `|2-trace(rho_-1(beta))|` is an arithmetic
 feature, not a primality certificate for the closed knot.
 
+## T9. Exact Reduction of an Invariant Three-Dimensional Spectral Block
+
+Let `H` be Hermitian, let `V` contain three orthonormal eigenvectors of `H`,
+and let `Lambda_3` be their eigenvalue matrix. For any complex `3 x 3` path
+`C(t)`,
+
+```text
+A(t) = H + epsilon V C(t) V*
+```
+
+is unitarily similar to
+
+```text
+(Lambda_3 + epsilon C(t)) direct_sum Lambda_out.
+```
+
+The active eigenvalues are therefore exactly those of the `3 x 3` block, and
+the outside eigenvalues remain fixed.
+
+**Status:** `proved_exact` by a change to the eigenvector basis.
+
+**Scope warning:** A loss of geometric isolation from a fixed outside
+eigenvalue is not dynamical block mixing. The latter requires an off-block
+coupling.
+
+## T10. Pure-Braid Pair Winding Is an Additive Integer Vector
+
+For a pure B3 word, let `c_ij` be the signed number of crossings between the
+fixed initial strand labels `i` and `j`. Then each `c_ij` is even and
+
+```text
+ell(beta) = (c_01/2, c_02/2, c_12/2) in Z^3
+```
+
+is the vector of pairwise winding numbers. For pure braids,
+
+```text
+ell(alpha beta) = ell(alpha) + ell(beta)
+exp_sum(beta) = 2 sum_{i<j} ell_ij(beta).
+```
+
+Mirror and inverse negate the vector.
+
+**Status:** `standard_theorem` with the signed-word derivation included in
+`BLOCK_PAIR_WINDING_THEOREMS.md` and checked exhaustively on bounded words.
+
+## T11. Pair Winding Does Not Detect Packet Order
+
+For `P=sigma_1^2` and `Q=sigma_2^2`,
+
+```text
+ell(PQ) = ell(QP) = (1,0,1),
+```
+
+but
+
+```text
+rho_-1(PQ) = [[-3,2],[-2,1]]
+rho_-1(QP) = [[1,2],[-2,-3]].
+```
+
+The matrices differ, so the braids differ. Even the full three-coordinate
+pair-winding vector is therefore order blind.
+
+**Status:** `proved_exact`.
+
+## T12. A Gap-Normalized No-Winding Region
+
+Let `Lambda_3=diag(lambda_1,lambda_2,lambda_3)` have minimum pair gap `g_min`.
+Let `C(0)=C(T)=0`, and set
+
+```text
+r = epsilon sup_t ||C(t)||_2.
+```
+
+If `2r < g_min`, the eigenvalue loop of `Lambda_3+epsilon C(t)` has zero
+winding in every labelled pair coordinate.
+
+**Status:** `proved_exact` from Bauer-Fike, disjoint spectral clusters, and a
+null-homotopy of every relative-coordinate loop.
+
+**Scope warning:** The reverse implication is false in general. Crossing the
+amplitude threshold permits winding but does not force it.
+
+## T13. Weak Off-Block Coupling Produces a Resolvent Self-Energy
+
+For
+
+```text
+A_delta(t) =
+  [[Lambda_3+epsilon C(t), delta B(t)],
+   [delta D(t),            H_out   ]],
+```
+
+and `z` outside the spectrum of `H_out`,
+
+```text
+det(zI-A_delta)
+  = det(zI-H_out)
+    det(zI_3-Lambda_3-epsilon C(t)
+        -delta^2 B(t)(zI-H_out)^(-1)D(t)).
+```
+
+**Status:** `proved_exact` by the Schur-complement determinant identity.
+
+**Scope warning:** The identity does not itself determine the stochastic size
+or topology induced by the self-energy.
+
+## T14. Finite-Range CLT for Additive Pair-Winding Episodes
+
+Let `(X_k)` be a strictly stationary `m`-dependent sequence of pair-winding
+vectors in `Z^3`, with mean `mu` and a finite `2+eta` moment for some
+`eta>0`. Then
+
+```text
+n^(-1/2) sum_{k=1}^n (X_k-mu)
+  converges in law to Normal(0,Sigma),
+```
+
+where
+
+```text
+Sigma = sum_{h=-m}^m Cov(X_0,X_h).
+```
+
+The Gaussian law may be degenerate.
+
+**Status:** `standard_theorem`, obtained from the central limit theorem for
+`m`-dependent variables and the Cramer-Wold device.
+
+**Scope warning:** The theorem does not prove that Ginibre-derived episodes are
+stationary, finite-range dependent, or even canonically decomposable.
+
 ## C1. Overlap-Conditioned Local Crossing Law
 
 For stationary complex or elliptic Ginibre matrix OU dynamics, local projected
@@ -320,10 +453,10 @@ discriminant distance and overlaps.
 
 ## C13. Local-Dependence CLT for Additive Holonomy Shadows
 
-Under a stationary mixing regime, Pardon-style block decomposition can support
-limit theorems for additive or logarithmic holonomy coordinates. It does not
-directly imply a central limit theorem for full braids, closure knot types, or
-minimal word length.
+Under a stationary mixing regime with a controlled block decomposition,
+additive or logarithmic holonomy coordinates may satisfy a central limit
+theorem. This does not directly imply a limit theorem for full braids, closure
+knot types, or minimal word length.
 
 **Falsifier:** Dependence remains long-range at every proposed block scale, or
 no controlled additive decomposition exists.
@@ -357,6 +490,98 @@ prime determinant or a modular trace value.
 
 **Falsifier:** The arithmetic distribution agrees with the matched word-null
 model, or any apparent effect is explained by length and component filtering.
+
+## C16. Gap-Normalized Pair-Winding Onset
+
+For a fixed closed local-driver family, the onset and low-order moments of
+active pair winding are organized by
+
+```text
+kappa = 2 epsilon sup_t ||C(t)||_2 / g_min.
+```
+
+T12 proves exact zero support for `kappa<1`. The conjectural part is that, after
+matching driver duration and regularity, winding laws from different local gap
+scales exhibit a nondegenerate collapse for `kappa>1`.
+
+**Falsifier:** Above the exact threshold, matched `kappa` values retain
+order-one dependence on the unscaled local gap.
+
+## C17. Exact-Block and Weak-Coupling Pocket Regimes Differ
+
+In the exact invariant-subspace model of T9, outside eigenvalues affect only
+the geometric isolation filter. Under a nonzero off-block coupling, the
+resolvent self-energy in T13 changes the active winding law. Moderate-isolation
+motif pockets and high-isolation long-word pockets therefore need not survive
+with the same frequencies after weak coupling is introduced.
+
+**Falsifier:** After matching the active `3 x 3` path and local gaps, varying
+the declared off-block coupling has no reproducible effect before reliability
+fails.
+
+## C18. Spectral-Edge Suppression of Pair Winding
+
+After local gap unfolding and driver-clock matching, selected triples near the
+boundary of a finite Ginibre spectrum have a lower clean pair-winding rate than
+bulk triples. The proposed mechanism is anisotropic spectral geometry together
+with stronger sensitivity to the outside resolvent, not a universal statement
+about every ensemble called a hard-edge ensemble.
+
+**Falsifier:** Edge and bulk pair-winding laws agree after the declared
+normalization, or the direction of the effect is not stable with matrix size.
+
+## C19. Resolvent-Clock Collapse for Weakly Coupled Blocks
+
+For small off-block coupling, an integrated self-energy scale such as
+
+```text
+R_T = integral_0^T ||B(t)(z(t)I-H_out)^(-1)D(t)|| dt
+```
+
+acts as a more effective event clock for pair winding and isolation loss than
+elapsed time alone.
+
+**Falsifier:** Conditioning on `R_T` adds no information beyond active gaps,
+driver amplitude, and elapsed time.
+
+## C20. Ginibre Episode Reduction Beyond Finite-Range Dependence
+
+Local Ginibre pair winding admits a stationary closed-episode decomposition
+whose dependence is weak enough for an additive-functional CLT. Under that
+decomposition, centered cumulative pair winding has the covariance predicted
+by its convergent lag-covariance series.
+
+T14 settles the abstract finite-range-dependent case. The conjectural work is
+to construct episodes from the matrix process, control their singular
+near-discriminant behavior, and prove sufficient mixing or approximation by an
+`m`-dependent sequence.
+
+**Scope:** No CLT is claimed for full braid words, knot names, or minimal word
+length.
+
+**Falsifier:** No stable closed-episode decomposition exists, dependence is not
+summable under any declared event clock, or normalized pair-winding sums have a
+non-Gaussian limit despite the proposed moment and mixing bounds.
+
+## C21. Overlap-Graph Locality Controls Winding Covariance
+
+For overlapping local spectral triples, long-run covariance of pair-winding
+increments is organized by the graph of shared eigenvalue labels and
+eigenvector-overlap strength. Disjoint, spectrally separated triples become
+asymptotically weakly dependent after event-clock normalization.
+
+**Falsifier:** Disjoint triples retain order-one covariance after separation,
+gap, overlap, and common-driver effects are controlled.
+
+## C22. Closed-Driver Winding Universality After Clock Matching
+
+Brownian bridges, OU bridges, and smooth closed Gaussian drivers with matched
+quadratic variation, endpoint closure, and gap-normalized event clock have the
+same limiting first-level pair-winding law, while their higher-order braid or
+holonomy laws can remain different.
+
+**Falsifier:** First-level winding discrepancies remain bounded away from zero
+under the declared matching and scaling limit.
 
 ## Continuous-Object Note
 

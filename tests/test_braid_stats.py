@@ -21,12 +21,14 @@ from src.braid_stats import (  # noqa: E402
     free_reduce,
     generator_balance,
     induced_permutation,
+    labeled_pair_crossing_sums,
     matrix2_determinant,
     matrix2_multiply,
     matrix2_power,
     matrix2_trace,
     mirror,
     pair_switch_count,
+    pure_pair_winding_vector,
     reduced_burau_minus_one,
     signature_level_two_distance,
     sl2_trace_power_sequence,
@@ -101,6 +103,39 @@ class BraidStatsTests(unittest.TestCase):
         self.assertGreater(
             signature_level_two_distance(left_level_two, right_level_two),
             0.1,
+        )
+
+    def test_exact_pure_pair_winding_fixtures(self) -> None:
+        fixtures = {
+            (1, 1): (1, 0, 0),
+            (2, 2): (0, 0, 1),
+            (1, 2) * 3: (1, 1, 1),
+            (-2, -1) * 3: (-1, -1, -1),
+        }
+        for word, expected in fixtures.items():
+            self.assertEqual(pure_pair_winding_vector(word), expected)
+            self.assertEqual(
+                labeled_pair_crossing_sums(word),
+                tuple(2 * value for value in expected),
+            )
+        with self.assertRaises(ValueError):
+            pure_pair_winding_vector((1,))
+
+    def test_pair_winding_is_additive_but_order_blind(self) -> None:
+        first = (1, 1)
+        second = (2, 2)
+        expected = tuple(
+            left + right
+            for left, right in zip(
+                pure_pair_winding_vector(first),
+                pure_pair_winding_vector(second),
+            )
+        )
+        self.assertEqual(pure_pair_winding_vector(first + second), expected)
+        self.assertEqual(pure_pair_winding_vector(second + first), expected)
+        self.assertNotEqual(
+            reduced_burau_minus_one(first + second),
+            reduced_burau_minus_one(second + first),
         )
 
     def test_burau_minus_one_is_an_sl2_braid_representation(self) -> None:

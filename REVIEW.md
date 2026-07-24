@@ -29,6 +29,18 @@ privately supplied email address. The address is intentionally not stored here.
 12. Confirm that no prime determinant is treated as a prime-knot certificate.
 13. Select a proof assistant and review the dependency order in
     `FORMALIZATION_BLUEPRINT.md`.
+14. Verify the fixed-label convention and parity argument for T10.
+15. Check the exact `1122`/`2211` Burau witness in T11.
+16. Check that T9's invariant-subspace model cannot be described as having
+    dynamical outside-spectrum mixing.
+17. Audit the endpoint closure, strict gap inequality, spectral-labelling
+    argument, and winding conclusion in T12.
+18. Verify every sign and invertibility condition in the Schur-complement
+    identity T13.
+19. Keep C16-C22 conjectural and separate exact-block predictions from
+    weak-coupling resolvent predictions.
+20. Check that T14 is only conditional and that C20 still carries the burden
+    of constructing and controlling Ginibre-derived episodes.
 
 ## Suggested Review Output
 

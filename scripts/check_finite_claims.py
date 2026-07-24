@@ -21,6 +21,7 @@ from src.braid_stats import (  # noqa: E402
     IDENTITY_MATRIX_2,
     all_words,
     artin_word_point_path,
+    braid_inverse,
     closure_component_count,
     discriminant_winding,
     dominant_generator_fraction,
@@ -28,6 +29,7 @@ from src.braid_stats import (  # noqa: E402
     free_reduce,
     generator_balance,
     induced_permutation,
+    labeled_pair_crossing_sums,
     matrix2_determinant,
     matrix2_multiply,
     matrix2_power,
@@ -35,6 +37,7 @@ from src.braid_stats import (  # noqa: E402
     mirror,
     motif_count,
     pair_switch_count,
+    pure_pair_winding_vector,
     reduced_burau_minus_one,
     signature_level_two_distance,
     sl2_trace_power_sequence,
@@ -194,6 +197,73 @@ def check_pair_log_order_fixture() -> dict[str, object]:
     }
 
 
+def check_pure_pair_winding(max_length: int) -> dict[str, object]:
+    checked_words = 0
+    pure_words_checked = 0
+    for length in range(max_length + 1):
+        for word in all_words(length):
+            checked_words += 1
+            if induced_permutation(word) != (0, 1, 2):
+                continue
+            pure_words_checked += 1
+            crossing_sums = labeled_pair_crossing_sums(word)
+            winding = pure_pair_winding_vector(word)
+            assert crossing_sums == tuple(2 * value for value in winding)
+            assert 2 * sum(winding) == sum(1 if x > 0 else -1 for x in word)
+            assert pure_pair_winding_vector(mirror(word)) == tuple(
+                -value for value in winding
+            )
+            assert pure_pair_winding_vector(braid_inverse(word)) == tuple(
+                -value for value in winding
+            )
+
+    short_pure_words = [
+        word
+        for length in range(min(max_length, 4) + 1)
+        for word in all_words(length)
+        if induced_permutation(word) == (0, 1, 2)
+    ]
+    additivity_comparisons = 0
+    for left in short_pure_words:
+        for right in short_pure_words:
+            expected = tuple(
+                x + y
+                for x, y in zip(
+                    pure_pair_winding_vector(left),
+                    pure_pair_winding_vector(right),
+                )
+            )
+            assert pure_pair_winding_vector(left + right) == expected
+            additivity_comparisons += 1
+
+    first = (1, 1)
+    second = (2, 2)
+    assert pure_pair_winding_vector(first + second) == (1, 0, 1)
+    assert pure_pair_winding_vector(second + first) == (1, 0, 1)
+    assert reduced_burau_minus_one(first + second) != reduced_burau_minus_one(
+        second + first
+    )
+
+    return {
+        "claim_id": "T10-T11",
+        "status": "proved_bounded",
+        "max_word_length": max_length,
+        "checked_words": checked_words,
+        "pure_words_checked": pure_words_checked,
+        "additivity_comparisons": additivity_comparisons,
+        "order_blind_fixture": {
+            "first_word": list(first + second),
+            "second_word": list(second + first),
+            "shared_pair_winding": [1, 0, 1],
+        },
+        "statement": (
+            "Pure labelled-pair crossing sums are even; pair winding is "
+            "additive and mirror/inverse antisymmetric; and the exact 1122 "
+            "versus 2211 fixture proves that first-level winding is order blind."
+        ),
+    }
+
+
 def check_burau_arithmetic(max_length: int) -> dict[str, object]:
     sigma1 = BURAU_MINUS_ONE[1]
     sigma2 = BURAU_MINUS_ONE[2]
@@ -269,6 +339,9 @@ def render_markdown(payload: dict[str, object]) -> str:
     arithmetic = next(
         claim for claim in payload["claims"] if claim["claim_id"] == "T4-T7"
     )
+    pair_winding = next(
+        claim for claim in payload["claims"] if claim["claim_id"] == "T10-T11"
+    )
     lines.extend(
         [
             "",
@@ -289,6 +362,21 @@ def render_markdown(payload: dict[str, object]) -> str:
                     for name, value in arithmetic["known_knot_fixtures"].items()
                 )
                 + "."
+            ),
+            "",
+            "## Pure Pair-Winding Regression",
+            "",
+            (
+                f"- Pure words checked for parity and symmetry: "
+                f"`{pair_winding['pure_words_checked']}`."
+            ),
+            (
+                f"- Exact additivity comparisons: "
+                f"`{pair_winding['additivity_comparisons']}`."
+            ),
+            (
+                "- Order-blindness fixture: `1122` and `2211` share pair "
+                "winding `(1,0,1)` but have unequal Burau matrices."
             ),
             "",
             "## Interpretation",
@@ -322,6 +410,7 @@ def main() -> int:
             check_discriminant_winding(min(args.max_word_length, 6)),
             check_pair_log_order_fixture(),
             check_burau_arithmetic(args.max_word_length),
+            check_pure_pair_winding(args.max_word_length),
         ],
         "asymptotic_conjectures_proved": [],
     }

@@ -11,6 +11,12 @@
 | T6 | One-component B3 closures have odd determinant shadow | `proved_exact` | Reduction modulo two and `SL(2,F_2)=S3` |
 | T7 | Traces of repeated braid packets obey a second-order recurrence | `proved_exact` | Cayley-Hamilton |
 | T8 | Two-bridge knots are prime and have determinant equal to the Schubert numerator | `standard_theorem` | Schubert classification and double branched cover |
+| T9 | An invariant three-dimensional perturbation reduces exactly to its active block | `proved_exact` | Unitary change to the eigenvector basis |
+| T10 | Pure B3 pair winding is an additive integer vector | `standard_theorem` | Pure-braid abelianization plus exact label tracking |
+| T11 | Pair winding does not detect packet order | `proved_exact` | Equal winding vectors and unequal Burau matrices for `1122` and `2211` |
+| T12 | Pair winding vanishes below the gap-normalized amplitude threshold | `proved_exact` | Bauer-Fike enclosure plus null-homotopy |
+| T13 | Weak off-block coupling enters through a resolvent self-energy | `proved_exact` | Schur-complement determinant identity |
+| T14 | Stationary finite-range-dependent pair-winding episodes obey a multivariate CLT | `standard_theorem` | Hoeffding-Robbins plus Cramer-Wold |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -29,11 +35,19 @@
 | C10 | Bridge deck law differs from matched word-IID law | `open` | Universal-cover formulation is standard; Ginibre comparison is untested |
 | C11 | Degree-two holonomy predicts interleaving | `open` | Canonical order fixture passes; corpus prediction is untested |
 | C12 | Discriminant-stratum packetization | `open` | Requires time-refined paths and overlap data |
-| C13 | Local-dependence CLT for additive holonomy shadows | `open` | Pardon-style architecture only; no mixing proof |
+| C13 | Local-dependence CLT for additive holonomy shadows | `open` | No controlled block decomposition or mixing proof |
 | C14 | Modular-trace law separates local driver ensembles | `open` | Exact observable; no held-out source comparison |
 | C15 | Arithmetic bias within validated prime-knot closures | `open` | Requires independent prime-knot validation |
+| C16 | Gap-normalized pair-winding onset | `open` | T12 proves only the zero-winding side of the threshold |
+| C17 | Exact-block and weak-coupling pocket regimes differ | `open` | T9 and T13 separate the models but do not compare their laws |
+| C18 | Spectral-edge suppression of pair winding | `open` | No edge asymptotic or matched finite-size proof |
+| C19 | Resolvent-clock collapse for weakly coupled blocks | `open` | Exact self-energy exists; its stochastic clock law is unproved |
+| C20 | Ginibre episode reduction beyond finite-range dependence | `open` | T14 resolves the abstract finite-range case; the process reduction is missing |
+| C21 | Overlap-graph locality controls winding covariance | `open` | No covariance decay theorem for overlapping spectral windows |
+| C22 | Closed-driver winding universality after clock matching | `open` | No invariance principle for singular relative-coordinate winding |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
-the exact integer arithmetic behind T4-T7. It does not prove C1-C15 or a new
+the exact integer arithmetic behind T4-T7 and pair-winding identities behind
+T10-T11. It does not prove C1-C22 or a new
 Ginibre asymptotic theorem.

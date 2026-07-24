@@ -130,8 +130,39 @@ geometric statement: nontrivial two-bridge knots are prime. The existence of
 nontrivial Alexander-one knots prevents determinant primality from becoming a
 general prime-knot test.
 
-## Pardon Methodological Analogy
+## Pure Braids and Pairwise Linking Coordinates
 
+- Emil Artin, "Theory of braids," *Annals of Mathematics* 48 (1947), 101-126.
+  https://doi.org/10.2307/1969218
+- Joan S. Birman and Tara E. Brendle, "Braids: A Survey," in *Handbook
+  of Knot Theory* (2005), 19-103.
+  https://www.math.columbia.edu/~jb/Handbook-21.pdf
+
+The abelianization of the pure braid group records one integer for every
+labelled strand pair. In the signed-word convention used here, those integers
+are half the corresponding labelled-pair signed crossing sums. This exact
+first-level shadow is useful but cannot recover packet order.
+
+## Matrix Perturbation and Block Reduction
+
+- Friedrich L. Bauer and C. T. Fike, "Norms and exclusion theorems,"
+  *Numerische Mathematik* 2 (1960), 137-141.
+  https://doi.org/10.1007/BF01386217
+- Douglas E. Crabtree and Emilie V. Haynsworth, "An identity for the Schur
+  complement of a matrix," *Proceedings of the American Mathematical Society*
+  22 (1969), 364-366.
+  https://doi.org/10.1090/S0002-9939-1969-0255573-1
+
+Bauer-Fike supplies the deterministic no-winding region for a diagonal active
+block. The Schur-complement identity shows exactly how an outside spectral
+block enters after genuine off-block coupling is added.
+
+## Optional Local-Dependence Analogy
+
+- Wassily Hoeffding and Herbert Robbins, "The central limit theorem for
+  dependent random variables," *Duke Mathematical Journal* 15 (1948),
+  773-780.
+  https://doi.org/10.1215/S0012-7094-48-01568-3
 - John Pardon, "Central limit theorems for random polygons in an arbitrary
   convex set," *Annals of Probability* 39 (2011), 881-903.
   https://doi.org/10.1214/10-AOP568
@@ -139,13 +170,14 @@ general prime-knot test.
   *Journal of Theoretical Probability* 25 (2012), 823-833.
   https://doi.org/10.1007/s10959-011-0376-4
 
-Pardon's transferable ingredients are local decomposition, moment control, and
-quantitative dependence estimates. They are plausible for additive holonomy
-coordinates, not automatically for full braid classes or knot types.
+These papers provide one possible model for local decomposition, moment
+control, and quantitative dependence estimates. C13 and C20 do not depend on
+their names or claim that polygon arguments automatically transfer. Any braid
+application must independently establish its own decomposition and mixing.
 
 ## Scope Note
 
 The stochastic objects here are non-Hermitian matrix processes, planar
 eigenvalue configurations, and their braid-valued path observables. Classical
-topology, KZ monodromy, Brownian braids, and Pardon's probability methods are
-used as boundaries and proof architectures, not claimed as new results.
+topology, KZ monodromy, Brownian braids, and local-dependence methods are used
+as boundaries and possible proof architectures, not claimed as new results.

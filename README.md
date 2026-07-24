@@ -75,6 +75,9 @@ promoted to asymptotic theorems.
   diffusion generators, deck laws, KZ holonomy, and new conjectures.
 - [NUMBER_THEORY_AND_PRIME_KNOTS.md](NUMBER_THEORY_AND_PRIME_KNOTS.md):
   the B3 modular representation, determinant traces, and prime-knot cautions.
+- [BLOCK_PAIR_WINDING_THEOREMS.md](BLOCK_PAIR_WINDING_THEOREMS.md):
+  exact local-block reduction, pair-winding coordinates, amplitude threshold,
+  and the weak-coupling resolvent identity.
 - [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
   proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
@@ -124,6 +127,17 @@ representation at `t=-1` maps B3 into `SL(2,Z)`. For a knot closure, its
 determinant is `|2-trace(M)|`; powers of a braid packet therefore obey an exact
 Cayley-Hamilton trace recurrence. This is a useful number-theoretic observable,
 but a prime determinant is not a proof that the closure is a prime knot.
+
+The symbolic block branch adds a third exact layer. A perturbation embedded
+strictly through selected eigenvectors reduces to an autonomous `3 x 3`
+spectral block; pure pair winding is an additive `Z^3` shadow but provably
+forgets packet order; and winding is impossible when twice the perturbation
+norm is smaller than the minimum active gap. Genuine influence from the
+outside spectrum begins only after an off-block coupling is introduced, where
+the Schur complement exposes an exact resolvent self-energy. A standard
+finite-range-dependent CLT also settles the abstract additive pair-winding
+limit under explicit stationarity, moment, and dependence assumptions; proving
+that Ginibre-derived episodes satisfy such assumptions remains open.
 
 ## Research Discipline
 
