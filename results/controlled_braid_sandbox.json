@@ -1,0 +1,665 @@
+{
+  "generated_utc": "2026-07-24T23:41:23.863807+00:00",
+  "configuration": {
+    "trials": 500,
+    "sigmas": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "horizon": 1.0,
+    "steps_per_letter": 31,
+    "seed": 20260724
+  },
+  "quotient_control": [
+    {
+      "prime": 2,
+      "state_count": 6,
+      "expected_sl2_order": 6,
+      "cayley_diameter": 3,
+      "mean_shortest_word_length": 1.5
+    },
+    {
+      "prime": 3,
+      "state_count": 24,
+      "expected_sl2_order": 24,
+      "cayley_diameter": 4,
+      "mean_shortest_word_length": 2.25
+    },
+    {
+      "prime": 5,
+      "state_count": 120,
+      "expected_sl2_order": 120,
+      "cayley_diameter": 6,
+      "mean_shortest_word_length": 3.716666666666667
+    },
+    {
+      "prime": 7,
+      "state_count": 336,
+      "expected_sl2_order": 336,
+      "cayley_diameter": 7,
+      "mean_shortest_word_length": 4.833333333333333
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "pure_closed_1122",
+      "word": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "certificate_prime": 3,
+      "closure_mode": "labelled_return",
+      "induced_permutation": [
+        0,
+        1,
+        2
+      ],
+      "reference_sample_count": 125,
+      "reference_clearance": 0.9999999999999999,
+      "reference_discriminant_winding": 3.9999999999999964,
+      "target_quotient_state": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shortest_word_for_target_quotient": [
+        -1,
+        -2
+      ],
+      "shortest_quotient_word_length": 2,
+      "trials": 500,
+      "sigma": 0.1,
+      "horizon": 1.0,
+      "continuous_bridge_fidelity_lower_bound": 0.9999999998333446,
+      "safe_tube_count": 500,
+      "safe_tube_rate": 1.0,
+      "sampled_collision_free_count": 500,
+      "sampled_collision_free_rate": 1.0,
+      "quotient_match_count": 500,
+      "quotient_match_rate": 1.0,
+      "exact_projection_word_count": 500,
+      "exact_projection_word_rate": 1.0,
+      "extraction_error_count": 0,
+      "endpoint_error_max": 0.0,
+      "mean_maximum_agent_perturbation": 0.1279468358474849,
+      "minimum_sampled_pair_distance": 0.7584628103963968,
+      "different_word_examples": []
+    },
+    {
+      "fixture_id": "pure_closed_1122",
+      "word": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "certificate_prime": 3,
+      "closure_mode": "labelled_return",
+      "induced_permutation": [
+        0,
+        1,
+        2
+      ],
+      "reference_sample_count": 125,
+      "reference_clearance": 0.9999999999999999,
+      "reference_discriminant_winding": 3.9999999999999964,
+      "target_quotient_state": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shortest_word_for_target_quotient": [
+        -1,
+        -2
+      ],
+      "shortest_quotient_word_length": 2,
+      "trials": 500,
+      "sigma": 0.2,
+      "horizon": 1.0,
+      "continuous_bridge_fidelity_lower_bound": 0.9768345503652675,
+      "safe_tube_count": 500,
+      "safe_tube_rate": 1.0,
+      "sampled_collision_free_count": 500,
+      "sampled_collision_free_rate": 1.0,
+      "quotient_match_count": 500,
+      "quotient_match_rate": 1.0,
+      "exact_projection_word_count": 500,
+      "exact_projection_word_rate": 1.0,
+      "extraction_error_count": 0,
+      "endpoint_error_max": 0.0,
+      "mean_maximum_agent_perturbation": 0.2526844925024966,
+      "minimum_sampled_pair_distance": 0.4962963725917551,
+      "different_word_examples": []
+    },
+    {
+      "fixture_id": "pure_closed_1122",
+      "word": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "certificate_prime": 3,
+      "closure_mode": "labelled_return",
+      "induced_permutation": [
+        0,
+        1,
+        2
+      ],
+      "reference_sample_count": 125,
+      "reference_clearance": 0.9999999999999999,
+      "reference_discriminant_winding": 3.9999999999999964,
+      "target_quotient_state": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shortest_word_for_target_quotient": [
+        -1,
+        -2
+      ],
+      "shortest_quotient_word_length": 2,
+      "trials": 500,
+      "sigma": 0.3,
+      "horizon": 1.0,
+      "continuous_bridge_fidelity_lower_bound": 0.25388171173460383,
+      "safe_tube_count": 476,
+      "safe_tube_rate": 0.952,
+      "sampled_collision_free_count": 500,
+      "sampled_collision_free_rate": 1.0,
+      "quotient_match_count": 500,
+      "quotient_match_rate": 1.0,
+      "exact_projection_word_count": 497,
+      "exact_projection_word_rate": 0.994,
+      "extraction_error_count": 0,
+      "endpoint_error_max": 0.0,
+      "mean_maximum_agent_perturbation": 0.3793928467260976,
+      "minimum_sampled_pair_distance": 0.2294738176398066,
+      "different_word_examples": [
+        {
+          "trial": 44,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            1,
+            2,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 135,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            1,
+            2,
+            -2,
+            2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 378,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            1,
+            2,
+            -2,
+            2,
+            2
+          ],
+          "quotient_match": true
+        }
+      ]
+    },
+    {
+      "fixture_id": "pure_closed_1122",
+      "word": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "certificate_prime": 3,
+      "closure_mode": "labelled_return",
+      "induced_permutation": [
+        0,
+        1,
+        2
+      ],
+      "reference_sample_count": 125,
+      "reference_clearance": 0.9999999999999999,
+      "reference_discriminant_winding": 3.9999999999999964,
+      "target_quotient_state": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shortest_word_for_target_quotient": [
+        -1,
+        -2
+      ],
+      "shortest_quotient_word_length": 2,
+      "trials": 500,
+      "sigma": 0.4,
+      "horizon": 1.0,
+      "continuous_bridge_fidelity_lower_bound": 0.0,
+      "safe_tube_count": 233,
+      "safe_tube_rate": 0.466,
+      "sampled_collision_free_count": 500,
+      "sampled_collision_free_rate": 1.0,
+      "quotient_match_count": 500,
+      "quotient_match_rate": 1.0,
+      "exact_projection_word_count": 484,
+      "exact_projection_word_rate": 0.968,
+      "extraction_error_count": 0,
+      "endpoint_error_max": 0.0,
+      "mean_maximum_agent_perturbation": 0.5157167350237207,
+      "minimum_sampled_pair_distance": 0.030834331371769295,
+      "different_word_examples": [
+        {
+          "trial": 8,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            1,
+            2,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 13,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            -1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 47,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            1,
+            2,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 95,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            1,
+            2,
+            -2,
+            2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 106,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            -1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "quotient_match": true
+        }
+      ]
+    },
+    {
+      "fixture_id": "permuted_closed_12",
+      "word": [
+        1,
+        2
+      ],
+      "certificate_prime": 2,
+      "closure_mode": "unlabelled_return_with_permutation",
+      "induced_permutation": [
+        1,
+        2,
+        0
+      ],
+      "reference_sample_count": 63,
+      "reference_clearance": 0.9999999999999999,
+      "reference_discriminant_winding": 2.0,
+      "target_quotient_state": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shortest_word_for_target_quotient": [
+        1,
+        2
+      ],
+      "shortest_quotient_word_length": 2,
+      "trials": 500,
+      "sigma": 0.1,
+      "horizon": 1.0,
+      "continuous_bridge_fidelity_lower_bound": 0.9999999998333446,
+      "safe_tube_count": 500,
+      "safe_tube_rate": 1.0,
+      "sampled_collision_free_count": 500,
+      "sampled_collision_free_rate": 1.0,
+      "quotient_match_count": 500,
+      "quotient_match_rate": 1.0,
+      "exact_projection_word_count": 500,
+      "exact_projection_word_rate": 1.0,
+      "extraction_error_count": 0,
+      "endpoint_error_max": 0.0,
+      "mean_maximum_agent_perturbation": 0.12571608775307133,
+      "minimum_sampled_pair_distance": 0.7501816753613422,
+      "different_word_examples": []
+    },
+    {
+      "fixture_id": "permuted_closed_12",
+      "word": [
+        1,
+        2
+      ],
+      "certificate_prime": 2,
+      "closure_mode": "unlabelled_return_with_permutation",
+      "induced_permutation": [
+        1,
+        2,
+        0
+      ],
+      "reference_sample_count": 63,
+      "reference_clearance": 0.9999999999999999,
+      "reference_discriminant_winding": 2.0,
+      "target_quotient_state": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shortest_word_for_target_quotient": [
+        1,
+        2
+      ],
+      "shortest_quotient_word_length": 2,
+      "trials": 500,
+      "sigma": 0.2,
+      "horizon": 1.0,
+      "continuous_bridge_fidelity_lower_bound": 0.9768345503652675,
+      "safe_tube_count": 500,
+      "safe_tube_rate": 1.0,
+      "sampled_collision_free_count": 500,
+      "sampled_collision_free_rate": 1.0,
+      "quotient_match_count": 500,
+      "quotient_match_rate": 1.0,
+      "exact_projection_word_count": 500,
+      "exact_projection_word_rate": 1.0,
+      "extraction_error_count": 0,
+      "endpoint_error_max": 0.0,
+      "mean_maximum_agent_perturbation": 0.24887964895709905,
+      "minimum_sampled_pair_distance": 0.4945074377118815,
+      "different_word_examples": []
+    },
+    {
+      "fixture_id": "permuted_closed_12",
+      "word": [
+        1,
+        2
+      ],
+      "certificate_prime": 2,
+      "closure_mode": "unlabelled_return_with_permutation",
+      "induced_permutation": [
+        1,
+        2,
+        0
+      ],
+      "reference_sample_count": 63,
+      "reference_clearance": 0.9999999999999999,
+      "reference_discriminant_winding": 2.0,
+      "target_quotient_state": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shortest_word_for_target_quotient": [
+        1,
+        2
+      ],
+      "shortest_quotient_word_length": 2,
+      "trials": 500,
+      "sigma": 0.3,
+      "horizon": 1.0,
+      "continuous_bridge_fidelity_lower_bound": 0.25388171173460383,
+      "safe_tube_count": 468,
+      "safe_tube_rate": 0.936,
+      "sampled_collision_free_count": 500,
+      "sampled_collision_free_rate": 1.0,
+      "quotient_match_count": 500,
+      "quotient_match_rate": 1.0,
+      "exact_projection_word_count": 495,
+      "exact_projection_word_rate": 0.99,
+      "extraction_error_count": 0,
+      "endpoint_error_max": 0.0,
+      "mean_maximum_agent_perturbation": 0.3766246021706495,
+      "minimum_sampled_pair_distance": 0.25609366784587034,
+      "different_word_examples": [
+        {
+          "trial": 43,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 167,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            -1,
+            1,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 363,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 366,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 452,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        }
+      ]
+    },
+    {
+      "fixture_id": "permuted_closed_12",
+      "word": [
+        1,
+        2
+      ],
+      "certificate_prime": 2,
+      "closure_mode": "unlabelled_return_with_permutation",
+      "induced_permutation": [
+        1,
+        2,
+        0
+      ],
+      "reference_sample_count": 63,
+      "reference_clearance": 0.9999999999999999,
+      "reference_discriminant_winding": 2.0,
+      "target_quotient_state": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shortest_word_for_target_quotient": [
+        1,
+        2
+      ],
+      "shortest_quotient_word_length": 2,
+      "trials": 500,
+      "sigma": 0.4,
+      "horizon": 1.0,
+      "continuous_bridge_fidelity_lower_bound": 0.0,
+      "safe_tube_count": 264,
+      "safe_tube_rate": 0.528,
+      "sampled_collision_free_count": 500,
+      "sampled_collision_free_rate": 1.0,
+      "quotient_match_count": 500,
+      "quotient_match_rate": 1.0,
+      "exact_projection_word_count": 473,
+      "exact_projection_word_rate": 0.946,
+      "extraction_error_count": 0,
+      "endpoint_error_max": 0.0,
+      "mean_maximum_agent_perturbation": 0.5078480180923979,
+      "minimum_sampled_pair_distance": 0.05263274887257199,
+      "different_word_examples": [
+        {
+          "trial": 11,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 28,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            -1,
+            1,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 48,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 58,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            -1,
+            1,
+            2
+          ],
+          "quotient_match": true
+        },
+        {
+          "trial": 62,
+          "status": "different_projection_word",
+          "extracted_word": [
+            1,
+            2,
+            -2,
+            2
+          ],
+          "quotient_match": true
+        }
+      ]
+    }
+  ]
+}

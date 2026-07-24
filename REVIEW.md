@@ -37,7 +37,7 @@ privately supplied email address. The address is intentionally not stored here.
     argument, and full configuration-space contraction in T12.
 18. Verify every sign and invertibility condition in the Schur-complement
     identity T13.
-19. Keep C16-C31 conjectural and separate exact-block predictions from
+19. Keep C16-C35 conjectural and separate exact-block predictions from
     weak-coupling resolvent predictions.
 20. Check that T14 is only conditional and that C20 still carries the burden
     of constructing and controlling Ginibre-derived episodes.
@@ -49,6 +49,17 @@ privately supplied email address. The address is intentionally not stored here.
     security claim.
 24. Audit C23-C31 for fixed-prime versus growing-prime scope and for marginal
     versus joint equidistribution.
+25. Verify the endpoint and clearance conventions in T20-T22.
+26. Check that T23 does not confuse asymptotic tracking with exact endpoint
+    return.
+27. Check the constants and independence assumptions in the T24
+    Brownian-bridge union bound.
+28. Keep finite-quotient task controllability distinct from physical swarm
+    controllability.
+29. Check that the Kitaev analogy never treats classical trajectories as
+    non-Abelian anyonic computation.
+30. Review C32-C35 as open control questions, especially local-to-global
+    composition in C35.
 
 ## Suggested Review Output
 

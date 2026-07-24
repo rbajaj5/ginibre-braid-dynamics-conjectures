@@ -492,9 +492,109 @@ T12 proves the event inclusion
 Every homomorphism maps the identity braid to the identity of its target.
 Taking probabilities proves both identity-atom inequalities in T19.
 
+## T20. Explicit Collision-Free Realization of Every Braid Word
+
+Place the labelled points at `0,1,...,n-1` on the real axis. For a signed
+generator `sigma_i^epsilon`, keep every point fixed except points `i` and
+`i+1`, and move those two points through opposite semicircles of radius
+`1/2` about their midpoint. The sign of the imaginary displacement selects
+the crossing sign. Concatenating these elementary paths realizes any signed
+Artin word.
+
+At every elementary move the active pair remains one unit apart. Every
+inactive point is at least one unit from the active pair at the endpoints,
+and the elementary semicircles do not contain an inactive point. Thus the
+path stays in ordered configuration space. Its endpoint permutation is the
+permutation induced by the word. A pure word gives labelled endpoint return;
+an arbitrary word gives return in unordered configuration space.
+
+## T21. Finite-Quotient Target Controllability
+
+T15 proves that the reductions of the two B3 Burau generators and their
+inverses generate `SL(2,F_p)`. Therefore the directed Cayley graph from the
+identity is connected. Breadth-first search in this finite graph terminates
+and returns a shortest signed Artin control word for every quotient state.
+
+This is exact controllability of the finite arithmetic shadow. It is not a
+controllability theorem for a physical vehicle model.
+
+## T22. Clearance-Tube Preservation
+
+Let `r_i(t)` be a reference braid with
+
+```text
+Delta = inf_t min_(i<j) |r_i(t)-r_j(t)| > 0.
+```
+
+Suppose a realized path `x_i(t)` has the same endpoints and satisfies
+
+```text
+sup_(i,t) |x_i(t)-r_i(t)| < Delta/2.
+```
+
+For the straight-line homotopy
+
+```text
+H_i(s,t) = (1-s)r_i(t) + s x_i(t),
+```
+
+the reverse triangle inequality gives
+
+```text
+|H_i-H_j|
+ >= |r_i-r_j| - s|x_i-r_i| - s|x_j-r_j|
+ > Delta-Delta = 0.
+```
+
+The homotopy is collision-free and fixes the endpoints, so both paths
+represent the same braid. This certifies the full braid class, not merely a
+finite quotient.
+
+## T23. Bounded-Disturbance Tracking Condition
+
+For the first-order plant and reference controller
+
+```text
+dot x_i = u_i + d_i,
+u_i = dot r_i - k(x_i-r_i),
+```
+
+the error `e_i=x_i-r_i` obeys `dot e_i=-k e_i+d_i`. If `e_i(0)=0` and
+`|d_i(t)|<=D`, variation of constants yields
+
+```text
+|e_i(t)| <= (D/k)(1-exp(-kt)) <= D/k.
+```
+
+Consequently `2D/k<Delta` puts the realized path inside the T22 clearance
+tube. Exact endpoint return additionally requires a terminal correction,
+bridge, or endpoint constraint; asymptotic tracking alone does not provide
+it.
+
+## T24. Brownian-Bridge Fidelity Lower Bound
+
+For a standard real Brownian bridge on `[0,T]`,
+
+```text
+P(sup_t |B(t)| >= a) <= 2 exp(-2a^2/T).
+```
+
+Apply this standard estimate to the two coordinates of each of `n`
+independent planar bridges with scale `sigma`, then use a union bound. If
+every real coordinate stays below `Delta/(2 sqrt(2))`, every planar
+perturbation stays below `Delta/2`, so T22 applies. Hence
+
+```text
+P(target braid retained)
+ >= max(0, 1 - 4n exp(-Delta^2/(4 sigma^2 T))).
+```
+
+The lower bound is conservative. Endpoint pinning without the clearance
+event does not guarantee the target braid.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
-It is not a substitute for the arguments above and does not prove C1-C31.
+It is not a substitute for the arguments above and does not prove C1-C35.

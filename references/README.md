@@ -194,6 +194,30 @@ control, and quantitative dependence estimates. C13 and C20 do not depend on
 their names or claim that polygon arguments automatically transfer. Any braid
 application must independently establish its own decomposition and mixing.
 
+## Controlled Braids and Topological Computation
+
+- Alexei Kitaev, "Fault-tolerant quantum computation by anyons," *Annals of
+  Physics* 303 (2003), 2-30.
+  https://arxiv.org/abs/quant-ph/9707021
+- Muqing Cao, Kun Cao, Shenghai Yuan, Kangcheng Liu, Yan Loi Wong, and Lihua
+  Xie, "Path Planning for Multiple Tethered Robots Using Topological Braids"
+  (2023).
+  https://arxiv.org/abs/2305.00271
+- Sergei Nechaev, Alexander Grosberg, and Anatoly Vershik, "Random walks on
+  braid groups: Brownian bridges, complexity and statistics" (1996).
+  https://cds.cern.ch/record/285710
+- Sergei Nechaev and Raphael Voituriez, "Conformal Geometry and Invariants of
+  3-strand Brownian Braids" (2004).
+  https://arxiv.org/abs/hep-th/0407008
+
+Cao et al. use finite braid patterns to avoid tether entanglement. The control
+sandbox studies the inverse design question: intentionally realize a selected
+finite braid while maintaining clearance. Kitaev supplies the conceptual
+computation analogy, but classical point particles or drones do not become a
+topological quantum computer merely by tracing a braid. Kitaev's model also
+requires non-Abelian anyons, a protected state space, a unitary braid-group
+representation, and fusion or measurement operations.
+
 ## Scope Note
 
 The stochastic objects here are non-Hermitian matrix processes, planar

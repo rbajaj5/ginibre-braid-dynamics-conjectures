@@ -81,6 +81,9 @@ promoted to asymptotic theorems.
 - [FINITE_QUOTIENT_RANDOMNESS.md](FINITE_QUOTIENT_RANDOMNESS.md):
   finite arithmetic projections, IID expander baselines, entropy boundaries,
   and source-dependent randomness conjectures.
+- [CONTROLLED_BRAID_SANDBOX.md](CONTROLLED_BRAID_SANDBOX.md):
+  target-braid synthesis, clearance-tube assurance, Brownian-bridge fidelity,
+  and the classical-versus-anyonic computation boundary.
 - [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
   proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
@@ -88,9 +91,13 @@ promoted to asymptotic theorems.
 - [PROOF_STATUS.md](PROOF_STATUS.md): proof and evidence ledger.
 - [proofs/README.md](proofs/README.md): exact arguments and automation limits.
 - [results/README.md](results/README.md): generated finite-check results.
+- [results/CONTROLLED_BRAID_SANDBOX_RESULTS.md](results/CONTROLLED_BRAID_SANDBOX_RESULTS.md):
+  generated finite control and Brownian-bridge results.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
+- `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
+- `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -100,6 +107,7 @@ Only the Python standard library is required.
 ```bash
 python -m unittest discover -s tests -v
 python scripts/check_finite_claims.py --max-word-length 8 --write-results
+python scripts/run_controlled_braid_sandbox.py --trials 500 --write-results
 ```
 
 ## What Is Actually New Here?
@@ -118,6 +126,13 @@ Ginibre or locally nonnormal matrix path
 especially when conditioned jointly on spectral-pocket geometry and
 eigenvector-overlap data. The present repository organizes that question; it
 does not yet prove a new asymptotic law.
+
+The control branch adds elementary but useful guarantees: every Artin word has
+an explicit collision-free realization; fixed-endpoint tracking within half
+the reference clearance preserves the full braid; and Brownian endpoint
+pinning has a quantitative, non-unit fidelity bound. These are classical
+control/topology sandbox results, not claims of fault-tolerant topological
+quantum computation.
 
 The newest branch replaces the informal phrase "continuous braid generator"
 with three precise objects: a configuration-space diffusion generator, its

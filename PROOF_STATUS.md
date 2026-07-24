@@ -22,6 +22,11 @@
 | T17 | The IID quotient baseline has logarithmic mixing time | `standard_theorem` | Bourgain-Gamburd uniform expansion |
 | T18 | Deterministic braid projections cannot increase min-entropy | `proved_exact` | Data processing for maximum point mass |
 | T19 | Small-amplitude drivers force an identity atom in every quotient | `proved_exact` | Probabilistic corollary of T12 |
+| T20 | Every signed Artin word has an explicit collision-free point-path realization | `proved_exact` | Concatenated semicircle generator paths |
+| T21 | Every modular Burau state has a shortest finite control word | `proved_exact` | T15 plus finite Cayley-graph breadth-first search |
+| T22 | A fixed-endpoint path inside half the reference clearance has the same braid | `proved_exact` | Collision-free straight-line homotopy |
+| T23 | First-order tracking preserves the braid when `2D/k<Delta` | `proved_exact` | Variation of constants plus T22 |
+| T24 | Independent planar Brownian bridges obey the stated target-fidelity lower bound | `standard_theorem` | Brownian-bridge supremum tail, union bound, and T22 |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -59,9 +64,14 @@
 | C29 | Weak coupling has an interior quotient-entropy optimum | `open` | Exact resolvent identity does not imply an entropy law |
 | C30 | Twisted-generator gap controls quotient mixing | `open` | Associated-bundle generator and boundary domain are not yet constructed |
 | C31 | Multi-prime outputs jointly equidistribute | `open` | Marginal mixing does not establish product mixing |
+| C32 | Minimum control energy has a braid-word geometry beyond reduced length | `open` | Requires an explicit plant, cost, and optimal-control analysis |
+| C33 | Target-braid bridge failures obey a clearance-controlled large-deviation law | `open` | T24 gives only a conservative lower bound |
+| C34 | Eigenvector overlaps determine local spectral-braid control authority | `open` | No controlled nonnormal eigenvalue SDE has been derived |
+| C35 | Decentralized local monitors compose into a global braid-state assurance case | `open` | Local quotient certificates do not yet imply global collision avoidance |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
 the exact integer arithmetic behind T4-T7 and pair-winding identities behind
-T10-T11 and finite-image conventions behind T15-T16. It does not prove C1-C31 or a new
+T10-T11 and finite-image conventions behind T15-T16. The separate control
+sandbox regression-checks T20-T24 fixtures. It does not prove C1-C35 or a new
 Ginibre asymptotic theorem.

@@ -9,7 +9,7 @@ any proof has already been reviewed or approved.
 Formalize the exact B3 arithmetic and pair-winding layers before attempting
 stochastic Ginibre claims. The finite-dimensional block identities can follow
 once a matrix library is selected. A Lean, Isabelle, or Coq development should
-not depend on floating point computation or knot-table software for T4-T19.
+not depend on floating point computation or knot-table software for T4-T24.
 
 ## Minimal Definitions
 
@@ -160,6 +160,10 @@ configuration loop. It should not be reduced to sampled numerical paths.
     expansion theorem.
 16. Check the conditioning convention used for min-entropy in T18.
 17. Confirm that T19 is an event inclusion and not an entropy lower bound.
+18. Formalize the elementary Artin generator path used in T20.
+19. Prove the fixed-endpoint clearance-tube homotopy in T22.
+20. Separate the elementary tracking estimate T23 from endpoint enforcement.
+21. Import a verified Brownian-bridge supremum estimate before formalizing T24.
 
 ## Automation Boundary
 

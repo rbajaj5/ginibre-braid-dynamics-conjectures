@@ -772,6 +772,105 @@ concatenated without silently double-counting shared randomness.
 **Falsifier:** Persistent cross-prime character correlations remain after each
 marginal has mixed.
 
+## Controlled-Braid Realization Layer
+
+This layer reverses the earlier observational question. Instead of asking
+which braid a stochastic path happened to produce, it asks how to synthesize
+and robustly track a prescribed braid task.
+
+## T20. Every Artin Word Has an Explicit Collision-Free Realization
+
+Every finite signed Artin word has a piecewise-smooth collision-free point
+path obtained by concatenating local semicircle exchanges. A pure word returns
+every labelled point to its initial position. A general word returns the
+unordered configuration while realizing its induced permutation.
+
+**Status:** `proved_exact`.
+
+## T21. Modular Burau Targets Are Finitely Controllable
+
+For every prime `p` and every state in `SL(2,F_p)`, a finite signed B3 word
+reaches that state from the identity under the modular Burau action. A
+breadth-first search of the finite Cayley graph returns a shortest such word.
+
+**Status:** `proved_exact`, using T15.
+
+## T22. Half-Clearance Tracking Preserves the Full Braid
+
+Let a reference braid path have minimum pair clearance `Delta>0`. Any path
+with the same endpoints and uniform per-agent tracking error strictly below
+`Delta/2` is homotopic to the reference through collision-free paths and
+therefore realizes the same full braid.
+
+**Status:** `proved_exact`.
+
+## T23. A First-Order Bounded-Disturbance Controller Enters the Braid Tube
+
+For `dot x=u+d`, the controller
+
+```text
+u=dot r-k(x-r)
+```
+
+has tracking error at most `D/k` when `|d|<=D` and the initial error is zero.
+Thus `2D/k<Delta` is sufficient for T22. Exact terminal return remains a
+separate endpoint-control obligation.
+
+**Status:** `proved_exact`.
+
+## T24. Brownian-Bridge Target Fidelity Has a Clearance Bound
+
+For `n` independent planar Brownian-bridge perturbations of scale `sigma` and
+horizon `T` around a reference path of clearance `Delta`, the probability of
+retaining the target braid is at least
+
+```text
+max(0, 1 - 4n exp(-Delta^2/(4 sigma^2 T))).
+```
+
+**Status:** `standard_theorem`; this is a Brownian-bridge supremum estimate
+combined with T22.
+
+## C32. Minimum Control Energy Has Nonabelian Word Geometry
+
+For a fixed collision model, clearance requirement, horizon, and agent
+dynamics, minimum energy for realizing a B3 target is not determined by
+reduced word length or exponent sum alone. Packet order and finite-quotient
+state contribute reproducible residual variation.
+
+**Falsifier:** After matching reduced length and endpoints, the optimal cost is
+fully determined by an abelian statistic across all tested target classes.
+
+## C33. Target-Braid Bridge Failures Follow a Clearance Large-Deviation Law
+
+For small bridge noise, the logarithmic failure probability for a prescribed
+braid is controlled at leading order by the narrowest reference clearance and
+an optimal escape path from its topological tube. T24 supplies only a
+conservative universal lower bound.
+
+**Falsifier:** Matched-clearance reference paths have incompatible small-noise
+rates that cannot be explained by their full tube geometry or dynamics.
+
+## C34. Eigenvector Overlaps Determine Spectral-Braid Control Authority
+
+For controlled nonnormal matrix paths, the actuation needed to steer a local
+eigenvalue triple through a target braid depends on left/right eigenvector
+overlaps even after local eigenvalue gaps are matched. Large overlaps can
+either amplify control authority or reduce robustness through sensitivity.
+
+**Falsifier:** Overlap data add no predictive power for control energy,
+tracking error, or intrusion after gaps and actuator norms are matched.
+
+## C35. Local Braid Monitors Can Form a Decentralized Assurance Layer
+
+For a swarm with only local two- and three-agent interactions, finite local
+braid-state monitors plus geometric barrier certificates can guarantee a
+declared global collision-free braid task under explicit communication and
+disturbance assumptions.
+
+**Falsifier:** A compatible collection of locally certified states admits a
+global collision or a forbidden global braid despite all declared assumptions.
+
 ## Continuous-Object Note
 
 The braid group is discrete. The relevant infinitesimal object is the generator
