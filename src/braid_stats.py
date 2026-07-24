@@ -8,6 +8,7 @@ from collections.abc import Iterable, Iterator, Sequence
 from itertools import product
 
 ALPHABET = (-2, -1, 1, 2)
+PAIR_CHANNELS = ((0, 1), (0, 2), (1, 2))
 
 
 def validate_word(word: Sequence[int]) -> None:
@@ -205,3 +206,85 @@ def artin_word_point_path(
         coordinates = list(path[-1])
 
     return tuple(path)
+
+
+def pair_log_increments(
+    point_path: Sequence[Sequence[complex]],
+) -> tuple[tuple[complex, ...], ...]:
+    """Sample normalized dlog increments for every fixed-label point pair.
+
+    The channels are (0,1), (0,2), and (1,2). Each increment approximates
+    dlog(z_i-z_j)/(2*pi*i). Fine sampling keeps the principal logarithm on the
+    local branch. The result is a path-level observable, not by itself a braid
+    invariant.
+    """
+    if len(point_path) < 2:
+        return ()
+    if any(len(points) != 3 for points in point_path):
+        raise ValueError("pair-log fixtures currently require exactly three points")
+
+    increments: list[tuple[complex, ...]] = []
+    normalizer = 2.0j * math.pi
+    for previous, current in zip(point_path, point_path[1:]):
+        sample: list[complex] = []
+        for left, right in PAIR_CHANNELS:
+            before = previous[left] - previous[right]
+            after = current[left] - current[right]
+            if before == 0 or after == 0:
+                raise ValueError("pair-log increments are undefined at collisions")
+            sample.append(cmath.log(after / before) / normalizer)
+        increments.append(tuple(sample))
+    return tuple(increments)
+
+
+def truncated_pair_log_signature(
+    point_path: Sequence[Sequence[complex]],
+) -> tuple[tuple[complex, ...], tuple[tuple[complex, ...], ...]]:
+    """Return levels one and two of the pair-log path signature.
+
+    For piecewise-linear increments dx, Chen concatenation gives
+
+        S1 <- S1 + dx
+        S2 <- S2 + old_S1 tensor dx + 1/2 dx tensor dx.
+
+    Level one records additive pair-log winding data. Level two is
+    order-sensitive and is a lightweight pre-discrete braid observable.
+    """
+    width = len(PAIR_CHANNELS)
+    level_one = [0.0j for _ in range(width)]
+    level_two = [[0.0j for _ in range(width)] for _ in range(width)]
+
+    for increment in pair_log_increments(point_path):
+        previous_level_one = tuple(level_one)
+        for left in range(width):
+            for right in range(width):
+                level_two[left][right] += (
+                    previous_level_one[left] * increment[right]
+                    + 0.5 * increment[left] * increment[right]
+                )
+        for channel in range(width):
+            level_one[channel] += increment[channel]
+
+    return (
+        tuple(level_one),
+        tuple(tuple(row) for row in level_two),
+    )
+
+
+def signature_level_two_distance(
+    left: Sequence[Sequence[complex]],
+    right: Sequence[Sequence[complex]],
+) -> float:
+    """Return the Euclidean distance between two level-two signatures."""
+    if len(left) != len(right) or any(
+        len(left_row) != len(right_row)
+        for left_row, right_row in zip(left, right)
+    ):
+        raise ValueError("signature levels must have matching square shapes")
+    return math.sqrt(
+        sum(
+            abs(left_value - right_value) ** 2
+            for left_row, right_row in zip(left, right)
+            for left_value, right_value in zip(left_row, right_row)
+        )
+    )

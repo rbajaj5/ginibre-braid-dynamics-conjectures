@@ -16,6 +16,10 @@
 - Satoshi Yabuoku, "Eigenvalue processes of elliptic Ginibre ensemble and their
   overlaps," arXiv:2004.05872.
   https://arxiv.org/abs/2004.05872
+- Syota Esaki, Makoto Katori, and Satoshi Yabuoku, "Eigenvalues,
+  eigenvector-overlaps, and regularized Fuglede-Kadison determinant of the
+  non-Hermitian matrix-valued Brownian motion," arXiv:2306.00300.
+  https://arxiv.org/abs/2306.00300
 
 ## Eigenvector Overlaps
 
@@ -53,14 +57,71 @@ finite-dimensional eigenvalue process of a nonnormal matrix OU diffusion.
   "Eigenvalue topology of non-Hermitian band structures in two and three
   dimensions," *Physical Review B* 106 (2022), L161401.
   https://doi.org/10.1103/PhysRevB.106.L161401
+- Yogesh S. S. Patil et al., "Measuring the knot of non-Hermitian degeneracies
+  and non-commuting braids," *Nature* 607 (2022), 271-275.
+  https://doi.org/10.1038/s41586-022-04796-w
+- Michael Lonne, "Braid monodromy of hypersurface singularities,"
+  arXiv:math/0602371.
+  https://arxiv.org/abs/math/0602371
 
 The configuration-space identity `pi_1(UConf_n(C)) = B_n` and the associated
 discriminant description are classical. This repository applies them to random
 matrix paths rather than claiming them as new.
 
+## Brownian Braids and Covering-Space Statistics
+
+- Sergei Nechaev and Raphael Voituriez, "Conformal geometry and invariants of
+  3-strand Brownian braids," *Nuclear Physics B* 714 (2005), 336-356.
+  https://doi.org/10.1016/j.nuclphysb.2005.02.019
+- Xi Geng and Gautam Iyer, "Long time asymptotics of heat kernels and Brownian
+  winding numbers on manifolds with boundary," *ALEA* 18 (2021), 1297-1323.
+  https://doi.org/10.30757/ALEA.v18-48
+
+Nechaev and Voituriez already study non-Abelian B3 statistics for independent
+planar Brownian particles using a universal-cover construction. The proposed
+Ginibre work must therefore distinguish itself through nonnormal
+matrix-generated dynamics, overlap conditioning, bridges, or new observables.
+
+## Infinitesimal Braids, KZ Monodromy, and Iterated Integrals
+
+- Toshitake Kohno, "On the holonomy Lie algebra and the nilpotent completion of
+  the fundamental group of the complement of hypersurfaces," *Nagoya
+  Mathematical Journal* 92 (1983), 21-37.
+  https://doi.org/10.1017/S0027763000020123
+- Toshitake Kohno, "Monodromy representations of braid groups and Yang-Baxter
+  equations," *Annales de l'Institut Fourier* 37(4) (1987), 139-160.
+  https://doi.org/10.5802/aif.1114
+- Toshitake Kohno, "Higher holonomy maps for hyperplane arrangements,"
+  *European Journal of Mathematics* 6 (2020), 905-927.
+  https://doi.org/10.1007/s40879-019-00382-z
+- Rafal Komendarczyk, Robin Koytcheff, and Ismar Volic, "Diagram complexes,
+  formality, and configuration space integrals for spaces of braids,"
+  arXiv:1805.09242.
+  https://arxiv.org/abs/1805.09242
+- Louis Funar, "Vassiliev invariants I: Braid groups and rational homotopy
+  theory," arXiv:q-alg/9510008.
+  https://arxiv.org/abs/q-alg/9510008
+
+These references establish that KZ flat connections, infinitesimal braid
+relations, and Chen iterated integrals are classical machinery. The open
+question here is their stochastic law under Ginibre matrix dynamics.
+
+## Pardon Methodological Analogy
+
+- John Pardon, "Central limit theorems for random polygons in an arbitrary
+  convex set," *Annals of Probability* 39 (2011), 881-903.
+  https://doi.org/10.1214/10-AOP568
+- John Pardon, "Central limit theorems for uniform model random polygons,"
+  *Journal of Theoretical Probability* 25 (2012), 823-833.
+  https://doi.org/10.1007/s10959-011-0376-4
+
+Pardon's transferable ingredients are local decomposition, moment control, and
+quantitative dependence estimates. They are plausible for additive holonomy
+coordinates, not automatically for full braid classes or knot types.
+
 ## Scope Note
 
-John Pardon's work supplied an earlier methodological analogy involving local
-decomposition and limit theorems. It is not the mathematical center of this
-version. The stochastic objects here are non-Hermitian matrix processes,
-planar eigenvalue configurations, and their braid-valued path observables.
+The stochastic objects here are non-Hermitian matrix processes, planar
+eigenvalue configurations, and their braid-valued path observables. Classical
+topology, KZ monodromy, Brownian braids, and Pardon's probability methods are
+used as boundaries and proof architectures, not claimed as new results.

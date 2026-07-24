@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-07-24T21:06:12.769805+00:00",
+  "generated_utc": "2026-07-24T21:18:59.480981+00:00",
   "scope": "exact exhaustive checks over explicitly bounded signed words",
   "claims": [
     {
@@ -30,6 +30,14 @@
       "max_word_length": 6,
       "checked_words": 5461,
       "statement": "For canonical half-twist fixtures, discriminant winding equals the B3 exponent sum."
+    },
+    {
+      "claim_id": "T3-regression",
+      "status": "verified_bounded_numeric",
+      "max_word_length": 4,
+      "checked_words": 2,
+      "level_two_distance": 1.4142135623730951,
+      "statement": "The pure-braid packets 1122 and 2211 have matching first-level pair-log data but distinct second-level iterated-integral data."
     }
   ],
   "asymptotic_conjectures_proved": []

@@ -1,6 +1,6 @@
 # Finite Check Results
 
-Generated: `2026-07-24T21:06:12.769805+00:00`
+Generated: `2026-07-24T21:18:59.480981+00:00`
 
 All requested bounded checks passed.
 
@@ -10,6 +10,7 @@ All requested bounded checks passed.
 | L5 | `proved_bounded` | 12 | 8190 |
 | L6 | `proved_bounded` | 8 | 87381 |
 | T1-regression | `verified_bounded_numeric` | 6 | 5461 |
+| T3-regression | `verified_bounded_numeric` | 4 | 2 |
 
 ## Interpretation
 

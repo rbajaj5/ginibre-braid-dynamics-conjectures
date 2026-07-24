@@ -71,6 +71,8 @@ promoted to asymptotic theorems.
 ## Repository Map
 
 - [GINIBRE_MODEL_BOUNDARY.md](GINIBRE_MODEL_BOUNDARY.md): precise model distinctions.
+- [CONTINUOUS_BRAID_GENERATOR_AND_MONODROMY.md](CONTINUOUS_BRAID_GENERATOR_AND_MONODROMY.md):
+  diffusion generators, deck laws, KZ holonomy, and new conjectures.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
 - [conjectures.csv](conjectures.csv): machine-readable conjecture registry.
 - [PROOF_STATUS.md](PROOF_STATUS.md): proof and evidence ledger.
@@ -106,6 +108,12 @@ Ginibre or locally nonnormal matrix path
 especially when conditioned jointly on spectral-pocket geometry and
 eigenvector-overlap data. The present repository organizes that question; it
 does not yet prove a new asymptotic law.
+
+The newest branch replaces the informal phrase "continuous braid generator"
+with three precise objects: a configuration-space diffusion generator, its
+lift to a cover with braid-group deck labels, and KZ/Chen holonomy. A bounded
+fixture verifies that second-level pair-log iterated integrals distinguish two
+ordered pure-braid packets whose first-level pair winding agrees.
 
 ## Research Discipline
 

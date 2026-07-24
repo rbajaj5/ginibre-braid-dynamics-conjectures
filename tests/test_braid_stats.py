@@ -21,7 +21,9 @@ from src.braid_stats import (  # noqa: E402
     induced_permutation,
     mirror,
     pair_switch_count,
+    signature_level_two_distance,
     swap_generators,
+    truncated_pair_log_signature,
 )
 
 
@@ -77,6 +79,20 @@ class BraidStatsTests(unittest.TestCase):
                 for switches in range(length)
             }
             self.assertEqual(dict(counts), expected)
+
+    def test_pair_log_signature_detects_packet_order(self) -> None:
+        left_path = artin_word_point_path((1, 1, 2, 2), steps_per_letter=32)
+        right_path = artin_word_point_path((2, 2, 1, 1), steps_per_letter=32)
+        left_level_one, left_level_two = truncated_pair_log_signature(left_path)
+        right_level_one, right_level_two = truncated_pair_log_signature(right_path)
+
+        for left, right in zip(left_level_one, right_level_one):
+            self.assertAlmostEqual(left.real, right.real, places=10)
+            self.assertAlmostEqual(left.imag, right.imag, places=10)
+        self.assertGreater(
+            signature_level_two_distance(left_level_two, right_level_two),
+            0.1,
+        )
 
 
 if __name__ == "__main__":

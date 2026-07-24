@@ -28,7 +28,9 @@ from src.braid_stats import (  # noqa: E402
     mirror,
     motif_count,
     pair_switch_count,
+    signature_level_two_distance,
     swap_generators,
+    truncated_pair_log_signature,
 )
 
 TARGET_MOTIFS = (
@@ -148,6 +150,40 @@ def check_discriminant_winding(max_length: int) -> dict[str, object]:
     }
 
 
+def check_pair_log_order_fixture() -> dict[str, object]:
+    first_word = (1, 1, 2, 2)
+    second_word = (2, 2, 1, 1)
+    first_signature = truncated_pair_log_signature(
+        artin_word_point_path(first_word, steps_per_letter=32)
+    )
+    second_signature = truncated_pair_log_signature(
+        artin_word_point_path(second_word, steps_per_letter=32)
+    )
+
+    first_level_one, first_level_two = first_signature
+    second_level_one, second_level_two = second_signature
+    for first, second in zip(first_level_one, second_level_one):
+        assert math.isclose(first.real, second.real, abs_tol=1e-10)
+        assert math.isclose(first.imag, second.imag, abs_tol=1e-10)
+
+    level_two_distance = signature_level_two_distance(
+        first_level_two,
+        second_level_two,
+    )
+    assert level_two_distance > 0.1
+    return {
+        "claim_id": "T3-regression",
+        "status": "verified_bounded_numeric",
+        "max_word_length": 4,
+        "checked_words": 2,
+        "level_two_distance": level_two_distance,
+        "statement": (
+            "The pure-braid packets 1122 and 2211 have matching first-level "
+            "pair-log data but distinct second-level iterated-integral data."
+        ),
+    }
+
+
 def render_markdown(payload: dict[str, object]) -> str:
     lines = [
         "# Finite Check Results",
@@ -197,6 +233,7 @@ def main() -> int:
             check_switch_distribution(max(args.max_word_length, 12)),
             check_motif_expectations(args.max_word_length),
             check_discriminant_winding(min(args.max_word_length, 6)),
+            check_pair_log_order_fixture(),
         ],
         "asymptotic_conjectures_proved": [],
     }

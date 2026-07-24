@@ -59,6 +59,26 @@ mean zero.
 **Scope warning:** A deterministic drive, asymmetric conditioning event, or
 projection-dependent reliability filter can break the assumptions.
 
+## T3. Level-Two Pair-Log Signature Detects Packet Order
+
+Let `P = sigma_1^2` and `Q = sigma_2^2` be canonical pure B3 packets, and let
+`S_1,S_2` denote the first two Chen-signature levels of the normalized pair-log
+forms `dlog(z_i-z_j)/(2 pi i)`.
+
+Then
+
+```text
+S_1(PQ) = S_1(QP)
+S_2(PQ) - S_2(QP) = e_12 tensor e_23 - e_23 tensor e_12 != 0.
+```
+
+**Status:** `proved_exact` for these canonical paths by Chen concatenation. A
+numerical regression gives level-two Euclidean distance `sqrt(2)`.
+
+**Limitation:** The unquotiented truncated tensor signature is a path-level
+observable. This proposition does not assert that it is a complete braid or
+knot invariant.
+
 ## C1. Overlap-Conditioned Local Crossing Law
 
 For stationary complex or elliptic Ginibre matrix OU dynamics, local projected
@@ -165,3 +185,59 @@ number alone.
 
 **Falsifier:** Strong link invariants show that the apparent reservoir is
 dominated by split or elementary links.
+
+## C9. Overlap-Twisted Holonomy Generator
+
+For finite-N Ginibre matrix Brownian motion stopped away from the discriminant,
+moments of a finite-dimensional KZ holonomy representation satisfy a covariant
+backward equation for the coupled eigenvalue-overlap generator. A gap-only
+generator gives incorrect second-level holonomy covariance.
+
+**Falsifier:** Overlaps add no held-out information after local gaps, bulk
+position, and time discretization are controlled.
+
+## C10. Bridge Deck Law Is Not a Word-IID Law
+
+For endpoint-conditioned local Ginibre triples, the induced B3 law is a
+deck-transformation heat-kernel law and cannot be reproduced by an IID Artin
+letter model after matching reduced length and exponent sum.
+
+**Falsifier:** Representation characters and pair-log signature discrepancies
+vanish under preregistered matching.
+
+## C11. Degree-Two Holonomy Predicts Interleaving
+
+Conditioned on reduced length and first-level pair winding, degree-two
+pair-log/KZ features predict pair-switch rate, interleaving, and selected
+signed motifs in held-out local B3 paths.
+
+**Falsifier:** Degree-two features add no predictive information over
+first-level winding, gaps, and length.
+
+## C12. Discriminant-Stratum Packetization
+
+In a small-noise or short-time regime, local spectral braids decompose into
+ordered packets associated with near-visits to simple discriminant strata.
+Overlap-weighted spectral sensitivity controls packet rate, while degree-two
+holonomy controls packet order.
+
+**Falsifier:** Packets are unstable under time refinement or unrelated to
+discriminant distance and overlaps.
+
+## C13. Local-Dependence CLT for Additive Holonomy Shadows
+
+Under a stationary mixing regime, Pardon-style block decomposition can support
+limit theorems for additive or logarithmic holonomy coordinates. It does not
+directly imply a central limit theorem for full braids, closure knot types, or
+minimal word length.
+
+**Falsifier:** Dependence remains long-range at every proposed block scale, or
+no controlled additive decomposition exists.
+
+## Continuous-Object Note
+
+The braid group is discrete. The relevant infinitesimal object is the generator
+of a diffusion on configuration or augmented eigenpair space. The
+Drinfeld-Kohno infinitesimal braid Lie algebra and KZ/Chen holonomy provide
+representation-valued continuous observables. See
+`CONTINUOUS_BRAID_GENERATOR_AND_MONODROMY.md`.

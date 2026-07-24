@@ -137,9 +137,46 @@ E[count_m] = (n - k + 1) / 4^k
 
 for `n >= k`, without requiring independence between overlapping windows.
 
+## T3. Level-Two Pair-Log Packet Order
+
+For a collision-free labelled path, sample the three normalized one-forms
+
+```text
+omega_ij = dlog(z_i-z_j)/(2 pi i).
+```
+
+Let `P = sigma_1^2` and `Q = sigma_2^2`. Their first levels are
+
+```text
+S1(P) = e_12
+S1(Q) = e_23.
+```
+
+Chen concatenation says
+
+```text
+S1(PQ) = S1(P) + S1(Q)
+S2(PQ) = S2(P) + S2(Q) + S1(P) tensor S1(Q).
+```
+
+Swapping `P` and `Q` leaves level one fixed but gives
+
+```text
+S2(PQ) - S2(QP)
+  = e_12 tensor e_23 - e_23 tensor e_12,
+```
+
+which is nonzero and has Euclidean coefficient norm `sqrt(2)`.
+
+The checker verifies the normalized pair-log calculation numerically at fixed
+path resolution. The concatenation identity is standard, and this short
+application is not claimed as a literature-new theorem. It does not establish
+that the unquotiented tensor signature is a homotopy invariant or a complete
+braid invariant.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
-It is not a substitute for the arguments above and does not prove C1-C8.
+It is not a substitute for the arguments above and does not prove C1-C13.
