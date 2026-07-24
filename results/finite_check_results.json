@@ -1,0 +1,36 @@
+{
+  "generated_utc": "2026-07-24T21:06:12.769805+00:00",
+  "scope": "exact exhaustive checks over explicitly bounded signed words",
+  "claims": [
+    {
+      "claim_id": "L1-L4",
+      "status": "proved_bounded",
+      "max_word_length": 8,
+      "checked_words": 87381,
+      "statement": "Reduction idempotence, exponent/permutation preservation, and mirror/generator-swap grammar symmetries."
+    },
+    {
+      "claim_id": "L5",
+      "status": "proved_bounded",
+      "max_sequence_length": 12,
+      "checked_sequences": 8190,
+      "statement": "The IID two-index switch count has its exact binomial null law."
+    },
+    {
+      "claim_id": "L6",
+      "status": "proved_bounded",
+      "max_word_length": 8,
+      "checked_words": 87381,
+      "motif_mean_comparisons": 36,
+      "statement": "Uniform IID signed-motif means equal (n-k+1)/4^k."
+    },
+    {
+      "claim_id": "T1-regression",
+      "status": "verified_bounded_numeric",
+      "max_word_length": 6,
+      "checked_words": 5461,
+      "statement": "For canonical half-twist fixtures, discriminant winding equals the B3 exponent sum."
+    }
+  ],
+  "asymptotic_conjectures_proved": []
+}

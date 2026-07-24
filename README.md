@@ -1,0 +1,119 @@
+# Ginibre Eigenvalue Braid Dynamics
+
+This repository collects conjectures, exact identities, and reproducible finite
+checks connecting:
+
+- complex and elliptic Ginibre matrix dynamics;
+- nonnormal eigenvector overlaps and eigenvalue motion;
+- braid-valued observables of collision-free spectral loops;
+- local B3 grammar in finite spectral pockets; and
+- knot and link observables of closed eigenvalue braids.
+
+The project is exploratory. It is not affiliated with the authors cited in the
+literature notes, and it does not claim that its open conjectures are new
+theorems.
+
+## Central Question
+
+What probability law on braid words and braid closures is induced by a
+collision-free non-Hermitian random-matrix path, and which parts of that law are
+controlled by local eigenvalue gaps, eigenvector overlaps, endpoint
+conditioning, and the Hermitian-to-Ginibre crossover?
+
+## Model Boundary
+
+The phrase "Ginibre dynamics" can refer to distinct stochastic objects. This
+repository keeps them separate.
+
+| Object | Definition | Role here |
+| --- | --- | --- |
+| Matrix Ginibre Brownian/OU process | Matrix entries diffuse; the complex Ginibre law is a one-time or stationary matrix law | Primary source of eigenvalue paths |
+| Elliptic Ginibre matrix process | Correlated off-diagonal entries interpolate between non-Hermitian and Hermitian regimes | Crossover model |
+| Ginibre interacting Brownian motion | Planar Coulomb particles with the Ginibre point field as equilibrium | Literature comparator and possible limiting model |
+| GOE/GUE plus local nonnormal perturbation | Hermitian background with an embedded complex 3x3 path | Finite-N local-pocket experiment |
+
+The eigenvalues of a nonnormal matrix diffusion are not generally an autonomous
+Dyson gas. Their increments are coupled to left/right eigenvector overlaps.
+That coupling is central to the conjectures below.
+
+## Exact Topological Bridge
+
+Let `A(t)` be a closed complex matrix path with simple spectrum. Its unordered
+eigenvalues form a loop in the unordered configuration space
+`UConf_n(C)`, whose fundamental group is the braid group `B_n`.
+
+For the spectral discriminant
+
+```text
+Disc(A(t)) = product_{i<j} (lambda_i(t) - lambda_j(t))^2,
+```
+
+the winding number of `Disc(A(t))` around zero equals the exponent sum of the
+spectral braid. This is the braid abelianization, not a complete braid
+invariant. The repository includes a proof note and canonical half-twist
+regression fixtures.
+
+## Evidence Levels
+
+| Label | Meaning |
+| --- | --- |
+| `proved_exact` | A complete argument is included. |
+| `standard_theorem` | A published or classical theorem is cited; no authorship is claimed. |
+| `verified_bounded_numeric` | A numerical identity check passed on an explicit finite fixture set. |
+| `proved_bounded` | Exhaustive discrete computation proves a statement only within an explicit bound. |
+| `empirically_supported` | Existing finite experiments support the claim. |
+| `open` | No proof or decisive experiment is available. |
+| `falsified` | A counterexample or failed prediction is recorded. |
+
+Numerical agreement, automated testing, and bounded enumeration are never
+promoted to asymptotic theorems.
+
+## Repository Map
+
+- [GINIBRE_MODEL_BOUNDARY.md](GINIBRE_MODEL_BOUNDARY.md): precise model distinctions.
+- [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
+- [conjectures.csv](conjectures.csv): machine-readable conjecture registry.
+- [PROOF_STATUS.md](PROOF_STATUS.md): proof and evidence ledger.
+- [proofs/README.md](proofs/README.md): exact arguments and automation limits.
+- [results/README.md](results/README.md): generated finite-check results.
+- [REVIEW.md](REVIEW.md): external proof-review checklist.
+- `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
+- `scripts/check_finite_claims.py`: bounded proof and regression checks.
+- `tests/`: deterministic unit tests.
+
+## Reproduce
+
+Only the Python standard library is required.
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/check_finite_claims.py --max-word-length 8 --write-results
+```
+
+## What Is Actually New Here?
+
+The configuration-space and discriminant-winding facts are classical. The
+elementary word lemmas are also standard. The plausible research contribution
+is the specific stochastic observable:
+
+```text
+Ginibre or locally nonnormal matrix path
+    -> tracked local eigenvalue triple
+    -> signed B3 word
+    -> grammar and closure spectrum,
+```
+
+especially when conditioned jointly on spectral-pocket geometry and
+eigenvector-overlap data. The present repository organizes that question; it
+does not yet prove a new asymptotic law.
+
+## Research Discipline
+
+- A matrix Ginibre process is not silently replaced by Ginibre interacting
+  Brownian motion.
+- Eigenvalue gaps are not assumed to determine nonnormal dynamics without
+  overlap information.
+- Braid exponent sum is not treated as a complete braid or knot invariant.
+- Motif enrichment is not treated as a knot invariant.
+- Pocket selection must be evaluated out of sample.
+- Candidate topology labels remain separate from confirmed names.
