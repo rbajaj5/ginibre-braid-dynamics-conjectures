@@ -54,7 +54,7 @@ def main() -> None:
         "claim_scope": "deterministic symbolic-regression fixtures only",
         "theorems": ["T56", "T57"],
         "novelty_status": (
-            "apparently_unrecorded_synthesis_pending_specialist_review"
+            "candidate_novel_corollary_pending_specialist_confirmation"
         ),
         "three_particle_fixture": {
             "eigenvalues": [as_pair(value) for value in eigenvalues],
@@ -130,8 +130,8 @@ def main() -> None:
                 "Yabuoku already records the reciprocal-Vandermonde local",
                 "martingale, overlap-dependent quadratic variations, and a",
                 "Brownian time change. The discriminant-angle and braid-tail",
-                "chain is retained only as an apparently unrecorded synthesis",
-                "pending specialist review.",
+                "chain is highlighted as a candidate novel corollary pending",
+                "specialist confirmation.",
                 "",
                 "The braid statement applies on a genuine closed-loop event",
                 "under the same local-martingale law. Conditioning a matrix",

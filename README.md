@@ -20,6 +20,23 @@ collision-free non-Hermitian random-matrix path, and which parts of that law are
 controlled by local eigenvalue gaps, eigenvector overlaps, endpoint
 conditioning, and the Hermitian-to-Ginibre crossover?
 
+## Highlighted Candidate Novel Corollary
+
+T56-T57 give an exact discriminant-angle clock and a clock-capped braid
+exponent-sum bound for circular complex matrix Brownian/OU dynamics. The
+derivation combines published eigenvalue-overlap covariance with the
+Vandermonde logarithmic gradient and classical braid abelianization.
+
+A targeted search found close predecessors, especially Yabuoku's
+reciprocal-Vandermonde martingale and time-change argument, but did not find
+this complete chain. The repository therefore labels it a **candidate novel
+corollary pending specialist confirmation**, not merely an implementation
+observation and not a claim of a major new theory.
+
+The accessible statement, Bourgade-Dubach connection, software opportunities,
+and questions for external review are collected in
+[NOVEL_COROLLARY_REVIEW_BRIEF.md](NOVEL_COROLLARY_REVIEW_BRIEF.md).
+
 ## Model Boundary
 
 The phrase "Ginibre dynamics" can refer to distinct stochastic objects. This
@@ -60,6 +77,7 @@ regression fixtures.
 | --- | --- |
 | `proved_exact` | A complete argument is included. |
 | `proved_exact_from_standard_results` | A complete deduction is included, but its substantive inputs are cited classical theorems. |
+| `candidate_novel_corollary` | The deduction is complete and a targeted search found no matching statement; literature priority still requires specialist confirmation. |
 | `standard_theorem` | A published or classical theorem is cited; no authorship is claimed. |
 | `verified_bounded_numeric` | A numerical identity check passed on an explicit finite fixture set. |
 | `proved_bounded` | Exhaustive discrete computation proves a statement only within an explicit bound. |
@@ -107,6 +125,9 @@ promoted to asymptotic theorems.
 - [DISCRIMINANT_ANGULAR_CLOCK_NOVELTY_AUDIT.md](DISCRIMINANT_ANGULAR_CLOCK_NOVELTY_AUDIT.md):
   full discriminant-angle clock, braid exponent-sum tail, and close-prior-art
   audit.
+- [NOVEL_COROLLARY_REVIEW_BRIEF.md](NOVEL_COROLLARY_REVIEW_BRIEF.md):
+  accessible statement of the candidate novel corollary, its
+  Bourgade-Dubach lineage, and review/software questions.
 - [ISING_BOLTZMANN_WINDING_KINETICS.md](ISING_BOLTZMANN_WINDING_KINETICS.md):
   exact Ising parity transforms, the marked-Poisson kinetic baseline, and
   open overlap-marked collision-history conjectures.

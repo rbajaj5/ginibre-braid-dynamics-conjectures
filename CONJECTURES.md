@@ -1521,7 +1521,7 @@ The OU mass contributes only the real log-discriminant drift
 **Proof status:** `proved_exact_from_standard_results`.
 
 **Novelty status:**
-`apparently_unrecorded_synthesis_pending_specialist_review`.
+`candidate_novel_corollary_pending_specialist_confirmation`.
 
 ## T57. Discriminant Excursion and Loop-Event Braid Tail
 
@@ -1550,7 +1550,7 @@ P(L_T and |exp(beta)|>=k)
 **Proof status:** `proved_exact_from_standard_results`.
 
 **Novelty status:**
-`apparently_unrecorded_corollary_pending_specialist_review`.
+`candidate_novel_corollary_pending_specialist_confirmation`.
 
 Yabuoku already records a reciprocal-Vandermonde complex local martingale,
 overlap-dependent quadratic variations, and a Brownian time change in the

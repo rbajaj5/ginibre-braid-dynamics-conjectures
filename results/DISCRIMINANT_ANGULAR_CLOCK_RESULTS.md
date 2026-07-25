@@ -31,8 +31,8 @@ relative pair angle.
 Yabuoku already records the reciprocal-Vandermonde local
 martingale, overlap-dependent quadratic variations, and a
 Brownian time change. The discriminant-angle and braid-tail
-chain is retained only as an apparently unrecorded synthesis
-pending specialist review.
+chain is highlighted as a candidate novel corollary pending
+specialist confirmation.
 
 The braid statement applies on a genuine closed-loop event
 under the same local-martingale law. Conditioning a matrix

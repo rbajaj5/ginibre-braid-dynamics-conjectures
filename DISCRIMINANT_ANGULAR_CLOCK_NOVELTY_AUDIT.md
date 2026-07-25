@@ -2,8 +2,10 @@
 
 ## Bottom Line
 
-There is a useful exact corollary here, but the closest stochastic precursor
-is substantially closer than the earlier repository wording recognized.
+There is a **candidate novel exact corollary** here. Its novelty is the
+combined statement rather than a new stochastic-calculus technique, and the
+closest stochastic precursor is substantially closer than the earlier
+repository wording recognized.
 Yabuoku already applies Ito calculus to the reciprocal Vandermonde of elliptic
 Ginibre eigenvalues, proves that it is a complex local martingale, computes
 overlap-dependent real quadratic variations, and uses a Brownian time change
@@ -20,9 +22,11 @@ The defensible residue is narrower:
 5. apply a standard martingale inequality to obtain a clock-capped tail bound
    for that integer braid observable.
 
-No searched source stated this complete chain. That makes it an
-`apparently_unrecorded_synthesis_pending_specialist_review`, not a defensible
-claim of a new deep theorem. Literature search cannot prove absence.
+No searched source stated this complete chain. The repository highlights it
+as a `candidate_novel_corollary_pending_specialist_confirmation`. This is a
+positive novelty claim with an explicit evidentiary qualifier: literature
+search cannot prove absence, and the result should not be inflated into a
+claim of a new general theory.
 
 ## Model and Normalization
 
@@ -81,7 +85,7 @@ No independence between `B` and `A_D` is asserted or needed.
 **Proof status:** `proved_exact_from_standard_results`.
 
 **Novelty status:**
-`apparently_unrecorded_synthesis_pending_specialist_review`.
+`candidate_novel_corollary_pending_specialist_confirmation`.
 
 ### Proof
 
@@ -175,7 +179,7 @@ P(L_T and |exp(beta)|>=k)
 **Proof status:** `proved_exact_from_standard_results`.
 
 **Novelty status:**
-`apparently_unrecorded_corollary_pending_specialist_review`.
+`candidate_novel_corollary_pending_specialist_confirmation`.
 
 ### Proof
 
@@ -269,8 +273,8 @@ The acceptable claim is:
 
 > T56-T57 are exact deductions from published covariance, classical
 > stochastic calculus, and classical braid abelianization. Their particular
-> combination appears unrecorded in the searched literature and is useful as
-> a specialist-checkable corollary.
+> combination appears novel in the searched literature and is useful as a
+> specialist-checkable candidate novel corollary.
 
 The unacceptable claim is:
 
