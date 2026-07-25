@@ -31,6 +31,7 @@ repository keeps them separate.
 | Elliptic Ginibre matrix process | Correlated off-diagonal entries interpolate between non-Hermitian and Hermitian regimes | Crossover model |
 | Ginibre interacting Brownian motion | Planar Coulomb particles with the Ginibre point field as equilibrium | Literature comparator and possible limiting model |
 | GOE/GUE plus local nonnormal perturbation | Hermitian background with an embedded complex 3x3 path | Finite-N local-pocket experiment |
+| Nonlinear moving-well diffusion | Planar Brownian particles confined around controlled moving centers | Tractable non-Gaussian braid and synchronization model |
 
 The eigenvalues of a nonnormal matrix diffusion are not generally an autonomous
 Dyson gas. Their increments are coupled to left/right eigenvector overlaps.
@@ -87,6 +88,9 @@ promoted to asymptotic theorems.
 - [BRAID_CONTROL_ENERGY_AND_LARGE_DEVIATIONS.md](BRAID_CONTROL_ENERGY_AND_LARGE_DEVIATIONS.md):
   exact canonical compiler energy, optimal timing, and bridge tube-exit
   action.
+- [NONLINEAR_MOVING_WELL_BRAIDS.md](NONLINEAR_MOVING_WELL_BRAIDS.md):
+  nonlinear co-moving wells, phase-offset clock synchronization, central
+  full twists, and the finite-quotient bottleneck.
 - [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
   proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
@@ -98,12 +102,17 @@ promoted to asymptotic theorems.
   generated finite control and Brownian-bridge results.
 - [results/CONTROL_ENERGY_RESULTS.md](results/CONTROL_ENERGY_RESULTS.md):
   generated exact control-energy and bridge-action checks.
+- [results/MOVING_WELL_BRAID_RESULTS.md](results/MOVING_WELL_BRAID_RESULTS.md):
+  generated clock topology, quartic-well, splay-stability, energy, and
+  quotient checks.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
+- `scripts/check_moving_well_claims.py`: nonlinear-well and clock-braid
+  symbolic fixture checks.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -115,6 +124,7 @@ python -m unittest discover -s tests -v
 python scripts/check_finite_claims.py --max-word-length 8 --write-results
 python scripts/run_controlled_braid_sandbox.py --trials 500 --write-results
 python scripts/check_control_energy_claims.py --max-word-length 7 --write-results
+python scripts/check_moving_well_claims.py --write-results
 ```
 
 ## What Is Actually New Here?
@@ -148,7 +158,19 @@ Cameron-Martin action for exiting the sufficient half-clearance bridge tube.
 Packet-order energy and actual braid-change large deviations remain open only
 after this baseline is removed.
 
-The newest branch replaces the informal phrase "continuous braid generator"
+The nonlinear moving-well layer pursues the blog's earlier proposal to replace
+Gaussian bridges by interacting measures on the circle. A feed-forward
+quartic well has an exact autonomous co-moving Gibbs diffusion. Regular
+phase-offset wells rotating like a clock realize the central full twist, with
+every labelled pair winding together. This gives exact nontrivial topology but
+also an exact negative result for random generation: a perfect B3 clock
+reaches only `I` and `-I` in odd-prime Burau quotients. Rich nonabelian output
+therefore requires phase slips, sequential dwell structure, or explicit
+symmetry breaking. Controlled moving centers can compile any signed Artin word
+exactly, but that T35 controllability result is not a stationary random-support
+theorem; the autonomous claims remain C36-C40.
+
+The holonomy branch replaces the informal phrase "continuous braid generator"
 with three precise objects: a configuration-space diffusion generator, its
 lift to a cover with braid-group deck labels, and KZ/Chen holonomy. A bounded
 fixture verifies that second-level pair-log iterated integrals distinguish two

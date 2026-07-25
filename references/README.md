@@ -228,6 +228,32 @@ Ghrist supplies an earlier configuration-space robotics boundary. Schilder's
 sample-path large-deviation theorem, followed by contraction from Brownian
 motion to a pinned bridge, supplies the standard probabilistic input for T28.
 
+## Nonlinear Moving Wells and Synchronization
+
+- Ravi Andrew Bajaj, "Trouble," *New Random Topology* (2015).
+  https://rabajaj.wordpress.com/2015/06/09/trouble/
+- Ravi Andrew Bajaj, "Discrete Stochastic Processes 2: Potential Theory,"
+  *New Random Topology* (2015).
+  https://rabajaj.wordpress.com/2015/05/05/discrete-stochastic-processes-2-potential-theory/
+- Shamik Gupta, Alessandro Campa, and Stefano Ruffo, "Kuramoto model of
+  synchronization: equilibrium and nonequilibrium aspects," *Journal of
+  Statistical Mechanics* (2014), R08001.
+  https://arxiv.org/abs/1403.2083
+- Michele Bonnin, "Phase oscillator model for noisy oscillators,"
+  *European Physical Journal Special Topics* 229 (2020), 3227-3237.
+  https://arxiv.org/abs/1905.03185
+- Arthur La Porta and Michelle D. Wang, "Optical torque wrench: angular
+  trapping, rotation, and torque detection of quartz microparticles,"
+  *Physical Review Letters* 92 (2004), 190801.
+  https://doi.org/10.1103/PhysRevLett.92.190801
+
+The blog explicitly raised nonlinear interacting measures on the circle and,
+in a comment, an OU mass. The present moving-well layer supplies a precise
+gradient-diffusion and phase-offset synchronization model. Kuramoto-type
+synchronization, gradient Langevin Gibbs measures, moving optical traps, and
+the central full twist are established ingredients. Their combination here
+does not establish novelty without a dedicated literature review.
+
 ## Scope Note
 
 The stochastic objects here are non-Hermitian matrix processes, planar

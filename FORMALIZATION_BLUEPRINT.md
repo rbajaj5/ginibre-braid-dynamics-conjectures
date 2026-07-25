@@ -130,6 +130,30 @@ lazy_burau_uniform_stationary:
 
 projection_min_entropy:
   Hinf (map f X) <= Hinf X
+
+moving_well_comoving:
+  Xdot = cdot - gradV (X-c) -> Y=X-c -> Ydot = -gradV Y
+
+quartic_strong_convex:
+  a>0 -> b>=0 -> Hessian (quarticPotential a b) >= a * I
+
+clock_pair_winding:
+  phi T - phi 0 = 2*pi*m ->
+  pairWinding (regularClockPath n R phi) = constantVector m
+
+splay_hessian:
+  Hessian (splayPotential n K alpha) alpha = K * (n*I-oneone)
+
+clock_energy_lower_bound:
+  liftedPhaseIncrement phi = 2*pi*m ->
+  clockEnergy phi >= 2*pi^2*n*R^2*m^2/T
+
+clock_burau_support:
+  evalMinusOne (fullTwistPower m) = (-I)^m
+
+moving_well_word_compiler:
+  validArtinWord beta ->
+  braidClass (movingWellCenters beta) = beta
 ```
 
 The trivial-braid theorem additionally needs a trusted formal route from
@@ -170,6 +194,19 @@ configuration loop. It should not be reduced to sampled numerical paths.
 24. Formalize the pinned-path action minimizer in T27.
 25. Import Schilder's theorem and verify the bridge contraction before
     formalizing T28.
+26. State the regularity assumptions on moving centers before formalizing
+    T29's Ito translation.
+27. Verify the quartic Gibbs normalizer and distinguish stationarity from
+    pathwise braid fidelity.
+28. Import or prove the rigid-rotation identification with the central full
+    twist in T31.
+29. Keep T32 local: the Hessian calculation does not prove global convergence
+    on the phase torus.
+30. Verify the lifted-phase convention and kinetic-energy normalization in
+    T33.
+31. Confirm `rho(Delta^2)=-I` in the fixed Burau convention before using T34.
+32. Keep T35 scoped to controlled moving centers; it is not a support theorem
+    for an autonomous random potential.
 
 ## Automation Boundary
 

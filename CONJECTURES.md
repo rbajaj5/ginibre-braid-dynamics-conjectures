@@ -950,3 +950,150 @@ of a diffusion on configuration or augmented eigenpair space. The
 Drinfeld-Kohno infinitesimal braid Lie algebra and KZ/Chen holonomy provide
 representation-valued continuous observables. See
 `CONTINUOUS_BRAID_GENERATOR_AND_MONODROMY.md`.
+
+## Nonlinear Moving-Well Layer
+
+This layer follows the nonlinear-measure direction suggested in the 2015 New
+Random Topology blog. It uses controlled moving wells and phase-offset
+synchronization as a tractable alternative to nonnormal eigenvalue dynamics.
+
+## T29. Exact Co-Moving Nonlinear Reduction
+
+For
+
+```text
+dX_i = [dot c_i-grad V(X_i-c_i)]dt + sqrt(2D)dW_i,
+```
+
+the error `Y_i=X_i-c_i` obeys the autonomous gradient diffusion
+
+```text
+dY_i = -grad V(Y_i)dt + sqrt(2D)dW_i.
+```
+
+For `V(y)=a|y|^2/2+b|y|^4/4`, its Gibbs density is proportional to
+`exp(-V/D)`.
+
+**Status:** `proved_exact`.
+
+## T30. Quartic-Well Localization
+
+The quartic well is `a`-strongly convex. Its deterministic tracking error
+satisfies
+
+```text
+|Y(t)| <= exp(-at)|Y(0)|,
+```
+
+and in dimension `d`,
+
+```text
+E|Y(t)|^2
+ <= exp(-2at)|Y(0)|^2
+    +(dD/a)(1-exp(-2at)).
+```
+
+**Status:** `proved_exact`.
+
+## T31. Rotating Clock Wells Realize the Full Twist
+
+The regular-polygon path
+
+```text
+c_j(t)=R exp(i(phi(t)+2 pi j/n))
+```
+
+with lifted phase increment `2 pi m` has clearance `2R sin(pi/n)`,
+pair winding `m` in every channel, and braid `Delta^(2m)`.
+
+**Status:** `standard_theorem`, with an exact pair-difference proof.
+
+## T32. Splay Synchronization Protects Relative Phase
+
+The complete-graph phase-offset potential has Hessian
+
+```text
+K(nI-11^T)
+```
+
+at a regular splay state. Global rotation is a zero mode; all relative phase
+modes have linear rate `nK`. If every phase error is below `delta<pi/n`, the
+point clearance is at least `2R sin(pi/n-delta)`.
+
+**Status:** `proved_exact` locally.
+
+## T33. Minimum Central-Clock Energy
+
+Among rigid radius-`R` rotations with winding `m` over horizon `T`, constant
+angular speed minimizes kinetic control energy at
+
+```text
+2 pi^2 n R^2 m^2/T.
+```
+
+**Status:** `proved_exact`.
+
+## T34. Perfect Synchronization Has a Quotient Bottleneck
+
+A rigid clock remains in the braid-group center. For B3,
+`rho_(t=-1)(Delta^2)=-I`; modulo an odd prime the clock reaches at most
+`{I,-I}`, and modulo two only `I`.
+
+**Status:** `proved_exact`.
+
+## T35. Moving Wells Are a Universal Controlled Compiler
+
+Choose the T20 collision-free center path for any signed Artin word. In the
+noiseless feed-forward nonlinear-well model initialized at the centers, T29
+keeps every co-moving error identically zero. Endpoint-pinned tracking error
+below half the center clearance preserves the same full braid by T22.
+
+**Status:** `proved_exact`.
+
+This does not imply that an autonomous stationary potential samples every
+braid or has high entropy.
+
+## C36. Strong-Confinement Braid Concentration
+
+For a fixed collision-free moving-center braid, the small-noise nonlinear
+well process concentrates on the center braid with a rate given by the
+quasipotential to the boundary of its path component.
+
+**Falsifier:** A fully specified model has no matching path-space exponent or
+the minimum action does not govern observed failure.
+
+## C37. Metastable Phase Slips Produce a Central Random Walk
+
+Rare `+2 pi` and `-2 pi` slips of a periodic global phase, while relative
+splay modes remain locked, converge after metastable rescaling to a biased
+continuous-time random walk on full-twist count.
+
+**Falsifier:** Slip times retain long-range dependence or relative-mode
+failures remain equally likely on the proposed scale.
+
+## C38. Sequential Dwell Wells Generate Noncentral Packet Order
+
+Pair-specific hold-and-release wells can produce endpoint-closed B3 paths with
+equal first-level pair winding and unequal level-two pair-log signatures.
+
+**Falsifier:** Every reliable protocol in the declared family remains central
+or is determined by an abelian statistic.
+
+## C39. Synchronization Has a Topological Tradeoff
+
+Weak relative coupling loses clearance; very strong splay locking collapses
+output toward the central clock subgroup. Reliable noncentral output is
+maximized at an intermediate coupling after event count and energy are
+matched.
+
+**Falsifier:** Reliable noncentral output is monotone in coupling.
+
+## C40. Symmetry Breaking Unlocks Quotient Support
+
+A small pair-asymmetric perturbation of the splay potential expands B3
+finite-quotient support beyond `{I,-I}` before causing a large reliability
+loss.
+
+**Falsifier:** Support expands only after clearance or endpoint closure fails.
+
+Full statements and proofs are in `NONLINEAR_MOVING_WELL_BRAIDS.md`.

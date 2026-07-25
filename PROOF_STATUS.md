@@ -31,6 +31,13 @@
 | T26 | Shortest quotient words minimize equal-spacing canonical compiler energy | `proved_exact` | T21 plus strict length monotonicity from T25 |
 | T27 | The minimum pinned-bridge radius-`r` exit action is `2r^2/T` | `proved_exact` | Two-interval Cauchy-Schwarz bound and midpoint tent path |
 | T28 | The small-noise pinned-bridge tube-exit exponent is `-2r^2/T` | `standard_theorem` | Schilder LDP, contraction to bridges, and T27 |
+| T29 | Feed-forward moving wells reduce exactly to autonomous co-moving gradient diffusions | `proved_exact` | Ito translation and stationary Fokker-Planck substitution |
+| T30 | The radial quartic well has the stated deterministic and mean-square localization bounds | `proved_exact` | Strong convexity, Lyapunov estimate, Ito, and Gronwall |
+| T31 | Rigid regular-polygon rotation through `m` turns is the central full twist `Delta^(2m)` | `standard_theorem` | Exact pair-difference winding plus classical rotation-braid identification |
+| T32 | The splay potential has one zero global mode and relative rate `nK` | `proved_exact` | Hessian `K(nI-11^T)` and exact chord bound |
+| T33 | Rigid clock rotation has minimum energy `2 pi^2 n R^2 m^2/T` | `proved_exact` | Cauchy-Schwarz with fixed lifted phase increment |
+| T34 | A perfect B3 clock reaches only `I` and `-I` in odd-prime Burau quotients | `proved_exact` | Central full twist maps to `-I` |
+| T35 | Feed-forward nonlinear wells can compile every finite signed Artin word | `proved_exact` | T20 center path plus T29 exact tracking and T22 robustness |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -72,10 +79,16 @@
 | C33 | Target-braid changes obey a full path-component large-deviation law | `open` | T27-T28 settle sufficient-tube exit, not braid change |
 | C34 | Eigenvector overlaps determine local spectral-braid control authority | `open` | No controlled nonnormal eigenvalue SDE has been derived |
 | C35 | Decentralized local monitors compose into a global braid-state assurance case | `open` | Local quotient certificates do not yet imply global collision avoidance |
+| C36 | Strongly confined nonlinear moving wells concentrate on the center braid at a quasipotential rate | `open` | Fixed-time localization does not determine path-component exit |
+| C37 | Rare phase slips converge to a central full-twist random walk | `open` | Metastable time-scale separation has not been proved |
+| C38 | Sequential nonlinear dwell wells generate noncentral packet order | `open` | No reliable symbolic protocol family has yet been characterized |
+| C39 | Reliable noncentral output is maximized at intermediate synchronization strength | `open` | Central collapse and weak-coupling clearance loss are only boundary mechanisms |
+| C40 | Small symmetry breaking expands finite-quotient support before reliability fails | `open` | T34 supplies only the perfectly symmetric obstruction |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
 the exact integer arithmetic behind T4-T7 and pair-winding identities behind
 T10-T11 and finite-image conventions behind T15-T16. The separate control
-checkers regression-check T20-T28 fixtures. They do not prove C1-C35 or a new
-Ginibre asymptotic theorem.
+checkers regression-check T20-T28 fixtures. The moving-well checker verifies
+T29-T35 formulas on explicit clock, Hessian, energy, quotient, and compiler
+fixtures. It does not prove C1-C40 or a new Ginibre asymptotic theorem.

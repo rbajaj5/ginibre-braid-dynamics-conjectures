@@ -1,0 +1,623 @@
+{
+  "generated_utc": "2026-07-25T01:55:08.729548+00:00",
+  "scope": "exact moving-well and synchronized-clock braid fixtures",
+  "clock_topology": [
+    {
+      "n_agents": 3,
+      "turns": -2,
+      "samples": 1441,
+      "expected_clearance": 1.7320508075688772,
+      "observed_clearance": 1.7320508075688767,
+      "expected_pair_winding": [
+        -2,
+        -2,
+        -2
+      ],
+      "expected_discriminant_winding": -12,
+      "observed_discriminant_winding": -12.0,
+      "extracted_word": [
+        -1,
+        -2,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1,
+        -2
+      ],
+      "canonical_full_twist_word": [
+        -2,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1
+      ],
+      "observed_pair_winding": [
+        -2,
+        -2,
+        -2
+      ]
+    },
+    {
+      "n_agents": 3,
+      "turns": -1,
+      "samples": 721,
+      "expected_clearance": 1.7320508075688772,
+      "observed_clearance": 1.7320508075688767,
+      "expected_pair_winding": [
+        -1,
+        -1,
+        -1
+      ],
+      "expected_discriminant_winding": -6,
+      "observed_discriminant_winding": -6.0,
+      "extracted_word": [
+        -1,
+        -2,
+        -1,
+        -2,
+        -1,
+        -2
+      ],
+      "canonical_full_twist_word": [
+        -2,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1
+      ],
+      "observed_pair_winding": [
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "n_agents": 3,
+      "turns": 1,
+      "samples": 721,
+      "expected_clearance": 1.7320508075688772,
+      "observed_clearance": 1.7320508075688767,
+      "expected_pair_winding": [
+        1,
+        1,
+        1
+      ],
+      "expected_discriminant_winding": 6,
+      "observed_discriminant_winding": 6.0,
+      "extracted_word": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "canonical_full_twist_word": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "observed_pair_winding": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "n_agents": 3,
+      "turns": 2,
+      "samples": 1441,
+      "expected_clearance": 1.7320508075688772,
+      "observed_clearance": 1.7320508075688767,
+      "expected_pair_winding": [
+        2,
+        2,
+        2
+      ],
+      "expected_discriminant_winding": 12,
+      "observed_discriminant_winding": 12.0,
+      "extracted_word": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "canonical_full_twist_word": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "observed_pair_winding": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "n_agents": 4,
+      "turns": -2,
+      "samples": 1441,
+      "expected_clearance": 1.4142135623730951,
+      "observed_clearance": 1.4142135623730945,
+      "expected_pair_winding": [
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "expected_discriminant_winding": -24,
+      "observed_discriminant_winding": -24.0
+    },
+    {
+      "n_agents": 4,
+      "turns": -1,
+      "samples": 721,
+      "expected_clearance": 1.4142135623730951,
+      "observed_clearance": 1.4142135623730945,
+      "expected_pair_winding": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "expected_discriminant_winding": -12,
+      "observed_discriminant_winding": -12.0
+    },
+    {
+      "n_agents": 4,
+      "turns": 1,
+      "samples": 721,
+      "expected_clearance": 1.4142135623730951,
+      "observed_clearance": 1.4142135623730936,
+      "expected_pair_winding": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected_discriminant_winding": 12,
+      "observed_discriminant_winding": 12.0
+    },
+    {
+      "n_agents": 4,
+      "turns": 2,
+      "samples": 1441,
+      "expected_clearance": 1.4142135623730951,
+      "observed_clearance": 1.4142135623730936,
+      "expected_pair_winding": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_discriminant_winding": 24,
+      "observed_discriminant_winding": 24.0
+    },
+    {
+      "n_agents": 5,
+      "turns": -2,
+      "samples": 1441,
+      "expected_clearance": 1.1755705045849463,
+      "observed_clearance": 1.1755705045849458,
+      "expected_pair_winding": [
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "expected_discriminant_winding": -40,
+      "observed_discriminant_winding": -40.0
+    },
+    {
+      "n_agents": 5,
+      "turns": -1,
+      "samples": 721,
+      "expected_clearance": 1.1755705045849463,
+      "observed_clearance": 1.1755705045849458,
+      "expected_pair_winding": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "expected_discriminant_winding": -20,
+      "observed_discriminant_winding": -20.0
+    },
+    {
+      "n_agents": 5,
+      "turns": 1,
+      "samples": 721,
+      "expected_clearance": 1.1755705045849463,
+      "observed_clearance": 1.1755705045849454,
+      "expected_pair_winding": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected_discriminant_winding": 20,
+      "observed_discriminant_winding": 20.0
+    },
+    {
+      "n_agents": 5,
+      "turns": 2,
+      "samples": 1441,
+      "expected_clearance": 1.1755705045849463,
+      "observed_clearance": 1.1755705045849447,
+      "expected_pair_winding": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_discriminant_winding": 40,
+      "observed_discriminant_winding": 40.0
+    }
+  ],
+  "quartic_wells": [
+    {
+      "linear_strength": 1.0,
+      "quartic_strength": 0.0,
+      "diffusion": 0.25,
+      "stationary_normalization": 1.5707963267948966,
+      "mean_square_bound_t1_from_r2_1": 0.5676676416183064,
+      "stationary_mean_square_upper_bound": 0.5
+    },
+    {
+      "linear_strength": 1.0,
+      "quartic_strength": 1.0,
+      "diffusion": 0.25,
+      "stationary_normalization": 1.1904627990469012,
+      "mean_square_bound_t1_from_r2_1": 0.5676676416183064,
+      "stationary_mean_square_upper_bound": 0.5
+    },
+    {
+      "linear_strength": 2.0,
+      "quartic_strength": 0.5,
+      "diffusion": 0.5,
+      "stationary_normalization": 1.4221268946695576,
+      "mean_square_bound_t1_from_r2_1": 0.5091578194443671,
+      "stationary_mean_square_upper_bound": 0.5
+    }
+  ],
+  "splay_hessian": [
+    {
+      "n_agents": 3,
+      "coupling": "1/2",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "3/2",
+      "relative_multiplicity": 2
+    },
+    {
+      "n_agents": 3,
+      "coupling": "1",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "3",
+      "relative_multiplicity": 2
+    },
+    {
+      "n_agents": 3,
+      "coupling": "2",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "6",
+      "relative_multiplicity": 2
+    },
+    {
+      "n_agents": 4,
+      "coupling": "1/2",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "2",
+      "relative_multiplicity": 3
+    },
+    {
+      "n_agents": 4,
+      "coupling": "1",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "4",
+      "relative_multiplicity": 3
+    },
+    {
+      "n_agents": 4,
+      "coupling": "2",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "8",
+      "relative_multiplicity": 3
+    },
+    {
+      "n_agents": 5,
+      "coupling": "1/2",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "5/2",
+      "relative_multiplicity": 4
+    },
+    {
+      "n_agents": 5,
+      "coupling": "1",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "5",
+      "relative_multiplicity": 4
+    },
+    {
+      "n_agents": 5,
+      "coupling": "2",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "10",
+      "relative_multiplicity": 4
+    },
+    {
+      "n_agents": 6,
+      "coupling": "1/2",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "3",
+      "relative_multiplicity": 5
+    },
+    {
+      "n_agents": 6,
+      "coupling": "1",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "6",
+      "relative_multiplicity": 5
+    },
+    {
+      "n_agents": 6,
+      "coupling": "2",
+      "global_phase_eigenvalue": "0",
+      "relative_eigenvalue": "12",
+      "relative_multiplicity": 5
+    }
+  ],
+  "clock_energy": [
+    {
+      "n_agents": 3,
+      "turns": 1,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "6"
+    },
+    {
+      "n_agents": 3,
+      "turns": 2,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "24"
+    },
+    {
+      "n_agents": 3,
+      "turns": 3,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "54"
+    },
+    {
+      "n_agents": 4,
+      "turns": 1,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "8"
+    },
+    {
+      "n_agents": 4,
+      "turns": 2,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "32"
+    },
+    {
+      "n_agents": 4,
+      "turns": 3,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "72"
+    },
+    {
+      "n_agents": 5,
+      "turns": 1,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "10"
+    },
+    {
+      "n_agents": 5,
+      "turns": 2,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "40"
+    },
+    {
+      "n_agents": 5,
+      "turns": 3,
+      "radius": "1",
+      "horizon": "1",
+      "energy_pi_squared_coefficient": "90"
+    }
+  ],
+  "clock_quotient_support": [
+    {
+      "prime": 2,
+      "turn_range": [
+        -8,
+        8
+      ],
+      "observed_state_count": 1,
+      "expected_state_count": 1,
+      "full_group_order": 6
+    },
+    {
+      "prime": 3,
+      "turn_range": [
+        -8,
+        8
+      ],
+      "observed_state_count": 2,
+      "expected_state_count": 2,
+      "full_group_order": 24
+    },
+    {
+      "prime": 5,
+      "turn_range": [
+        -8,
+        8
+      ],
+      "observed_state_count": 2,
+      "expected_state_count": 2,
+      "full_group_order": 120
+    },
+    {
+      "prime": 7,
+      "turn_range": [
+        -8,
+        8
+      ],
+      "observed_state_count": 2,
+      "expected_state_count": 2,
+      "full_group_order": 336
+    },
+    {
+      "prime": 11,
+      "turn_range": [
+        -8,
+        8
+      ],
+      "observed_state_count": 2,
+      "expected_state_count": 2,
+      "full_group_order": 1320
+    }
+  ],
+  "moving_well_compiler": [
+    {
+      "target_word": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "extracted_word": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "sample_count": 69,
+      "minimum_clearance": 0.9999999999999998
+    },
+    {
+      "target_word": [
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "extracted_word": [
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "sample_count": 69,
+      "minimum_clearance": 0.9999999999999998
+    },
+    {
+      "target_word": [
+        -1,
+        -1,
+        -1,
+        -2
+      ],
+      "extracted_word": [
+        -1,
+        -1,
+        -1,
+        -2
+      ],
+      "sample_count": 69,
+      "minimum_clearance": 0.9999999999999998
+    },
+    {
+      "target_word": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "extracted_word": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "sample_count": 103,
+      "minimum_clearance": 0.9999999999999998
+    }
+  ],
+  "stochastic_simulations_run": 0,
+  "new_ginibre_asymptotic_theorems": []
+}

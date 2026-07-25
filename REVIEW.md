@@ -68,6 +68,20 @@ privately supplied email address. The address is intentionally not stored here.
     open/closed event bounds in T28.
 35. Keep loss of the T22 sufficient certificate distinct from actual change
     of braid class in C33.
+36. Check that T29's exact co-moving reduction includes center-velocity
+    feed-forward and does not describe a passive dragged well.
+37. Verify the quartic normalizer and every diffusion-factor convention in
+    T29-T30.
+38. Check T31's orientation convention while treating conjugate central-word
+    representatives as the same full twist.
+39. Keep T32's relative linear stability separate from global nonlinear
+    synchronization.
+40. Verify the energy normalization in T33 and the central-support obstruction
+    in T34.
+41. Review C36-C40 as open path-law claims; fixed-time Gibbs density and
+    bounded clock fixtures do not prove them.
+42. Check that T35 composes T20, T22, and T29 without turning controlled word
+    programming into a claim about random braid support.
 
 ## Suggested Review Output
 

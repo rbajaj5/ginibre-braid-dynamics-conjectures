@@ -651,9 +651,93 @@ unchanged because one bridge can carry the minimizing excursion.
 
 This proves a certificate-loss exponent, not a braid-change exponent.
 
+## T29. Exact Co-Moving Nonlinear Reduction
+
+For `Y_i=X_i-c_i(t)`, Ito translation subtracts `dot c_i dt` from the
+lab-frame equation. The feed-forward term cancels it exactly:
+
+```text
+dY_i = -grad V(Y_i)dt + sqrt(2D)dW_i.
+```
+
+For gradient drift, direct substitution of `p(y)=Z^(-1)exp(-V(y)/D)` into
+`div(p grad V)+D Delta p` gives zero. For the radial planar quartic normalizer,
+polar coordinates and `u=r^2` reduce the integral to an elementary
+Gaussian-tail integral.
+
+## T30. Quartic-Well Localization
+
+For `V=a|y|^2/2+b|y|^4/4`,
+
+```text
+y dot grad V(y) = a|y|^2+b|y|^4 >= a|y|^2.
+```
+
+The deterministic estimate follows from Gronwall. For the Langevin equation
+in dimension `d`, Ito gives
+
+```text
+d E|Y|^2/dt <= -2a E|Y|^2+2Dd,
+```
+
+and solving the scalar differential inequality yields T30.
+
+## T31. Rotating Clock Full Twist
+
+For every pair,
+
+```text
+c_i-c_j = R exp(i phi)(exp(i alpha_i)-exp(i alpha_j)).
+```
+
+The constant factor is nonzero, so its winding is the lifted phase increment
+divided by `2 pi`. The minimum regular-polygon chord is
+`2R sin(pi/n)`. The classical rigid-rotation loop of all punctures is the
+central full twist `Delta^2`.
+
+## T32. Splay Hessian
+
+Each pair-potential Hessian at the offset-locked state is
+
+```text
+K(e_j-e_i)(e_j-e_i)^T.
+```
+
+Summing over the complete graph gives `K(nI-11^T)`. It kills the all-ones
+vector and acts as `nK` on the sum-zero subspace. If each angular error has
+magnitude at most `delta`, every neighboring angular gap is at least
+`2 pi/n-2delta`, giving chord clearance `2R sin(pi/n-delta)`.
+
+## T33. Minimum Clock Energy
+
+Rigid rotation has
+
+```text
+E=(nR^2/2) integral dot phi^2 dt.
+```
+
+Cauchy-Schwarz with `integral dot phi dt=2 pi m` gives
+`E>=2 pi^2 nR^2m^2/T`. Constant speed attains equality.
+
+## T34. Central Quotient Bottleneck
+
+T31 confines the clock to powers of `Delta^2`. In the declared B3 Burau
+convention, direct multiplication gives `rho(Delta^2)=-I`. Hence odd-prime
+reductions see at most `I` and `-I`, while modulo two these states coincide.
+
+## T35. Universal Controlled Moving-Well Compiler
+
+For any signed Artin word, T20 gives a collision-free center path with positive
+clearance. In the noiseless feed-forward moving-well system initialized at the
+centers, T29 gives the exact solution `Y_i=0`. For nonzero endpoint-pinned
+tracking error strictly below half clearance, T22 supplies a fixed-endpoint
+collision-free homotopy to the center path. Both cases therefore realize the
+target full braid.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
-It is not a substitute for the arguments above and does not prove C1-C35.
+The moving-well checker adds exact regression fixtures for T29-T35. It is not
+a substitute for the arguments above and does not prove C1-C40.
