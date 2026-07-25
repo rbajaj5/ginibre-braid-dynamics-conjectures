@@ -1173,6 +1173,8 @@ is a probability mass function on unoriented simple closed geodesics.
 
 **Status:** `standard_theorem` plus normalization.
 
+**Novelty:** `explicitly_known`.
+
 ## T41. Weil-Petersson-Annealed McShane Length Law
 
 Sample `X` from normalized Weil-Petersson measure on `M_(1,1)`, then sample
@@ -1183,6 +1185,9 @@ q(l) = (12/pi^2) l/(1+exp(l)),  l>0.
 ```
 
 **Status:** `proved_exact_from_standard_results`.
+
+**Novelty:** `immediate_corollary`; this is Mirzakhani's unfolded measure
+repackaged as a normalized sampling law.
 
 ## T42. Exact McShane Length Transforms
 
@@ -1202,6 +1207,8 @@ E[L^k]
 
 **Status:** `proved_exact_from_standard_results`.
 
+**Novelty:** `elementary_derived_formula`.
+
 ## T43. Trace and Markoff Moment Threshold
 
 For `T=2 cosh(L/2)` under the annealed law,
@@ -1216,6 +1223,8 @@ modular torus it therefore holds for the associated Markoff-number coordinate.
 
 **Status:** `proved_exact_from_standard_results`.
 
+**Novelty:** `apparently_unrecorded_elementary_corollary`; no priority claim.
+
 ## T44. No Positive Exponential-Mixture Representation
 
 The function `2/(1+exp(l))` is not completely monotone and hence is not the
@@ -1223,6 +1232,8 @@ Laplace transform of a positive finite measure. A naive positive mixture of
 pure exponential length penalties cannot reproduce the McShane weight.
 
 **Status:** `proved_exact`.
+
+**Novelty:** `elementary_observation`.
 
 ## T45. Generalized McShane Probability Kernel
 
@@ -1234,16 +1245,23 @@ equation.
 
 **Status:** `standard_theorem` plus probabilistic normalization.
 
-## C41. Pathwise McShane-Kontsevich Coupling
+**Novelty:** `explicitly_known_framework`.
 
-The positive Weil-Petersson-annealed McShane pants-selection tree admits a
-coupling to a positive random ribbon-graph or matrix-model object in which
-topological splitting trees and internal length variables agree in law, not
-only after taking partition functions and Laplace transforms.
+## C41. Positive McShane-Kontsevich Coupling Question
+
+Is there a coupling between the positive Weil-Petersson-annealed McShane
+pants-selection tree and a specified positive metric-ribbon-graph probability
+law such that rooted splitting trees agree almost surely and a stated map of
+internal length variables agrees in law?
 
 **Falsifier:** No positive coupling can preserve both the pointwise McShane
 conditional probabilities and the matrix-model edge variables, even though
 their integrated recursions agree.
+
+**Status:** `research_question_novelty_uncertain`. Geometric recursion already
+contains recursive pants excisions, fatgraph sums, and
+Mirzakhani-to-Kontsevich interpolation. Sample spaces and marginals must be
+defined before this becomes a conjecture.
 
 Full proofs, model boundaries, and literature cautions are in
 `MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md`.

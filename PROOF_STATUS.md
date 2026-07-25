@@ -94,7 +94,7 @@
 | C38 | Sequential nonlinear dwell wells generate noncentral packet order | `open` | No reliable symbolic protocol family has yet been characterized |
 | C39 | Reliable noncentral output is maximized at intermediate synchronization strength | `open` | Central collapse and weak-coupling clearance loss are only boundary mechanisms |
 | C40 | Small symmetry breaking expands finite-quotient support before reliability fails | `open` | T34 supplies only the perfectly symmetric obstruction |
-| C41 | The annealed McShane pants tree has a positive pathwise Kontsevich coupling | `open` | Equality of transformed recursions does not construct a positive coupling |
+| C41 | A positive McShane pants-tree/metric-ribbon-graph coupling exists with specified marginals | `research_question_novelty_uncertain` | Geometric recursion overlaps strongly; sample spaces and marginals remain undefined |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

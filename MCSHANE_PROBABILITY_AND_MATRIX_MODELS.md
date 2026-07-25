@@ -49,6 +49,9 @@ one after multiplication by two.
 
 **Status:** `standard_theorem` plus normalization.
 
+**Novelty status:** `explicitly_known`. Labourie-Tan explicitly formulate the
+probability interpretation.
+
 ## T41. The Weil-Petersson-annealed length law
 
 Perform the following two-stage experiment:
@@ -85,9 +88,11 @@ Dividing by the volume proves the density. The same normalized density results
 under the alternative orbifold-volume convention because the unfolding and
 total volume acquire the same factor.
 
-**Status:** `proved_exact_from_standard_results`. This is an immediate
-probability-law corollary of McShane's identity and Mirzakhani's integration
-formula. No literature novelty is claimed.
+**Status:** `proved_exact_from_standard_results`.
+
+**Novelty status:** `immediate_corollary`. This is Mirzakhani's unfolded
+measure divided by her volume calculation and repackaged as a two-stage
+probability experiment. No literature novelty is claimed.
 
 ## T42. Exact transforms and moments
 
@@ -157,6 +162,10 @@ to infinity. Its first term gives the asymptotic.
 
 **Status:** `proved_exact_from_standard_results`.
 
+**Novelty status:** `elementary_derived_formula`. No exact duplicate was
+located in the audit, but these formulas are routine consequences of T41 and
+classical Fermi-Dirac integrals.
+
 ## T43. Trace and Markoff-number moment threshold
 
 Let
@@ -208,6 +217,11 @@ E[T] = (12/pi^2) integral_0^infinity l exp(-l/2) dl
 
 **Status:** `proved_exact_from_standard_results`.
 
+**Novelty status:** `apparently_unrecorded_elementary_corollary`. The audit
+did not locate the exact threshold or mean in this sampling language. This is
+not a priority claim and requires specialist review, especially for the
+modular-torus Markoff normalization.
+
 ## T44. A boundary for naive subordination
 
 The McShane weight
@@ -242,6 +256,9 @@ overly simple Brownian-time or exponential-mixture ansatz.
 
 **Status:** `proved_exact`.
 
+**Novelty status:** `elementary_observation`; useful as a model obstruction,
+not as a standalone discovery claim.
+
 ## T45. Generalized McShane identities are probability kernels
 
 For a bordered hyperbolic surface with distinguished boundary of length `L1`,
@@ -275,35 +292,44 @@ dual descriptions of geometry, but it is not needed to prove T40-T45.
 
 **Status:** `standard_theorem` plus probabilistic normalization.
 
-## C41. Pathwise McShane-Kontsevich coupling
+**Novelty status:** `explicitly_known_framework`. Geometric recursion already
+adds recursive pants excisions, fatgraph sums, length statistics, and an
+interpolation to Kontsevich amplitudes.
 
-The equality of recursions should admit a stronger coupling statement: the
-positive Weil-Petersson-annealed McShane pants-selection tree can be coupled
-to a positive random ribbon-graph or matrix-model object so that the
-topological splitting tree and internal length variables agree in law, rather
-than merely producing equal Laplace-transformed partition recursions.
+## C41. Positive McShane-Kontsevich coupling question
 
-**Why this is nontrivial.** Equality of loop equations or genus expansions
-does not automatically provide a positive finite-size coupling. Matrix-model
-expansions may be formal, signed, or organized by observables that do not
-retain the pointwise McShane conditional law.
+Ask whether the positive Weil-Petersson-annealed McShane pants-selection tree
+can be coupled to a specified positive random metric-ribbon-graph object so
+that the rooted splitting tree agrees almost surely and an explicit map of
+internal length variables agrees in law.
+
+**Why this is nontrivial.** Andersen-Borot-Orantin's geometric recursion
+already supplies object-level recursive pants excisions, fatgraph sums, and a
+Mirzakhani-to-Kontsevich interpolation. Equality of amplitudes, loop
+equations, or genus expansions nevertheless does not automatically provide a
+positive finite-size probability coupling. Matrix-model expansions may be
+formal, signed, or organized by observables that do not retain the pointwise
+McShane conditional law.
 
 **Proposed route.**
 
-1. Write the full joint density of one annealed McShane pants choice using
-   Mirzakhani's integration formula.
-2. Iterate it to a rooted metric pants tree.
-3. Compare its Laplace transform term by term with the Kontsevich
-   ribbon-graph expansion.
-4. Identify whether the correspondence preserves positive measures or only
-   partition functions.
+1. Specify finite-complexity sample spaces and sigma-algebras for both
+   marginals.
+2. Write the full joint density of one annealed McShane pants choice using
+   Mirzakhani's integration formula and iterate it to a rooted metric tree.
+3. Select a genuinely positive metric-ribbon-graph probability law rather
+   than a formal matrix integral.
+4. State the measurable map between hyperbolic internal lengths and graph
+   edge variables.
+5. Compare this formulation with the existing geometric-recursion
+   interpolation before attempting a coupling proof.
 
 **Falsifier.** A proof that no consistent positive coupling can preserve both
 the McShane conditional probabilities and the matrix-model edge variables,
 even though their integrated recursions agree.
 
-**Status:** `open`; this is a proposed strengthening, not a literature-new
-claim.
+**Status:** `research_question_novelty_uncertain`. This is not yet a
+well-posed conjecture or a literature-new claim.
 
 ## Relation to Brownian winding and braids
 
@@ -332,6 +358,8 @@ Laplace-transformed loop equations.
   179-222.
 - B. Eynard and N. Orantin, "Weil-Petersson volume of moduli spaces,
   Mirzakhani's recursion and matrix models," arXiv:0705.3600.
+- J. E. Andersen, G. Borot, and N. Orantin, "Geometric recursion,"
+  arXiv:1711.04729.
 - F. Labourie and S. P. Tan, "The Probabilistic Nature of McShane's
   Identity" (preprint).
 - R. Dijkgraaf and C. Vafa, "Matrix Models, Topological Strings, and
@@ -339,5 +367,6 @@ Laplace-transformed loop equations.
 
 T40 and T45 are direct normalizations of established geometric identities.
 T41-T44 are elementary deductions recorded here to make the exact probability
-content explicit. A dedicated literature review is still required before
-describing their packaging as new.
+content explicit. `MCSHANE_NOVELTY_AUDIT.md` gives the claim-by-claim review.
+It finds no defensible literature-new theorem in this branch; T43 is the best
+candidate for an apparently unrecorded elementary corollary.

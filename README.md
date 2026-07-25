@@ -98,6 +98,9 @@ promoted to asymptotic theorems.
 - [MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md](MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md):
   the conditional McShane measure, its exact Weil-Petersson-annealed length
   law, trace/Markoff moment threshold, and the matrix-loop-equation bridge.
+- [MCSHANE_NOVELTY_AUDIT.md](MCSHANE_NOVELTY_AUDIT.md):
+  specialist-facing literature audit separating known results, immediate
+  corollaries, elementary observations, and unresolved research questions.
 - [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
   proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
@@ -200,7 +203,10 @@ Weil-Petersson measure, the selected geodesic length has density
 probability reformulation of McShane-Mirzakhani unfolding, not a claimed new
 proof. Mirzakhani's generalized pants kernel becomes, after integration and
 Laplace transform, the matrix-model recursion identified by Eynard and
-Orantin.
+Orantin. The claim-by-claim review in `MCSHANE_NOVELTY_AUDIT.md` finds no
+defensible literature-new theorem in this branch. T43 is retained only as an
+apparently unrecorded elementary corollary pending specialist review, and C41
+is now a research question rather than a stated conjecture.
 
 The holonomy branch replaces the informal phrase "continuous braid generator"
 with three precise objects: a configuration-space diffusion generator, its
