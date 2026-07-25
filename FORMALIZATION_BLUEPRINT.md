@@ -9,7 +9,7 @@ any proof has already been reviewed or approved.
 Formalize the exact B3 arithmetic and pair-winding layers before attempting
 stochastic Ginibre claims. The finite-dimensional block identities can follow
 once a matrix library is selected. A Lean, Isabelle, or Coq development should
-not depend on floating point computation or knot-table software for T4-T24.
+not depend on floating point computation or knot-table software for T4-T28.
 
 ## Minimal Definitions
 
@@ -164,6 +164,12 @@ configuration loop. It should not be reduced to sampled numerical paths.
 19. Prove the fixed-endpoint clearance-tube homotopy in T22.
 20. Separate the elementary tracking estimate T23 from endpoint enforcement.
 21. Import a verified Brownian-bridge supremum estimate before formalizing T24.
+22. Formalize the exact primitive-energy calculation and Cauchy-Schwarz
+    equality condition in T25.
+23. Keep T26 scoped to the declared canonical compiler.
+24. Formalize the pinned-path action minimizer in T27.
+25. Import Schilder's theorem and verify the bridge contraction before
+    formalizing T28.
 
 ## Automation Boundary
 

@@ -1,0 +1,205 @@
+{
+  "generated_utc": "2026-07-25T00:45:32.090751+00:00",
+  "scope": "exact rational checks of the canonical compiler and bridge action",
+  "configuration": {
+    "max_word_length": 7,
+    "horizon": 1,
+    "primes": [
+      2,
+      3,
+      5,
+      7
+    ]
+  },
+  "equal_spacing_energy": [
+    {
+      "word_length": 0,
+      "words_checked": 1,
+      "energy_pi_squared_coefficient": {
+        "numerator": 0,
+        "denominator": 1,
+        "text": "0"
+      }
+    },
+    {
+      "word_length": 1,
+      "words_checked": 4,
+      "energy_pi_squared_coefficient": {
+        "numerator": 1,
+        "denominator": 2,
+        "text": "1/2"
+      }
+    },
+    {
+      "word_length": 2,
+      "words_checked": 16,
+      "energy_pi_squared_coefficient": {
+        "numerator": 2,
+        "denominator": 1,
+        "text": "2"
+      }
+    },
+    {
+      "word_length": 3,
+      "words_checked": 64,
+      "energy_pi_squared_coefficient": {
+        "numerator": 9,
+        "denominator": 2,
+        "text": "9/2"
+      }
+    },
+    {
+      "word_length": 4,
+      "words_checked": 256,
+      "energy_pi_squared_coefficient": {
+        "numerator": 8,
+        "denominator": 1,
+        "text": "8"
+      }
+    },
+    {
+      "word_length": 5,
+      "words_checked": 1024,
+      "energy_pi_squared_coefficient": {
+        "numerator": 25,
+        "denominator": 2,
+        "text": "25/2"
+      }
+    },
+    {
+      "word_length": 6,
+      "words_checked": 4096,
+      "energy_pi_squared_coefficient": {
+        "numerator": 18,
+        "denominator": 1,
+        "text": "18"
+      }
+    },
+    {
+      "word_length": 7,
+      "words_checked": 16384,
+      "energy_pi_squared_coefficient": {
+        "numerator": 49,
+        "denominator": 2,
+        "text": "49/2"
+      }
+    }
+  ],
+  "weighted_schedule": {
+    "primitive_distances": [
+      "1",
+      "2",
+      "2",
+      "2"
+    ],
+    "optimal_durations": [
+      "1/7",
+      "2/7",
+      "2/7",
+      "2/7"
+    ],
+    "energy_pi_squared_coefficient": {
+      "numerator": 49,
+      "denominator": 2,
+      "text": "49/2"
+    }
+  },
+  "quotient_compiler": [
+    {
+      "prime": 2,
+      "state_count": 6,
+      "cayley_diameter": 3,
+      "maximum_energy_pi_squared_coefficient": {
+        "numerator": 9,
+        "denominator": 2,
+        "text": "9/2"
+      },
+      "mean_energy_pi_squared_coefficient": {
+        "numerator": 19,
+        "denominator": 12,
+        "text": "19/12"
+      }
+    },
+    {
+      "prime": 3,
+      "state_count": 24,
+      "cayley_diameter": 4,
+      "maximum_energy_pi_squared_coefficient": {
+        "numerator": 8,
+        "denominator": 1,
+        "text": "8"
+      },
+      "mean_energy_pi_squared_coefficient": {
+        "numerator": 71,
+        "denominator": 24,
+        "text": "71/24"
+      }
+    },
+    {
+      "prime": 5,
+      "state_count": 120,
+      "cayley_diameter": 6,
+      "maximum_energy_pi_squared_coefficient": {
+        "numerator": 18,
+        "denominator": 1,
+        "text": "18"
+      },
+      "mean_energy_pi_squared_coefficient": {
+        "numerator": 151,
+        "denominator": 20,
+        "text": "151/20"
+      }
+    },
+    {
+      "prime": 7,
+      "state_count": 336,
+      "cayley_diameter": 7,
+      "maximum_energy_pi_squared_coefficient": {
+        "numerator": 49,
+        "denominator": 2,
+        "text": "49/2"
+      },
+      "mean_energy_pi_squared_coefficient": {
+        "numerator": 4183,
+        "denominator": 336,
+        "text": "4183/336"
+      }
+    }
+  ],
+  "bridge_actions": [
+    {
+      "clearance": "1/2",
+      "safe_tube_radius": "1/4",
+      "horizon": "1",
+      "minimum_action": {
+        "numerator": 1,
+        "denominator": 8,
+        "text": "1/8"
+      },
+      "small_noise_log_probability_rate": "-1/8/sigma^2"
+    },
+    {
+      "clearance": "1",
+      "safe_tube_radius": "1/2",
+      "horizon": "1",
+      "minimum_action": {
+        "numerator": 1,
+        "denominator": 2,
+        "text": "1/2"
+      },
+      "small_noise_log_probability_rate": "-1/2/sigma^2"
+    },
+    {
+      "clearance": "2",
+      "safe_tube_radius": "1",
+      "horizon": "1",
+      "minimum_action": {
+        "numerator": 2,
+        "denominator": 1,
+        "text": "2"
+      },
+      "small_noise_log_probability_rate": "-2/sigma^2"
+    }
+  ],
+  "new_ginibre_asymptotic_theorems": []
+}

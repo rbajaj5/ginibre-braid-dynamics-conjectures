@@ -831,25 +831,97 @@ max(0, 1 - 4n exp(-Delta^2/(4 sigma^2 T))).
 **Status:** `standard_theorem`; this is a Brownian-bridge supremum estimate
 combined with T22.
 
+## T25. Canonical Compiler Energy and Optimal Timing
+
+For first-order point agents with quadratic control energy, a canonical
+semicircle exchange of points separated by `d_j` over duration `tau_j` costs
+
+```text
+pi^2 d_j^2/(2 tau_j).
+```
+
+Under total duration `T`, the optimal primitive schedule is
+
+```text
+tau_j = T d_j/(sum_k d_k),
+```
+
+and the canonical word energy is
+
+```text
+pi^2 (sum_j d_j)^2/(2T).
+```
+
+For equal spacing and word length `L`, this becomes `pi^2 L^2/(2T)`.
+
+**Status:** `proved_exact`.
+
+## T26. Shortest Quotient Words Minimize Equal-Spacing Compiler Energy
+
+For a fixed modular Burau target and horizon, every shortest word returned by
+T21 minimizes energy among words sent through the equal-spacing canonical
+compiler and reaching that target.
+
+**Status:** `proved_exact`; T25 makes energy strictly increasing in word
+length.
+
+## T27. Minimum Pinned-Bridge Tube-Exit Action
+
+For absolutely continuous pinned paths with action
+
+```text
+I(h)=(1/2) integral_0^T |dot h|^2 dt,
+```
+
+the minimum action required to reach radius `r` is `2r^2/T`, attained by a
+piecewise-linear midpoint tent path. The T22 half-clearance tube therefore has
+exit action `Delta^2/(2T)`.
+
+**Status:** `proved_exact`.
+
+## T28. Small-Noise Brownian-Bridge Tube-Exit Exponent
+
+For any fixed finite number of independent planar Brownian bridges,
+
+```text
+lim_(sigma->0) sigma^2 log
+  P(max_i sup_t |sigma B_i^bridge(t)| >= r)
+= -2r^2/T.
+```
+
+At `r=Delta/2`, the exponent is `-Delta^2/(2T)`.
+
+**Status:** `standard_theorem`; Schilder's theorem, contraction to the pinned
+bridge, and T27.
+
 ## C32. Minimum Control Energy Has Nonabelian Word Geometry
 
-For a fixed collision model, clearance requirement, horizon, and agent
-dynamics, minimum energy for realizing a B3 target is not determined by
-reduced word length or exponent sum alone. Packet order and finite-quotient
+After adding nontrivial geometry or dynamics beyond the equal-spacing
+canonical compiler, minimum energy for realizing a B3 target is not determined
+by reduced word length or exponent sum alone. Packet order and finite-quotient
 state contribute reproducible residual variation.
 
 **Falsifier:** After matching reduced length and endpoints, the optimal cost is
 fully determined by an abelian statistic across all tested target classes.
 
-## C33. Target-Braid Bridge Failures Follow a Clearance Large-Deviation Law
+**Baseline:** T25 proves that the unconstrained equal-spacing canonical
+compiler is exactly order-blind, so it cannot support this conjecture by
+itself.
 
-For small bridge noise, the logarithmic failure probability for a prescribed
-braid is controlled at leading order by the narrowest reference clearance and
-an optimal escape path from its topological tube. T24 supplies only a
-conservative universal lower bound.
+## C33. Target-Braid Change Has a Path-Component Action
 
-**Falsifier:** Matched-clearance reference paths have incompatible small-noise
-rates that cannot be explained by their full tube geometry or dynamics.
+For small bridge noise, the logarithmic probability of leaving the target
+braid component is controlled by the minimum Cameron-Martin action needed to
+reach its path-space boundary. This action depends on the full reference
+geometry and need not be determined by minimum clearance alone.
+
+**Falsifier:** The upper and lower path-space large-deviation variational
+bounds remain separated, or observed asymptotic rates disagree with the
+minimum boundary action under a fully specified model.
+
+**Baseline:** T27-T28 settle exit from the sufficient half-clearance tube.
+Actual braid change may require more action because tube exit need not change
+the braid.
 
 ## C34. Eigenvector Overlaps Determine Spectral-Braid Control Authority
 

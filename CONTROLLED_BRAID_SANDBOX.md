@@ -176,22 +176,26 @@ not merely waypoint tracking.
 
 ### C32. Control energy has nonabelian word geometry
 
-After fixing clearance, duration, endpoints, and actuator bounds, minimum
-energy is not determined by reduced length or exponent sum alone. A useful
-predictor should combine weighted shortest-word distance with packet order and
-continuous path geometry.
+After adding nontrivial workspace geometry, dynamics, or robustness constraints
+beyond the equal-spacing compiler, minimum energy is not determined by reduced
+length or exponent sum alone. A useful predictor should combine weighted
+shortest-word distance with packet order and continuous path geometry. T25 in
+the follow-up note proves that the unconstrained equal-spacing compiler itself
+is order-blind.
 
 **Falsifier:** After matching endpoints and reduced length, an abelian statistic
 fully determines optimal cost across all tested target classes.
 
 ### C33. Target-braid bridge large deviations
 
-In the small-noise limit, the logarithmic failure probability around a
-prescribed reference braid is governed by the least-action path that exits its
-topological clearance tube. T24 supplies only a conservative universal bound.
+In the small-noise limit, the logarithmic probability of leaving the target
+braid component is governed by the least-action path that reaches its
+path-space boundary. T27-T28 in the follow-up note settle only exit from the
+sufficient half-clearance tube.
 
-**Falsifier:** Matched-clearance reference paths have incompatible failure
-rates that cannot be explained by their full tube geometry or dynamics.
+**Falsifier:** The upper and lower path-space variational bounds remain
+separated, or a fully specified model has an asymptotic rate different from
+the minimum boundary action.
 
 ### C34. Overlap-aware spectral braid control
 
@@ -228,6 +232,9 @@ topological target
 
 That object is suitable for a later swarm-control sandbox and for comparing
 free stochastic braiding against deliberately controlled braiding.
+
+The exact energy and small-noise follow-up is recorded in
+`BRAID_CONTROL_ENERGY_AND_LARGE_DEVIATIONS.md`.
 
 ## Novelty Boundary
 

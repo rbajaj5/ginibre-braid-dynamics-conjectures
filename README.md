@@ -84,6 +84,9 @@ promoted to asymptotic theorems.
 - [CONTROLLED_BRAID_SANDBOX.md](CONTROLLED_BRAID_SANDBOX.md):
   target-braid synthesis, clearance-tube assurance, Brownian-bridge fidelity,
   and the classical-versus-anyonic computation boundary.
+- [BRAID_CONTROL_ENERGY_AND_LARGE_DEVIATIONS.md](BRAID_CONTROL_ENERGY_AND_LARGE_DEVIATIONS.md):
+  exact canonical compiler energy, optimal timing, and bridge tube-exit
+  action.
 - [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
   proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
@@ -93,11 +96,14 @@ promoted to asymptotic theorems.
 - [results/README.md](results/README.md): generated finite-check results.
 - [results/CONTROLLED_BRAID_SANDBOX_RESULTS.md](results/CONTROLLED_BRAID_SANDBOX_RESULTS.md):
   generated finite control and Brownian-bridge results.
+- [results/CONTROL_ENERGY_RESULTS.md](results/CONTROL_ENERGY_RESULTS.md):
+  generated exact control-energy and bridge-action checks.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
+- `scripts/check_control_energy_claims.py`: exact rational control checks.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -108,6 +114,7 @@ Only the Python standard library is required.
 python -m unittest discover -s tests -v
 python scripts/check_finite_claims.py --max-word-length 8 --write-results
 python scripts/run_controlled_braid_sandbox.py --trials 500 --write-results
+python scripts/check_control_energy_claims.py --max-word-length 7 --write-results
 ```
 
 ## What Is Actually New Here?
@@ -133,6 +140,13 @@ the reference clearance preserves the full braid; and Brownian endpoint
 pinning has a quantitative, non-unit fidelity bound. These are classical
 control/topology sandbox results, not claims of fault-tolerant topological
 quantum computation.
+
+The follow-up energy layer shows that this simplest compiler is exactly
+order-blind: at equal spacing, every length-`L` word executed in time `T` costs
+`pi^2 L^2/(2T)`. It also identifies `Delta^2/(2T)` as the exact
+Cameron-Martin action for exiting the sufficient half-clearance bridge tube.
+Packet-order energy and actual braid-change large deviations remain open only
+after this baseline is removed.
 
 The newest branch replaces the informal phrase "continuous braid generator"
 with three precise objects: a configuration-space diffusion generator, its

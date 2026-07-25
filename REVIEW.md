@@ -60,6 +60,14 @@ privately supplied email address. The address is intentionally not stored here.
     non-Abelian anyonic computation.
 30. Review C32-C35 as open control questions, especially local-to-global
     composition in C35.
+31. Verify the energy normalization and equality case in T25.
+32. Check that T26 claims optimality only within the equal-spacing canonical
+    compiler.
+33. Verify the midpoint tent minimizer and constants in T27.
+34. Check the contraction from Brownian motion to the pinned bridge and the
+    open/closed event bounds in T28.
+35. Keep loss of the T22 sufficient certificate distinct from actual change
+    of braid class in C33.
 
 ## Suggested Review Output
 

@@ -592,6 +592,65 @@ P(target braid retained)
 The lower bound is conservative. Endpoint pinning without the clearance
 event does not guarantee the target braid.
 
+## T25. Canonical Compiler Energy and Optimal Timing
+
+For an exchange distance `d_j` and duration `tau_j`, each of the two active
+points follows a radius-`d_j/2` semicircle at speed
+`pi d_j/(2 tau_j)`. Its combined primitive energy is therefore
+
+```text
+E_j = pi^2 d_j^2/(2 tau_j).
+```
+
+Summing over primitives and applying Cauchy-Schwarz under
+`sum_j tau_j=T` gives
+
+```text
+E >= pi^2 (sum_j d_j)^2/(2T).
+```
+
+Equality holds when `tau_j` is proportional to `d_j`. At equal spacing this is
+`pi^2 L^2/(2T)` for every length-`L` word, independently of signs and packet
+order.
+
+## T26. Shortest Quotient Words Minimize Canonical Energy
+
+T21 returns a shortest word for each modular target. Under equal spacing and a
+fixed horizon, T25 makes canonical energy strictly increasing in word length.
+The breadth-first word therefore minimizes energy within this declared
+compiler. This does not establish global optimality over other path
+geometries.
+
+## T27. Pinned-Bridge Tube-Exit Action
+
+If a pinned absolutely continuous path reaches norm `r` at time `tau`, then
+Cauchy-Schwarz on `[0,tau]` and `[tau,T]` gives
+
+```text
+I(h) >= (r^2/2)(1/tau + 1/(T-tau)) >= 2r^2/T.
+```
+
+The midpoint piecewise-linear tent path attains equality. Taking
+`r=Delta/2` gives the sufficient braid-tube exit action
+`Delta^2/(2T)`.
+
+## T28. Small-Noise Bridge Tube-Exit Exponent
+
+Schilder's theorem gives the Brownian-motion sample-path LDP. The continuous
+map `W(t) -> W(t)-(t/T)W(T)` and the contraction principle give the pinned
+bridge rate function
+
+```text
+I(h)=(1/2) integral_0^T |dot h|^2 dt
+```
+
+on absolutely continuous paths with zero endpoints. T27 supplies the matching
+infimum for the open and closed sup-norm exit events, yielding exponent
+`-2r^2/T`. For finitely many independent planar bridges the infimum is
+unchanged because one bridge can carry the minimizing excursion.
+
+This proves a certificate-loss exponent, not a braid-change exponent.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

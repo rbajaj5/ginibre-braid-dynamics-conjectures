@@ -27,6 +27,10 @@
 | T22 | A fixed-endpoint path inside half the reference clearance has the same braid | `proved_exact` | Collision-free straight-line homotopy |
 | T23 | First-order tracking preserves the braid when `2D/k<Delta` | `proved_exact` | Variation of constants plus T22 |
 | T24 | Independent planar Brownian bridges obey the stated target-fidelity lower bound | `standard_theorem` | Brownian-bridge supremum tail, union bound, and T22 |
+| T25 | The canonical compiler has the stated energy and optimal timing | `proved_exact` | Primitive semicircle energy plus Cauchy-Schwarz |
+| T26 | Shortest quotient words minimize equal-spacing canonical compiler energy | `proved_exact` | T21 plus strict length monotonicity from T25 |
+| T27 | The minimum pinned-bridge radius-`r` exit action is `2r^2/T` | `proved_exact` | Two-interval Cauchy-Schwarz bound and midpoint tent path |
+| T28 | The small-noise pinned-bridge tube-exit exponent is `-2r^2/T` | `standard_theorem` | Schilder LDP, contraction to bridges, and T27 |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -64,8 +68,8 @@
 | C29 | Weak coupling has an interior quotient-entropy optimum | `open` | Exact resolvent identity does not imply an entropy law |
 | C30 | Twisted-generator gap controls quotient mixing | `open` | Associated-bundle generator and boundary domain are not yet constructed |
 | C31 | Multi-prime outputs jointly equidistribute | `open` | Marginal mixing does not establish product mixing |
-| C32 | Minimum control energy has a braid-word geometry beyond reduced length | `open` | Requires an explicit plant, cost, and optimal-control analysis |
-| C33 | Target-braid bridge failures obey a clearance-controlled large-deviation law | `open` | T24 gives only a conservative lower bound |
+| C32 | Constrained control energy has braid geometry beyond the order-blind compiler | `open` | T25 settles only the unconstrained canonical baseline |
+| C33 | Target-braid changes obey a full path-component large-deviation law | `open` | T27-T28 settle sufficient-tube exit, not braid change |
 | C34 | Eigenvector overlaps determine local spectral-braid control authority | `open` | No controlled nonnormal eigenvalue SDE has been derived |
 | C35 | Decentralized local monitors compose into a global braid-state assurance case | `open` | Local quotient certificates do not yet imply global collision avoidance |
 
@@ -73,5 +77,5 @@ The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
 the exact integer arithmetic behind T4-T7 and pair-winding identities behind
 T10-T11 and finite-image conventions behind T15-T16. The separate control
-sandbox regression-checks T20-T24 fixtures. It does not prove C1-C35 or a new
+checkers regression-check T20-T28 fixtures. They do not prove C1-C35 or a new
 Ginibre asymptotic theorem.

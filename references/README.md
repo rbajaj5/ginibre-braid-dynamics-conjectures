@@ -209,6 +209,12 @@ application must independently establish its own decomposition and mixing.
 - Sergei Nechaev and Raphael Voituriez, "Conformal Geometry and Invariants of
   3-strand Brownian Braids" (2004).
   https://arxiv.org/abs/hep-th/0407008
+- Robert Ghrist, "Configuration spaces and braid groups on graphs in
+  robotics" (1999).
+  https://arxiv.org/abs/math/9905023
+- M. Schilder, "Some asymptotic formulas for Wiener integrals,"
+  *Transactions of the American Mathematical Society* 125 (1966), 63-85.
+  https://doi.org/10.1090/S0002-9947-1966-0201892-6
 
 Cao et al. use finite braid patterns to avoid tether entanglement. The control
 sandbox studies the inverse design question: intentionally realize a selected
@@ -217,6 +223,10 @@ computation analogy, but classical point particles or drones do not become a
 topological quantum computer merely by tracing a braid. Kitaev's model also
 requires non-Abelian anyons, a protected state space, a unitary braid-group
 representation, and fusion or measurement operations.
+
+Ghrist supplies an earlier configuration-space robotics boundary. Schilder's
+sample-path large-deviation theorem, followed by contraction from Brownian
+motion to a pinned bridge, supplies the standard probabilistic input for T28.
 
 ## Scope Note
 

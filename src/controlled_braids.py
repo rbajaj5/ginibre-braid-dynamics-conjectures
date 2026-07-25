@@ -6,6 +6,7 @@ import math
 import random
 from collections import deque
 from collections.abc import Sequence
+from fractions import Fraction
 
 from src.braid_stats import (
     BURAU_MINUS_ONE,
@@ -14,10 +15,148 @@ from src.braid_stats import (
     matrix2_mod,
     matrix2_multiply_mod,
     reduced_burau_mod,
+    validate_word,
 )
 
 CONTROL_ALPHABET = (1, -1, 2, -2)
 PointPath = tuple[tuple[complex, ...], ...]
+RationalInput = int | Fraction
+
+
+def _positive_fraction(value: RationalInput, name: str) -> Fraction:
+    result = Fraction(value)
+    if result <= 0:
+        raise ValueError(f"{name} must be positive")
+    return result
+
+
+def optimal_canonical_durations(
+    primitive_distances: Sequence[RationalInput],
+    horizon: RationalInput,
+) -> tuple[Fraction, ...]:
+    """Allocate time optimally among canonical semicircle primitives.
+
+    A primitive exchanging points at distance ``d_j`` in time ``tau_j`` has
+    quadratic first-order control energy ``pi^2 d_j^2 / (2 tau_j)``. Under a
+    fixed total horizon, equality in Cauchy-Schwarz assigns time in proportion
+    to primitive distance.
+    """
+    total_horizon = _positive_fraction(horizon, "horizon")
+    distances = tuple(
+        _positive_fraction(distance, "primitive distance")
+        for distance in primitive_distances
+    )
+    if not distances:
+        return ()
+    total_distance = sum(distances, Fraction())
+    return tuple(
+        total_horizon * distance / total_distance
+        for distance in distances
+    )
+
+
+def scheduled_canonical_energy_pi_squared_coefficient(
+    primitive_distances: Sequence[RationalInput],
+    primitive_durations: Sequence[RationalInput],
+) -> Fraction:
+    """Return the exact coefficient of ``pi^2`` for a fixed schedule."""
+    if len(primitive_distances) != len(primitive_durations):
+        raise ValueError("distances and durations must have equal length")
+    distances = tuple(
+        _positive_fraction(distance, "primitive distance")
+        for distance in primitive_distances
+    )
+    durations = tuple(
+        _positive_fraction(duration, "primitive duration")
+        for duration in primitive_durations
+    )
+    return sum(
+        (
+            distance * distance / (2 * duration)
+            for distance, duration in zip(distances, durations)
+        ),
+        Fraction(),
+    )
+
+
+def optimal_canonical_energy_pi_squared_coefficient(
+    primitive_distances: Sequence[RationalInput],
+    horizon: RationalInput,
+) -> Fraction:
+    """Return the minimum canonical energy coefficient under a fixed horizon."""
+    total_horizon = _positive_fraction(horizon, "horizon")
+    distances = tuple(
+        _positive_fraction(distance, "primitive distance")
+        for distance in primitive_distances
+    )
+    if not distances:
+        return Fraction()
+    total_distance = sum(distances, Fraction())
+    return total_distance * total_distance / (2 * total_horizon)
+
+
+def canonical_word_energy_pi_squared_coefficient(
+    word: Sequence[int],
+    horizon: RationalInput,
+    generator_distances: tuple[RationalInput, RationalInput] = (1, 1),
+) -> Fraction:
+    """Return the optimally scheduled energy coefficient for a B3 word."""
+    validate_word(word)
+    if len(generator_distances) != 2:
+        raise ValueError("B3 requires one distance for each of two generators")
+    distances_by_generator = tuple(
+        _positive_fraction(distance, "generator distance")
+        for distance in generator_distances
+    )
+    distances = tuple(
+        distances_by_generator[abs(letter) - 1]
+        for letter in word
+    )
+    return optimal_canonical_energy_pi_squared_coefficient(
+        distances,
+        horizon,
+    )
+
+
+def pinned_bridge_tent_action(
+    radius: RationalInput,
+    horizon: RationalInput,
+    hit_time: RationalInput,
+) -> Fraction:
+    """Return the least action of a bridge constrained at one hit time.
+
+    The action convention is ``I(h)=1/2 integral |h_dot|^2 dt``. The minimizer
+    is linear from zero to a point of norm ``radius`` and linear back to zero.
+    """
+    target_radius = _positive_fraction(radius, "radius")
+    total_horizon = _positive_fraction(horizon, "horizon")
+    target_time = _positive_fraction(hit_time, "hit_time")
+    if target_time >= total_horizon:
+        raise ValueError("hit_time must be strictly less than horizon")
+    return target_radius * target_radius * (
+        Fraction(1, 2) / target_time
+        + Fraction(1, 2) / (total_horizon - target_time)
+    )
+
+
+def pinned_bridge_tube_exit_action(
+    radius: RationalInput,
+    horizon: RationalInput,
+) -> Fraction:
+    """Return the minimum action required to reach tube radius ``radius``."""
+    target_radius = _positive_fraction(radius, "radius")
+    total_horizon = _positive_fraction(horizon, "horizon")
+    return 2 * target_radius * target_radius / total_horizon
+
+
+def braid_safe_tube_exit_action(
+    clearance: RationalInput,
+    horizon: RationalInput,
+) -> Fraction:
+    """Return the exit action for the sufficient half-clearance braid tube."""
+    minimum_clearance = _positive_fraction(clearance, "clearance")
+    total_horizon = _positive_fraction(horizon, "horizon")
+    return minimum_clearance * minimum_clearance / (2 * total_horizon)
 
 
 def path_min_pair_distance(point_path: Sequence[Sequence[complex]]) -> float:
