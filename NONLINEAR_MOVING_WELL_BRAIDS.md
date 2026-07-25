@@ -328,6 +328,13 @@ relative splay modes remain locked. After time-scale separation, the full
 twist count converges to a biased continuous-time random walk, with rates
 determined by the two phase-slip barriers.
 
+This is not a consequence of the exact planar Skellam law in T36. A free
+circle bridge has the discrete-Gaussian law T37, and T39 shows that the
+fixed-endpoint Cotler family cannot be identified with one homogeneous
+constant-rate slip process across horizons. C37 therefore requires its own
+Eyring-Kramers rate calculation, metastable time-scale separation, and renewal
+limit for the periodic nonlinear well.
+
 **Falsifier:** Slip waiting times retain long-range dependence after
 metastable rescaling, or relative-mode failures contribute at the same order.
 

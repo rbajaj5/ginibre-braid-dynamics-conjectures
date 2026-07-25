@@ -82,6 +82,32 @@ planar Brownian particles using a universal-cover construction. The proposed
 Ginibre work must therefore distinguish itself through nonnormal
 matrix-generated dynamics, overlap conditioning, bridges, or new observables.
 
+## Scalar Brownian Windings and Circle Diffusions
+
+- Samuel F. Edwards, "Statistical mechanics with topological constraints: I,"
+  *Proceedings of the Physical Society* 91 (1967), 513-519.
+  https://doi.org/10.1088/0370-1328/91/3/301
+- Christopher C. Gerry and Vijay A. Singh, "Feynman path-integral approach to
+  the Aharonov-Bohm effect," *Physical Review D* 20 (1979), 2550-2554.
+  https://doi.org/10.1103/PhysRevD.20.2550
+- Jordan Cotler, *A Note on Brownian Windings* (unpublished note supplied to
+  the repository owner, 2018).
+- Anupam Kundu, Alain Comtet, and Satya N. Majumdar, "Winding statistics of a
+  Brownian particle on a ring," *Journal of Physics A* 47 (2014), 385001.
+  https://arxiv.org/abs/1406.0419
+- Karel Proesmans and Bernard Derrida, "Large-deviation theory for a Brownian
+  particle on a ring: a WKB approach," *Journal of Statistical Mechanics*
+  (2019), 023201.
+  https://arxiv.org/abs/1809.10587
+
+Edwards and Gerry-Singh contain the fixed-winding Bessel heat-kernel sectors
+behind T36. Cotler identifies the normalized fixed-endpoint law as symmetric
+Skellam. Kundu-Comtet-Majumdar and Proesmans-Derrida mark the separate
+circle-confined literature. The repository's T37 is the elementary
+return-bridge method-of-images law, while T38 records the standard twisted
+generator needed for periodic nonlinear drift. None of these sources makes a
+general nonlinear B3 law Skellam.
+
 ## Infinitesimal Braids, KZ Monodromy, and Iterated Integrals
 
 - Toshitake Kohno, "On the holonomy Lie algebra and the nilpotent completion of

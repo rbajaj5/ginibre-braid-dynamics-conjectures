@@ -1,0 +1,89 @@
+{
+  "generated_utc": "2026-07-25T02:19:31.429894+00:00",
+  "scope": "exact scalar bridge-winding formulas and generator identity",
+  "planar_skellam": {
+    "status": "passed",
+    "law": "symmetric Skellam",
+    "cases": [
+      {
+        "initial_radius": 1.0,
+        "final_radius": 1.0,
+        "horizon": 1.0,
+        "bounded_mass": 1.0000000000000002,
+        "mgf_absolute_error": 0.0
+      },
+      {
+        "initial_radius": 2.0,
+        "final_radius": 1.5,
+        "horizon": 3.0,
+        "bounded_mass": 1.0000000000000002,
+        "mgf_absolute_error": 0.0
+      }
+    ]
+  },
+  "circle_discrete_gaussian": {
+    "status": "passed",
+    "law": "normalized discrete Gaussian",
+    "cases": [
+      {
+        "diffusion": 1.0,
+        "horizon": 1.0,
+        "bounded_mass": 1.0,
+        "probability_zero": 0.9998965643276374,
+        "probability_plus_one": 5.171783618127059e-05,
+        "probability_minus_one": 5.171783618127059e-05
+      },
+      {
+        "diffusion": 1.0,
+        "horizon": 5.0,
+        "bounded_mass": 1.0,
+        "probability_zero": 0.7821256144238105,
+        "probability_plus_one": 0.10864595535962039,
+        "probability_minus_one": 0.10864595535962039
+      },
+      {
+        "diffusion": 0.5,
+        "horizon": 8.0,
+        "bounded_mass": 1.0,
+        "probability_zero": 0.8549102771989168,
+        "probability_plus_one": 0.07250064252312641,
+        "probability_minus_one": 0.07250064252312641
+      }
+    ]
+  },
+  "constant_rate_no_go": {
+    "status": "passed",
+    "fixed_endpoints": {
+      "initial_radius": 2.0,
+      "final_radius": 3.0
+    },
+    "required_rates": [
+      {
+        "horizon": 0.5,
+        "matching_rate": 12.0
+      },
+      {
+        "horizon": 1.0,
+        "matching_rate": 3.0
+      },
+      {
+        "horizon": 2.0,
+        "matching_rate": 0.75
+      },
+      {
+        "horizon": 4.0,
+        "matching_rate": 0.1875
+      }
+    ],
+    "conclusion": "the rate scales as horizon^-2, so one homogeneous constant Poisson rate cannot match the Cotler family at all horizons"
+  },
+  "twisted_generator": {
+    "status": "passed",
+    "diffusion": 0.75,
+    "first_derivative": -0.10450703414486281,
+    "zeroth_order": -0.009692759938081495,
+    "gauge_rate": 0.06366197723675814
+  },
+  "stochastic_simulations_run": 0,
+  "new_literature_novel_theorems_claimed": []
+}

@@ -207,6 +207,15 @@ configuration loop. It should not be reduced to sampled numerical paths.
 31. Confirm `rho(Delta^2)=-I` in the fixed Burau convention before using T34.
 32. Keep T35 scoped to controlled moving centers; it is not a support theorem
     for an autonomous random potential.
+33. Import the modified-Bessel generating identity before formalizing T36, or
+    keep the Skellam step conditional on the classical sector kernel.
+34. Formalize T37 first as conditioning a Gaussian lift on the countable
+    disjoint union of deck endpoints.
+35. Check the winding-character sign convention and the kernel orientation in
+    T38 before importing the twisted-semigroup identity.
+36. Formalize T39 only for fixed positive endpoint radii and two distinct
+    horizons; do not turn a marginal no-go into a process-identification
+    theorem.
 
 ## Automation Boundary
 

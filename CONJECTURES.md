@@ -1097,3 +1097,60 @@ loss.
 **Falsifier:** Support expands only after clearance or endpoint closure fails.
 
 Full statements and proofs are in `NONLINEAR_MOVING_WELL_BRAIDS.md`.
+
+## Brownian Winding Model Boundary
+
+Cotler's `B_2` note supplies an exact scalar baseline, but it must not be
+transferred unchanged to circle-confined nonlinear wells.
+
+## T36. Planar Brownian Bridge Winding Is Symmetric Skellam
+
+For coincident endpoint angles, radii `r0,r1>0`, and duration `T`,
+
+```text
+P(N=k)=exp(-a) I_|k|(a),  a=r0*r1/T.
+```
+
+This is symmetric Skellam with equal Poisson parameters `a/2`.
+
+**Status:** `standard_theorem`.
+
+## T37. Circle Brownian Bridge Winding Is Discrete Gaussian
+
+For the lift `dTheta=v dt+sqrt(2D)dW`, conditioned to return modulo `2*pi`,
+
+```text
+P(N=m) proportional to exp(-(2*pi*m-vT)^2/(4DT)).
+```
+
+This is not the planar puncture law.
+
+**Status:** `standard_theorem`.
+
+## T38. Periodic Nonlinear Drift Uses a Twisted Generator
+
+For `L=D*d2+b(theta)*d`, the return-bridge winding MGF is the ratio of
+twisted and untwisted diagonal heat kernels. With `q=s/(2*pi)`,
+
+```text
+L_s = D*d2 +(b+2Dq)*d +(Dq^2+bq).
+```
+
+**Status:** `standard_theorem` for the deck/heat-kernel identity, with exact
+algebra for the displayed generator.
+
+## T39. Skellam Form Does Not Prove Homogeneous Poisson Slips
+
+Matching the Cotler law by symmetric homogeneous Poisson slips at duration
+`T` requires rate
+
+```text
+lambda(T)=r0*r1/(2*T^2).
+```
+
+No single constant rate matches the fixed-endpoint family at every horizon.
+
+**Status:** `proved_exact`.
+
+The full argument and its consequence for C37 are in
+`BROWNIAN_WINDING_SKELLAM_BOUNDARY.md`.

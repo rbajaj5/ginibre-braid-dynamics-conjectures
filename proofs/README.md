@@ -734,10 +734,85 @@ tracking error strictly below half clearance, T22 supplies a fixed-endpoint
 collision-free homotopy to the center path. Both cases therefore realize the
 target full braid.
 
+## T36. Planar Puncture Skellam Law
+
+The fixed-winding planar heat-kernel sector from Edwards and Gerry-Singh is
+
+```text
+Q_k=(1/(2 pi T))
+    exp(-(r0^2+r1^2)/(2T))
+    I_|k|(r0*r1/T).
+```
+
+At equal endpoint angle, summing sectors gives the unrestricted kernel
+
+```text
+K=(1/(2 pi T)) exp(-(r0-r1)^2/(2T)).
+```
+
+Dividing `Q_k` by `K` leaves
+
+```text
+exp(-r0*r1/T) I_|k|(r0*r1/T).
+```
+
+Comparison with the standard Skellam PMF proves T36 with equal parameters
+`r0*r1/(2T)`. This is a classical sector formula and Cotler's Skellam
+identification, not a new result of this repository.
+
+## T37. Circle Bridge Discrete Gaussian
+
+Lift the circle to the real line. The transition density from `theta` to
+`theta+x` in time `T` for drift `v` and diffusion convention `sqrt(2D)` is
+
+```text
+(4 pi DT)^(-1/2) exp(-(x-vT)^2/(4DT)).
+```
+
+Return modulo `2 pi` is the disjoint union of endpoints `x=2 pi m`.
+Conditioning on that union and cancelling the common Gaussian prefactor gives
+the normalized image weights in T37. No Bessel function is present because
+the radial degree of freedom has been removed.
+
+## T38. Twisted Periodic Generator
+
+Let `p_m(T;theta,theta)` denote the lifted kernel ending on deck translate
+`m`. The ordinary diagonal kernel is `sum_m p_m`; the winding-character
+kernel is `sum_m exp(sm)p_m`. Their ratio is therefore the conditional MGF.
+
+Put `q=s/ell` and write a quasi-periodic function as
+`f(theta)=exp(q theta)g(theta)` with periodic `g`. Direct differentiation
+gives
+
+```text
+exp(-q theta) (D partial^2+b partial) exp(q theta)
+ = D partial^2 +(b+2Dq) partial +(Dq^2+bq).
+```
+
+This proves the displayed algebra. The deck-kernel construction is standard
+covering-space/Floquet theory.
+
+## T39. Constant-Rate Slip No-Go
+
+A symmetric homogeneous Poisson-slip difference has each Skellam parameter
+equal to `lambda T`. T36 has each parameter equal to `r0*r1/(2T)`. Equality
+at one horizon forces
+
+```text
+lambda=r0*r1/(2T^2).
+```
+
+For fixed positive `r0,r1`, this varies strictly with `T`, so one constant
+`lambda` cannot match the family at two distinct horizons. The statement is
+about the family in time; it does not deny the exact one-horizon Skellam
+identity.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
 The moving-well checker adds exact regression fixtures for T29-T35. It is not
-a substitute for the arguments above and does not prove C1-C40.
+a substitute for the arguments above and does not prove C1-C40. The winding
+checker evaluates T36-T39 formulas on bounded fixtures but does not replace
+the cited heat-kernel or covering-space proofs.

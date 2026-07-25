@@ -91,6 +91,9 @@ promoted to asymptotic theorems.
 - [NONLINEAR_MOVING_WELL_BRAIDS.md](NONLINEAR_MOVING_WELL_BRAIDS.md):
   nonlinear co-moving wells, phase-offset clock synchronization, central
   full twists, and the finite-quotient bottleneck.
+- [BROWNIAN_WINDING_SKELLAM_BOUNDARY.md](BROWNIAN_WINDING_SKELLAM_BOUNDARY.md):
+  Cotler's planar Skellam law, the discrete-Gaussian circle-bridge law,
+  twisted periodic generators, and the constant-rate phase-slip boundary.
 - [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
   proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
@@ -105,6 +108,8 @@ promoted to asymptotic theorems.
 - [results/MOVING_WELL_BRAID_RESULTS.md](results/MOVING_WELL_BRAID_RESULTS.md):
   generated clock topology, quartic-well, splay-stability, energy, and
   quotient checks.
+- [results/BROWNIAN_WINDING_BRIDGE_RESULTS.md](results/BROWNIAN_WINDING_BRIDGE_RESULTS.md):
+  generated scalar winding-law and twisted-generator checks.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -113,6 +118,8 @@ promoted to asymptotic theorems.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
 - `scripts/check_moving_well_claims.py`: nonlinear-well and clock-braid
   symbolic fixture checks.
+- `scripts/check_winding_bridge_claims.py`: planar Skellam, circle
+  discrete-Gaussian, and twisted-generator checks.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -125,6 +132,7 @@ python scripts/check_finite_claims.py --max-word-length 8 --write-results
 python scripts/run_controlled_braid_sandbox.py --trials 500 --write-results
 python scripts/check_control_energy_claims.py --max-word-length 7 --write-results
 python scripts/check_moving_well_claims.py --write-results
+python scripts/check_winding_bridge_claims.py --write-results
 ```
 
 ## What Is Actually New Here?
@@ -169,6 +177,16 @@ therefore requires phase slips, sequential dwell structure, or explicit
 symmetry breaking. Controlled moving centers can compile any signed Artin word
 exactly, but that T35 controllability result is not a stationary random-support
 theorem; the autonomous claims remain C36-C40.
+
+The Brownian-winding layer makes one model boundary exact. Cotler's planar
+bridge around a puncture has a symmetric Skellam winding law. A Brownian
+bridge confined to a circle instead has discrete-Gaussian deck-sector
+weights. A periodic nonlinear well is governed by a twisted heat kernel, not
+automatically by either closed form. Moreover, the fixed-endpoint Cotler
+family cannot be realized at every horizon by one homogeneous constant-rate
+Poisson-slip process: its matching rate scales as `T^-2`. This is an
+elementary mechanism check, not a literature-new theorem. The rare-slip
+Skellam limit in C37 still requires a metastability proof.
 
 The holonomy branch replaces the informal phrase "continuous braid generator"
 with three precise objects: a configuration-space diffusion generator, its
