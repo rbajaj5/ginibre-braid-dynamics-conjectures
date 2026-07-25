@@ -207,15 +207,16 @@ configuration loop. It should not be reduced to sampled numerical paths.
 31. Confirm `rho(Delta^2)=-I` in the fixed Burau convention before using T34.
 32. Keep T35 scoped to controlled moving centers; it is not a support theorem
     for an autonomous random potential.
-33. Import the modified-Bessel generating identity before formalizing T36, or
-    keep the Skellam step conditional on the classical sector kernel.
+33. Formalize T36 as a correction: distinguish the integer angular Fourier
+    mode from the winding sector selected by inverse Fourier transform in
+    Aharonov-Bohm flux.
 34. Formalize T37 first as conditioning a Gaussian lift on the countable
     disjoint union of deck endpoints.
 35. Check the winding-character sign convention and the kernel orientation in
     T38 before importing the twisted-semigroup identity.
-36. Formalize T39 only for fixed positive endpoint radii and two distinct
-    horizons; do not turn a marginal no-go into a process-identification
-    theorem.
+36. Formalize T39 only as a no-go for the angular-mode proxy at fixed positive
+    endpoint radii and two distinct horizons; do not turn it into a theorem
+    about Brownian-loop winding.
 37. Treat McShane's identity and Mirzakhani's unfolding formula as imported
     theorems when formalizing T40-T43; the repository's proof obligation is
     the probability normalization and subsequent integral algebra.
@@ -224,6 +225,12 @@ configuration loop. It should not be reduced to sampled numerical paths.
     obstruction.
 39. Keep C41 outside the theorem namespace until a positive measure-level
     coupling is constructed; equality of transformed recursions is not enough.
+40. Import Yor's Brownian-lace representation before formalizing T46; prove
+    only the Cauchy-cell tail and mixing-time expectation locally.
+41. Formalize T47-T49 for an abstract probability space and bounded energy
+    before specializing to bridge paths.
+42. Keep T50 conditional on a precise Novikov or equivalent exponential
+    integrability hypothesis.
 
 ## Automation Boundary
 

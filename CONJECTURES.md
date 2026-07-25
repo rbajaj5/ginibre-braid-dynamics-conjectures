@@ -1100,20 +1100,24 @@ Full statements and proofs are in `NONLINEAR_MOVING_WELL_BRAIDS.md`.
 
 ## Brownian Winding Model Boundary
 
-Cotler's `B_2` note supplies an exact scalar baseline, but it must not be
-transferred unchanged to circle-confined nonlinear wells.
+Cotler's `B_2` note motivates an exact scalar problem, but its integer-order
+Bessel coefficients are angular Fourier modes, not winding sectors. The
+repository corrects that distinction before treating nonlinear wells.
 
-## T36. Planar Brownian Bridge Winding Is Symmetric Skellam
+## T36. Cotler's Integer-Bessel Weights Are an Angular-Mode Skellam Law
 
 For coincident endpoint angles, radii `r0,r1>0`, and duration `T`,
 
 ```text
-P(N=k)=exp(-a) I_|k|(a),  a=r0*r1/T.
+p_mode(m)=exp(-a) I_|m|(a),  a=r0*r1/T.
 ```
 
-This is symmetric Skellam with equal Poisson parameters `a/2`.
+This is symmetric Skellam with equal Poisson parameters `a/2`, but `m` is
+the angular Fourier-mode index. Actual winding sectors require Fourier
+inversion in Aharonov-Bohm flux. Yor's Brownian-lace winding law has an
+inverse-square tail and infinite variance, so it is not Skellam.
 
-**Status:** `standard_theorem`.
+**Status:** `correction_from_standard_results`.
 
 ## T37. Circle Brownian Bridge Winding Is Discrete Gaussian
 
@@ -1123,7 +1127,7 @@ For the lift `dTheta=v dt+sqrt(2D)dW`, conditioned to return modulo `2*pi`,
 P(N=m) proportional to exp(-(2*pi*m-vT)^2/(4DT)).
 ```
 
-This is not the planar puncture law.
+This is not Yor's point-puncture Brownian-lace law.
 
 **Status:** `standard_theorem`.
 
@@ -1139,16 +1143,16 @@ L_s = D*d2 +(b+2Dq)*d +(Dq^2+bq).
 **Status:** `standard_theorem` for the deck/heat-kernel identity, with exact
 algebra for the displayed generator.
 
-## T39. Skellam Form Does Not Prove Homogeneous Poisson Slips
+## T39. The Skellam Proxy Does Not Prove Homogeneous Poisson Slips
 
-Matching the Cotler law by symmetric homogeneous Poisson slips at duration
-`T` requires rate
+Matching the angular-mode proxy by symmetric homogeneous Poisson slips at
+duration `T` requires rate
 
 ```text
 lambda(T)=r0*r1/(2*T^2).
 ```
 
-No single constant rate matches the fixed-endpoint family at every horizon.
+No single constant rate matches the proxy family at every horizon.
 
 **Status:** `proved_exact`.
 
@@ -1265,3 +1269,108 @@ defined before this becomes a conjecture.
 
 Full proofs, model boundaries, and literature cautions are in
 `MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md`.
+
+## Nonlinear Brownian-Winding Perturbation Layer
+
+The 2015 *New Random Topology* post "Trouble" explicitly proposed replacing a
+Brownian bridge by a nonlinear measure with an interaction term. The
+correction in T36 changes the correct perturbative baseline from Skellam to
+Yor's Brownian-lace law for a point puncture.
+
+## T46. Yor Brownian-Lace Winding Has an Inverse-Square Tail
+
+For a Brownian loop of duration `T` based at `z0 != 0`, with
+`r=|z0|^2/T`,
+
+```text
+P(W=k) ~ exp(-r) K_0(r)/(2*pi^2*k^2).
+```
+
+Hence its variance and all absolute moments of order at least one diverge.
+
+**Status:** `standard_theorem_plus_elementary_corollary`.
+
+## T47. Exact Nonlinear Sector Reweighting
+
+For
+
+```text
+dP_epsilon/dP_0
+  = exp(-epsilon A)/E_0[exp(-epsilon A)],
+```
+
+the perturbed winding PMF satisfies
+
+```text
+p_epsilon(k)/p_0(k)
+  = E_0[exp(-epsilon A)|N=k]
+    / E_0[exp(-epsilon A)].
+```
+
+**Status:** `proved_exact`.
+
+## T48. Bounded Nonlinear Energies Give Uniform Winding Envelopes
+
+If `R=osc(A)`, then
+
+```text
+exp(-|epsilon|R) <= p_epsilon(k)/p_0(k)
+                  <= exp(|epsilon|R),
+
+TV(Law_epsilon(N),Law_0(N))
+  <= min(1,|epsilon|R/4).
+```
+
+Bounded reweighting preserves the coarse tail class and every divergent
+nonnegative winding moment.
+
+**Status:** `proved_exact`.
+
+## T49. First-Order Sector-Energy Formula
+
+For bounded `A`, with `m_k=E_0[A|N=k]` and `m=E_0[A]`,
+
+```text
+log(p_epsilon(k)/p_0(k))
+  = -epsilon(m_k-m)+R_k,
+
+|R_k| <= epsilon^2 osc(A)^2/4.
+```
+
+**Status:** `proved_exact`.
+
+## T50. Quartic OU Bridge Girsanov Score
+
+For the two-dimensional OU bridge perturbed by
+`-epsilon*kappa*|X|^2 X`,
+
+```text
+log weight
+  = epsilon*kappa integral(2|X|^2-lambda|X|^4)dt
+    -epsilon^2*kappa^2/2 integral |X|^6 dt
+```
+
+up to bridge normalization.
+
+**Status:** `proved_exact_under_Girsanov_integrability`.
+
+## C42. Radial-Confinement Tail Stability
+
+A smooth radial potential regular at the puncture and confining at infinity
+preserves the inverse-square fixed-endpoint winding tail, with a
+potential-dependent prefactor.
+
+**Falsifier:** such a potential changes the tail exponent or creates finite
+variance.
+
+## C43. Quartic Sector-Score Asymptotics
+
+The sector-conditioned radial occupation score in T50 has a stable
+large-`|k|` asymptotic that determines the first perturbative correction to
+the winding-tail prefactor.
+
+**Falsifier:** no stable large-winding asymptotic exists under the stated
+integrability conditions.
+
+Full derivations and novelty boundaries are in
+`NONLINEAR_BROWNIAN_WINDING_PERTURBATIONS.md`.

@@ -38,16 +38,21 @@
 | T33 | Rigid clock rotation has minimum energy `2 pi^2 n R^2 m^2/T` | `proved_exact` | Cauchy-Schwarz with fixed lifted phase increment |
 | T34 | A perfect B3 clock reaches only `I` and `-I` in odd-prime Burau quotients | `proved_exact` | Central full twist maps to `-I` |
 | T35 | Feed-forward nonlinear wells can compile every finite signed Artin word | `proved_exact` | T20 center path plus T29 exact tracking and T22 robustness |
-| T36 | Planar fixed-endpoint Brownian winding has the symmetric Skellam law | `standard_theorem` | Edwards/Gerry-Singh winding sectors; Cotler's Skellam identification |
+| T36 | Cotler's integer-Bessel weights form a Skellam law over angular modes rather than winding sectors | `correction_from_standard_results` | Polar heat-kernel expansion; Aharonov-Bohm flux inversion; Yor lace law |
 | T37 | A free circle Brownian bridge has discrete-Gaussian winding sectors | `standard_theorem` | Lifted Gaussian heat kernel and method of images |
 | T38 | Periodic-diffusion bridge winding is encoded by a twisted diagonal heat kernel | `standard_theorem` | Covering-space deck decomposition and exact gauge conjugation |
-| T39 | The fixed-endpoint Cotler family is not one homogeneous constant-rate Poisson-slip process | `proved_exact` | Matching requires rate `r0*r1/(2T^2)` |
+| T39 | The Cotler angular-mode proxy family is not one homogeneous constant-rate Poisson-slip process | `proved_exact` | Matching requires rate `r0*r1/(2T^2)` |
 | T40 | Normalized McShane summands define a conditional probability law | `standard_theorem` | McShane identity and positive normalization |
 | T41 | The Weil-Petersson-annealed selected length has density `(12/pi^2)l/(1+exp(l))` | `proved_exact_from_standard_results` | Mirzakhani unfolding divided by `Vol_WP(M_(1,1))` |
 | T42 | The annealed McShane length has the displayed exact MGF and zeta moments | `proved_exact_from_standard_results` | Fermi-Dirac integral and exponential-series integration |
 | T43 | The selected hyperbolic trace has critical moment exponent two | `proved_exact_from_standard_results` | Comparison with `exp(L/2)` and McShane-Rivin counting |
 | T44 | The McShane weight is not a positive exponential mixture | `proved_exact` | Failure of complete monotonicity at the third derivative |
 | T45 | Generalized McShane summands define a pants-selection probability kernel | `standard_theorem` | Mirzakhani identity; Eynard-Orantin loop-equation correspondence |
+| T46 | Yor Brownian-lace winding has an inverse-square point-probability tail | `standard_theorem_plus_elementary_corollary` | Yor Cauchy mixture and Cauchy-cell asymptotics |
+| T47 | Nonlinear Gibbs winding sectors are exact conditional partition-function ratios | `proved_exact` | Conditioning on the winding number |
+| T48 | Bounded nonlinear energies give uniform likelihood and winding-TV bounds | `proved_exact` | Bounded ratios; Hoeffding; data processing; Pinsker |
+| T49 | Conditional energy gives the first-order log-PMF correction with uniform remainder | `proved_exact` | Two log-Laplace Taylor bounds |
+| T50 | Quartic OU bridge perturbation has the displayed radial Girsanov score | `proved_exact_under_Girsanov_integrability` | Girsanov and Ito formula |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -90,11 +95,13 @@
 | C34 | Eigenvector overlaps determine local spectral-braid control authority | `open` | No controlled nonnormal eigenvalue SDE has been derived |
 | C35 | Decentralized local monitors compose into a global braid-state assurance case | `open` | Local quotient certificates do not yet imply global collision avoidance |
 | C36 | Strongly confined nonlinear moving wells concentrate on the center braid at a quasipotential rate | `open` | Fixed-time localization does not determine path-component exit |
-| C37 | Rare phase slips converge to a central full-twist random walk | `open` | Metastable time-scale separation has not been proved; T39 blocks inference from one Skellam marginal |
+| C37 | Rare phase slips converge to a central full-twist random walk | `open` | Metastable time-scale separation has not been proved; T39 blocks inference from the Skellam proxy |
 | C38 | Sequential nonlinear dwell wells generate noncentral packet order | `open` | No reliable symbolic protocol family has yet been characterized |
 | C39 | Reliable noncentral output is maximized at intermediate synchronization strength | `open` | Central collapse and weak-coupling clearance loss are only boundary mechanisms |
 | C40 | Small symmetry breaking expands finite-quotient support before reliability fails | `open` | T34 supplies only the perfectly symmetric obstruction |
 | C41 | A positive McShane pants-tree/metric-ribbon-graph coupling exists with specified marginals | `research_question_novelty_uncertain` | Geometric recursion overlaps strongly; sample spaces and marginals remain undefined |
+| C42 | Smooth radial confinement preserves the inverse-square point-puncture winding tail | `open` | High winding should be controlled locally near the puncture; no proof yet |
+| C43 | The quartic OU sector score has a stable large-winding asymptotic | `open` | Flux-twisted Feynman-Kac differentiation is available; asymptotics are not |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
@@ -102,7 +109,7 @@ the exact integer arithmetic behind T4-T7 and pair-winding identities behind
 T10-T11 and finite-image conventions behind T15-T16. The separate control
 checkers regression-check T20-T28 fixtures. The moving-well checker verifies
 T29-T35 formulas on explicit clock, Hessian, energy, quotient, and compiler
-fixtures. The winding checker evaluates the exact formulas and algebra behind
-T36-T39 on bounded numerical fixtures; it does not replace the classical
-heat-kernel proofs. It does not prove C1-C41 or a new Ginibre asymptotic
-theorem.
+fixtures. The winding checkers evaluate the angular-mode proxy algebra behind
+T36-T39 and the deterministic bounds behind T46-T50. They do not replace
+Yor's theorem, Girsanov integrability hypotheses, or a proof of C42-C43. They
+do not prove C1-C43 or a new Ginibre asymptotic theorem.

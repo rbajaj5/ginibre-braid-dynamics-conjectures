@@ -328,9 +328,10 @@ relative splay modes remain locked. After time-scale separation, the full
 twist count converges to a biased continuous-time random walk, with rates
 determined by the two phase-slip barriers.
 
-This is not a consequence of the exact planar Skellam law in T36. A free
-circle bridge has the discrete-Gaussian law T37, and T39 shows that the
-fixed-endpoint Cotler family cannot be identified with one homogeneous
+This is not a consequence of the angular-mode Skellam proxy in T36. The true
+point-puncture Brownian-lace winding law is the heavy-tailed Yor law in T46.
+A free circle bridge has the discrete-Gaussian law T37, and T39 shows that
+the Cotler proxy family cannot be identified with one homogeneous
 constant-rate slip process across horizons. C37 therefore requires its own
 Eyring-Kramers rate calculation, metastable time-scale separation, and renewal
 limit for the periodic nonlinear well.

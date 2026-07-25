@@ -92,6 +92,26 @@ matrix-generated dynamics, overlap conditioning, bridges, or new observables.
   https://doi.org/10.1103/PhysRevD.20.2550
 - Jordan Cotler, *A Note on Brownian Windings* (unpublished note supplied to
   the repository owner, 2018).
+- Marc Yor, "Loi de l'indice du lacet brownien, et distribution de
+  Hartman-Watson," *Zeitschrift fur Wahrscheinlichkeitstheorie und Verwandte
+  Gebiete* 53 (1980), 71-95.
+  https://doi.org/10.1007/BF00531612
+- Roger Mansuy and Marc Yor, *Aspects of Brownian Motion*, Springer, 2008,
+  Theorem 5.4.
+  https://doi.org/10.1007/978-3-540-49966-4
+- J. H. Hannay, "Winding number correlation for a Brownian loop in a plane,"
+  *Journal of Physics A* 52 (2019), 065001.
+  https://arxiv.org/abs/1809.08122
+- J. H. Hannay and Michael Wilkinson, "Mean square winding angle of Brownian
+  motion around an impenetrable cylinder," *Journal of Physics A* 55 (2022),
+  194006.
+  https://arxiv.org/abs/2201.04567
+- Huanyu Wen and Jean-Luc Thiffeault, "Winding of a Brownian particle around
+  a point vortex" (2018).
+  https://arxiv.org/abs/1810.13364
+- Cristiano Nisoli and Alan R. Bishop, "Attractive Inverse Square Potential,
+  U(1) Gauge, and Winding Transitions" (2013).
+  https://arxiv.org/abs/1304.2710
 - Anupam Kundu, Alain Comtet, and Satya N. Majumdar, "Winding statistics of a
   Brownian particle on a ring," *Journal of Physics A* 47 (2014), 385001.
   https://arxiv.org/abs/1406.0419
@@ -100,13 +120,19 @@ matrix-generated dynamics, overlap conditioning, bridges, or new observables.
   (2019), 023201.
   https://arxiv.org/abs/1809.10587
 
-Edwards and Gerry-Singh contain the fixed-winding Bessel heat-kernel sectors
-behind T36. Cotler identifies the normalized fixed-endpoint law as symmetric
-Skellam. Kundu-Comtet-Majumdar and Proesmans-Derrida mark the separate
-circle-confined literature. The repository's T37 is the elementary
-return-bridge method-of-images law, while T38 records the standard twisted
-generator needed for periodic nonlinear drift. None of these sources makes a
-general nonlinear B3 law Skellam.
+Edwards and Gerry-Singh develop winding constraints and Aharonov-Bohm flux
+methods. Cotler identifies normalized integer-order Bessel coefficients as
+fixed-winding probabilities, but those integer labels are angular Fourier
+modes. Actual winding sectors are Fourier dual to flux. Yor's Brownian-lace
+law has a Cauchy-mixture representation; Mansuy-Yor state it explicitly, and
+Hannay emphasizes its infinite variance. This corrects T36 rather than
+extending the Skellam claim.
+
+Kundu-Comtet-Majumdar and Proesmans-Derrida mark the separate circle-confined
+literature. The repository's T37 is the elementary return-bridge
+method-of-images law, while T38 records the standard twisted generator needed
+for periodic nonlinear drift. None of these sources makes a general nonlinear
+B3 law Skellam.
 
 ## McShane Probability and Matrix-Model Recursion
 
@@ -303,9 +329,11 @@ motion to a pinned bridge, supplies the standard probabilistic input for T28.
   *Physical Review Letters* 92 (2004), 190801.
   https://doi.org/10.1103/PhysRevLett.92.190801
 
-The blog explicitly raised nonlinear interacting measures on the circle and,
-in a comment, an OU mass. The present moving-well layer supplies a precise
-gradient-diffusion and phase-offset synchronization model. Kuramoto-type
+The blog explicitly raised replacing Brownian bridges by nonlinear measures
+with interaction terms on the circle and, in a comment, an OU mass. The
+present moving-well layer supplies a precise gradient-diffusion and
+phase-offset synchronization model. The nonlinear winding note adds exact
+Gibbs reweighting bounds and a quartic-OU Girsanov score. Kuramoto-type
 synchronization, gradient Langevin Gibbs measures, moving optical traps, and
 the central full twist are established ingredients. Their combination here
 does not establish novelty without a dedicated literature review.

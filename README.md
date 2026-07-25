@@ -93,8 +93,15 @@ promoted to asymptotic theorems.
   nonlinear co-moving wells, phase-offset clock synchronization, central
   full twists, and the finite-quotient bottleneck.
 - [BROWNIAN_WINDING_SKELLAM_BOUNDARY.md](BROWNIAN_WINDING_SKELLAM_BOUNDARY.md):
-  Cotler's planar Skellam law, the discrete-Gaussian circle-bridge law,
-  twisted periodic generators, and the constant-rate phase-slip boundary.
+  correction of the angular-mode/winding-sector conflation, the
+  discrete-Gaussian circle-bridge law, twisted periodic generators, and the
+  constant-rate proxy boundary.
+- [NONLINEAR_BROWNIAN_WINDING_PERTURBATIONS.md](NONLINEAR_BROWNIAN_WINDING_PERTURBATIONS.md):
+  Yor's heavy-tailed Brownian-lace baseline, exact Gibbs sector
+  reweighting, uniform perturbation bounds, and the quartic-OU Girsanov score.
+- [NONLINEAR_WINDING_NOVELTY_AUDIT.md](NONLINEAR_WINDING_NOVELTY_AUDIT.md):
+  claim-by-claim review separating classical inputs, elementary deductions,
+  and the open radial-confinement and quartic-score targets.
 - [MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md](MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md):
   the conditional McShane measure, its exact Weil-Petersson-annealed length
   law, trace/Markoff moment threshold, and the matrix-loop-equation bridge.
@@ -116,7 +123,10 @@ promoted to asymptotic theorems.
   generated clock topology, quartic-well, splay-stability, energy, and
   quotient checks.
 - [results/BROWNIAN_WINDING_BRIDGE_RESULTS.md](results/BROWNIAN_WINDING_BRIDGE_RESULTS.md):
-  generated scalar winding-law and twisted-generator checks.
+  generated angular-mode proxy, circle-winding, and twisted-generator checks.
+- [results/NONLINEAR_WINDING_PERTURBATION_RESULTS.md](results/NONLINEAR_WINDING_PERTURBATION_RESULTS.md):
+  deterministic checks of nonlinear reweighting bounds, Cauchy-cell tails,
+  and the quartic-OU score.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -125,8 +135,10 @@ promoted to asymptotic theorems.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
 - `scripts/check_moving_well_claims.py`: nonlinear-well and clock-braid
   symbolic fixture checks.
-- `scripts/check_winding_bridge_claims.py`: planar Skellam, circle
-  discrete-Gaussian, and twisted-generator checks.
+- `scripts/check_winding_bridge_claims.py`: Cotler angular-mode Skellam proxy,
+  circle discrete-Gaussian winding, and twisted-generator checks.
+- `scripts/check_nonlinear_winding_perturbations.py`: bounded Gibbs,
+  Cauchy-cell tail, and quartic-OU regression fixtures.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -140,6 +152,7 @@ python scripts/run_controlled_braid_sandbox.py --trials 500 --write-results
 python scripts/check_control_energy_claims.py --max-word-length 7 --write-results
 python scripts/check_moving_well_claims.py --write-results
 python scripts/check_winding_bridge_claims.py --write-results
+python scripts/check_nonlinear_winding_perturbations.py
 ```
 
 ## What Is Actually New Here?
@@ -185,15 +198,22 @@ symmetry breaking. Controlled moving centers can compile any signed Artin word
 exactly, but that T35 controllability result is not a stationary random-support
 theorem; the autonomous claims remain C36-C40.
 
-The Brownian-winding layer makes one model boundary exact. Cotler's planar
-bridge around a puncture has a symmetric Skellam winding law. A Brownian
-bridge confined to a circle instead has discrete-Gaussian deck-sector
-weights. A periodic nonlinear well is governed by a twisted heat kernel, not
-automatically by either closed form. Moreover, the fixed-endpoint Cotler
-family cannot be realized at every horizon by one homogeneous constant-rate
-Poisson-slip process: its matching rate scales as `T^-2`. This is an
-elementary mechanism check, not a literature-new theorem. The rare-slip
-Skellam limit in C37 still requires a metastability proof.
+The Brownian-winding layer now corrects a foundational model boundary.
+Cotler's normalized integer-order Bessel coefficients form a symmetric
+Skellam law over angular Fourier modes, not over Brownian-loop winding
+sectors. Yor's true point-puncture Brownian-lace winding law is a Cauchy
+mixture with inverse-square tails and infinite variance. A Brownian bridge
+confined to a circle instead has discrete-Gaussian deck-sector weights. A
+periodic nonlinear well is governed by a twisted heat kernel, not
+automatically by either closed form.
+
+The nonlinear perturbation layer answers the blog's 2015 suggestion
+symbolically. Exact conditional partition-function ratios describe the
+perturbed winding law; bounded path energies give explicit likelihood, KL,
+TV, and Taylor bounds; and a quartic OU drift has an explicit Girsanov radial
+occupation score. These are exact deductions from standard machinery, not
+claimed literature-new theorems. C42-C43 isolate the real open asymptotic
+questions.
 
 The McShane layer gives a second exact scalar law without simulation. On a
 fixed punctured torus, normalized McShane summands define a probability measure

@@ -2,13 +2,15 @@
 
 The functions in this module keep three mechanisms separate:
 
-* planar Brownian winding around a puncture (the Cotler/Edwards law);
+* Cotler's normalized integer-order Bessel coefficients, which form a
+  Skellam law over angular Fourier modes but are not winding sectors;
 * Brownian winding on the universal cover of a circle; and
 * a Poisson phase-slip approximation for a deep periodic well.
 
-Only the first two are exact diffusion laws here.  The Poisson model is
-included to expose, rather than hide, the assumption behind a Skellam
-phase-slip approximation.
+The circle law is an exact diffusion winding law.  The Bessel/Skellam object
+is retained as a useful algebraic proxy with its corrected interpretation.
+The Poisson model exposes, rather than hides, the mechanism assumed by a
+Skellam phase-slip approximation.
 """
 
 from __future__ import annotations
@@ -72,53 +74,57 @@ def modified_bessel_i_integer(
     raise ArithmeticError("modified Bessel series did not converge")
 
 
-def cotler_skellam_parameter(
+def cotler_angular_mode_skellam_parameter(
     initial_radius: float,
     final_radius: float,
     horizon: float,
 ) -> float:
-    """Return each Poisson parameter in the planar bridge winding law."""
+    """Return each Poisson parameter in Cotler's angular-mode proxy."""
     r0 = _positive_float(initial_radius, "initial_radius")
     r1 = _positive_float(final_radius, "final_radius")
     time = _positive_float(horizon, "horizon")
     return r0 * r1 / (2.0 * time)
 
 
-def planar_bridge_winding_pmf(
-    winding: int,
+def cotler_angular_mode_pmf(
+    mode: int,
     initial_radius: float,
     final_radius: float,
     horizon: float,
 ) -> float:
-    """Return the Cotler/Edwards fixed-winding probability.
+    """Return Cotler's normalized integer-order Bessel coefficient.
 
-    For coincident initial and final angles, the law is symmetric Skellam:
+    At coincident endpoint angles these coefficients form a symmetric
+    Skellam law:
 
-    ``P(N=k) = exp(-a) I_|k|(a)``, where ``a=r0*r1/T``.
+    ``p_m = exp(-a) I_|m|(a)``, where ``a=r0*r1/T``.
+
+    The integer ``m`` is the angular Fourier-mode index in the polar heat
+    kernel.  It is not the homotopy winding number of a Brownian loop.
     """
-    if not isinstance(winding, int):
-        raise TypeError("winding must be an integer")
-    mu = cotler_skellam_parameter(
+    if not isinstance(mode, int):
+        raise TypeError("mode must be an integer")
+    mu = cotler_angular_mode_skellam_parameter(
         initial_radius,
         final_radius,
         horizon,
     )
     argument = 2.0 * mu
     return math.exp(-argument) * modified_bessel_i_integer(
-        abs(winding),
+        abs(mode),
         argument,
     )
 
 
-def planar_bridge_winding_mgf(
+def cotler_angular_mode_mgf(
     tilt: float,
     initial_radius: float,
     final_radius: float,
     horizon: float,
 ) -> float:
-    """Return ``E[exp(tilt*N)]`` for the planar bridge winding law."""
+    """Return the MGF of Cotler's Skellam angular-mode proxy."""
     s = _finite_float(tilt, "tilt")
-    mu = cotler_skellam_parameter(
+    mu = cotler_angular_mode_skellam_parameter(
         initial_radius,
         final_radius,
         horizon,
@@ -243,19 +249,20 @@ def poisson_slip_log_mgf(
     )
 
 
-def cotler_effective_homogeneous_slip_rate(
+def cotler_proxy_effective_homogeneous_slip_rate(
     initial_radius: float,
     final_radius: float,
     horizon: float,
 ) -> float:
-    """Return the rate needed to match one Cotler marginal at one horizon.
+    """Return the rate needed to match one Cotler proxy at one horizon.
 
     A symmetric homogeneous Poisson-slip process has each Skellam parameter
-    equal to ``rate*T``.  Cotler's parameter is ``r0*r1/(2T)``, so matching
-    at one horizon requires ``rate=r0*r1/(2T^2)``.  The dependence on ``T``
-    rules out one constant rate matching all fixed-endpoint horizons.
+    equal to ``rate*T``.  The angular-mode proxy parameter is
+    ``r0*r1/(2T)``, so matching at one horizon requires
+    ``rate=r0*r1/(2T^2)``.  This is an algebraic proxy comparison, not a
+    claim about the actual Brownian-loop winding mechanism.
     """
-    mu = cotler_skellam_parameter(
+    mu = cotler_angular_mode_skellam_parameter(
         initial_radius,
         final_radius,
         horizon,

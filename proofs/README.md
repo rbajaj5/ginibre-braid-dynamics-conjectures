@@ -734,31 +734,29 @@ tracking error strictly below half clearance, T22 supplies a fixed-endpoint
 collision-free homotopy to the center path. Both cases therefore realize the
 target full braid.
 
-## T36. Planar Puncture Skellam Law
+## T36. Cotler Angular-Mode Skellam Law
 
-The fixed-winding planar heat-kernel sector from Edwards and Gerry-Singh is
-
-```text
-Q_k=(1/(2 pi T))
-    exp(-(r0^2+r1^2)/(2T))
-    I_|k|(r0*r1/T).
-```
-
-At equal endpoint angle, summing sectors gives the unrestricted kernel
+The free planar heat kernel in polar coordinates is
 
 ```text
-K=(1/(2 pi T)) exp(-(r0-r1)^2/(2T)).
+K=C sum_(m in Z) I_|m|(r0*r1/T) exp(i m Delta theta).
 ```
 
-Dividing `Q_k` by `K` leaves
+At equal endpoint angle, normalizing the nonnegative Fourier coefficients
+gives
 
 ```text
-exp(-r0*r1/T) I_|k|(r0*r1/T).
+exp(-a) I_|m|(a),  a=r0*r1/T,
 ```
 
-Comparison with the standard Skellam PMF proves T36 with equal parameters
-`r0*r1/(2T)`. This is a classical sector formula and Cotler's Skellam
-identification, not a new result of this repository.
+which is symmetric Skellam over the angular mode `m`. A winding sector is
+instead Fourier dual to Aharonov-Bohm flux. With flux parameter `alpha`, the
+radial Bessel order is `|m-alpha|`; inverse Fourier transform in `alpha`
+selects winding. Selecting `m=k` does not.
+
+Yor's Brownian-lace law independently rules out the identification: its
+winding probabilities have inverse-square tails and infinite variance,
+whereas Skellam has exponential tails and finite moments.
 
 ## T37. Circle Bridge Discrete Gaussian
 
@@ -792,20 +790,92 @@ exp(-q theta) (D partial^2+b partial) exp(q theta)
 This proves the displayed algebra. The deck-kernel construction is standard
 covering-space/Floquet theory.
 
-## T39. Constant-Rate Slip No-Go
+## T39. Constant-Rate Slip No-Go for the Proxy
 
 A symmetric homogeneous Poisson-slip difference has each Skellam parameter
-equal to `lambda T`. T36 has each parameter equal to `r0*r1/(2T)`. Equality
-at one horizon forces
+equal to `lambda T`. The T36 angular-mode proxy has each parameter equal to
+`r0*r1/(2T)`. Equality at one horizon forces
 
 ```text
 lambda=r0*r1/(2T^2).
 ```
 
 For fixed positive `r0,r1`, this varies strictly with `T`, so one constant
-`lambda` cannot match the family at two distinct horizons. The statement is
-about the family in time; it does not deny the exact one-horizon Skellam
-identity.
+`lambda` cannot match the proxy family at two distinct horizons. This is not
+a theorem about the true Brownian-loop winding process.
+
+## T46. Yor Tail Corollary
+
+Yor represents the nonzero winding sector as a mixture of Cauchy cells:
+
+```text
+P(W=k)=exp(-2r) E[
+  P((2k-1)pi <= C_S <= (2k+1)pi | S)
+].
+```
+
+For fixed `u`,
+
+```text
+k^2 P((2k-1)pi <= C_u <= (2k+1)pi)
+  -> u/(2*pi^2).
+```
+
+The mixing time has `E[S]=exp(r)K_0(r)`. Dominated convergence therefore
+gives
+
+```text
+k^2 P(W=k) -> exp(-r)K_0(r)/(2*pi^2).
+```
+
+The inverse-square tail makes every absolute moment of order at least one
+diverge.
+
+## T47-T49. Bounded Gibbs Perturbation
+
+Conditioning the exact path density
+
+```text
+dP_epsilon/dP_0
+  = exp(-epsilon A)/E_0[exp(-epsilon A)]
+```
+
+on `N=k` proves T47. If `osc(A)=R`, numerator and denominator lie in
+intervals whose endpoint ratio is `exp(|epsilon|R)`, proving the T48
+likelihood envelopes.
+
+For `psi(epsilon)=log E exp(-epsilon A)`,
+
+```text
+psi''(epsilon)=Var_epsilon(A) <= R^2/4.
+```
+
+This yields path KL at most `epsilon^2 R^2/8`; data processing and Pinsker
+give winding TV at most `|epsilon|R/4`. Applying the same second-order
+log-Laplace bound conditionally and unconditionally proves the T49 remainder
+`epsilon^2 R^2/4`.
+
+## T50. Quartic OU Girsanov Score
+
+For reference drift `b_0(x)=-lambda x` and perturbation
+`-epsilon grad U`, Girsanov plus Ito gives, at equal bridge endpoints,
+
+```text
+log weight
+  = epsilon integral [(1/2)Delta U-lambda x dot grad U]dt
+    -epsilon^2/2 integral |grad U|^2 dt.
+```
+
+For `U=kappa|x|^4/4` in two dimensions,
+
+```text
+(1/2)Delta U=2kappa|x|^2,
+x dot grad U=kappa|x|^4,
+|grad U|^2=kappa^2|x|^6,
+```
+
+which proves the displayed T50 formula under the usual Girsanov
+integrability condition.
 
 ## Automated Scope
 
@@ -813,6 +883,7 @@ identity.
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
 The moving-well checker adds exact regression fixtures for T29-T35. It is not
-a substitute for the arguments above and does not prove C1-C40. The winding
-checker evaluates T36-T39 formulas on bounded fixtures but does not replace
-the cited heat-kernel or covering-space proofs.
+a substitute for the arguments above and does not prove C1-C43. The winding
+checkers evaluate T36-T39 proxy algebra and T46-T50 deterministic fixtures
+but do not replace Yor's theorem, the cited covering-space results, or
+Girsanov integrability.

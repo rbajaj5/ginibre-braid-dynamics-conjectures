@@ -14,27 +14,27 @@ sys.path.insert(0, str(ROOT))
 
 from src.winding_bridge_laws import (  # noqa: E402
     circle_bridge_winding_pmf,
-    cotler_effective_homogeneous_slip_rate,
-    planar_bridge_winding_mgf,
-    planar_bridge_winding_pmf,
+    cotler_angular_mode_mgf,
+    cotler_angular_mode_pmf,
+    cotler_proxy_effective_homogeneous_slip_rate,
     twisted_periodic_generator_coefficients,
 )
 
 
-def check_planar_skellam() -> dict[str, object]:
+def check_angular_mode_skellam() -> dict[str, object]:
     cases = []
     for r0, r1, horizon in ((1.0, 1.0, 1.0), (2.0, 1.5, 3.0)):
         mass = sum(
-            planar_bridge_winding_pmf(k, r0, r1, horizon)
+            cotler_angular_mode_pmf(k, r0, r1, horizon)
             for k in range(-40, 41)
         )
         tilt = 0.35
         direct_mgf = sum(
             math.exp(tilt * k)
-            * planar_bridge_winding_pmf(k, r0, r1, horizon)
+            * cotler_angular_mode_pmf(k, r0, r1, horizon)
             for k in range(-40, 41)
         )
-        exact_mgf = planar_bridge_winding_mgf(
+        exact_mgf = cotler_angular_mode_mgf(
             tilt,
             r0,
             r1,
@@ -88,7 +88,7 @@ def check_constant_rate_no_go() -> dict[str, object]:
     rates = [
         {
             "horizon": horizon,
-            "matching_rate": cotler_effective_homogeneous_slip_rate(
+            "matching_rate": cotler_proxy_effective_homogeneous_slip_rate(
                 2.0,
                 3.0,
                 horizon,
@@ -102,7 +102,8 @@ def check_constant_rate_no_go() -> dict[str, object]:
         "required_rates": rates,
         "conclusion": (
             "the rate scales as horizon^-2, so one homogeneous constant "
-            "Poisson rate cannot match the Cotler family at all horizons"
+            "Poisson rate cannot match the Cotler angular-mode proxy "
+            "family at all horizons"
         ),
     }
 
@@ -123,7 +124,7 @@ def check_twisted_generator() -> dict[str, object]:
 
 
 def render_markdown(payload: dict[str, object]) -> str:
-    planar = payload["planar_skellam"]
+    planar = payload["angular_mode_skellam"]
     circle = payload["circle_discrete_gaussian"]
     no_go = payload["constant_rate_no_go"]
     twisted = payload["twisted_generator"]
@@ -135,15 +136,17 @@ def render_markdown(payload: dict[str, object]) -> str:
         "These are deterministic evaluations of exact formulas. No stochastic",
         "simulation, Ginibre run, braid generation, or knot validation was run.",
         "",
-        "## Planar Puncture: Cotler/Edwards Law",
+        "## Cotler Integer-Bessel Angular-Mode Proxy",
         "",
         "For coincident endpoint angles,",
         "",
         "```text",
-        "P(N=k) = exp(-a) I_|k|(a),  a=r0*r1/T,",
+        "p_m = exp(-a) I_|m|(a),  a=r0*r1/T,",
         "```",
         "",
         "which is symmetric Skellam with each Poisson parameter `a/2`.",
+        "Here `m` is an angular Fourier-mode index, not Brownian-loop",
+        "winding.",
         "",
         "| r0 | r1 | T | bounded mass | MGF absolute error |",
         "| ---: | ---: | ---: | ---: | ---: |",
@@ -186,7 +189,8 @@ def render_markdown(payload: dict[str, object]) -> str:
             "",
             "## Constant-Rate Slip No-Go",
             "",
-            "Matching one Cotler marginal by symmetric independent Poisson slips",
+            "Matching one Cotler angular-mode proxy by symmetric independent",
+            "Poisson slips",
             "requires the following horizon-dependent rates for fixed radii",
             "`r0=2`, `r1=3`:",
             "",
@@ -203,7 +207,7 @@ def render_markdown(payload: dict[str, object]) -> str:
         [
             "",
             "The required rate is proportional to `T^-2`. Therefore the exact",
-            "Skellam form of a single planar bridge marginal does not identify",
+            "Skellam form of a single angular-mode proxy does not identify",
             "a time-homogeneous Poisson phase-slip mechanism.",
             "",
             "## Twisted Periodic Generator",
@@ -229,12 +233,13 @@ def render_markdown(payload: dict[str, object]) -> str:
             "",
             "## Scope",
             "",
-            "- Cotler's Skellam law concerns planar winding around a puncture.",
+            "- Cotler's normalized integer-order Bessel coefficients form a",
+            "  Skellam law over angular Fourier modes, not winding sectors.",
             "- Circle confinement changes the exact bridge law to a",
             "  discrete Gaussian.",
             "- Deep periodic wells may have an asymptotic Poisson-slip/Skellam",
             "  regime, but that remains C37 rather than an exact consequence",
-            "  of the Cotler formula.",
+            "  of the Cotler angular-mode proxy.",
             "- These scalar laws determine only an abelian winding shadow.",
             "  They do not determine a nonabelian B3 law.",
             "",
@@ -251,7 +256,7 @@ def main() -> int:
     payload = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "scope": "exact scalar bridge-winding formulas and generator identity",
-        "planar_skellam": check_planar_skellam(),
+        "angular_mode_skellam": check_angular_mode_skellam(),
         "circle_discrete_gaussian": check_circle_discrete_gaussian(),
         "constant_rate_no_go": check_constant_rate_no_go(),
         "twisted_generator": check_twisted_generator(),

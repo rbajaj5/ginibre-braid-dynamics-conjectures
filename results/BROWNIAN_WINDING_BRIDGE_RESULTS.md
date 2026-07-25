@@ -1,19 +1,21 @@
 # Brownian Winding Bridge Results
 
-Generated: `2026-07-25T02:19:31.429894+00:00`
+Generated: `2026-07-25T17:36:56.940293+00:00`
 
 These are deterministic evaluations of exact formulas. No stochastic
 simulation, Ginibre run, braid generation, or knot validation was run.
 
-## Planar Puncture: Cotler/Edwards Law
+## Cotler Integer-Bessel Angular-Mode Proxy
 
 For coincident endpoint angles,
 
 ```text
-P(N=k) = exp(-a) I_|k|(a),  a=r0*r1/T,
+p_m = exp(-a) I_|m|(a),  a=r0*r1/T,
 ```
 
 which is symmetric Skellam with each Poisson parameter `a/2`.
+Here `m` is an angular Fourier-mode index, not Brownian-loop
+winding.
 
 | r0 | r1 | T | bounded mass | MGF absolute error |
 | ---: | ---: | ---: | ---: | ---: |
@@ -39,7 +41,8 @@ This is not the planar puncture law.
 
 ## Constant-Rate Slip No-Go
 
-Matching one Cotler marginal by symmetric independent Poisson slips
+Matching one Cotler angular-mode proxy by symmetric independent
+Poisson slips
 requires the following horizon-dependent rates for fixed radii
 `r0=2`, `r1=3`:
 
@@ -51,7 +54,7 @@ requires the following horizon-dependent rates for fixed radii
 | 4.00 | 0.18750000 |
 
 The required rate is proportional to `T^-2`. Therefore the exact
-Skellam form of a single planar bridge marginal does not identify
+Skellam form of a single angular-mode proxy does not identify
 a time-homogeneous Poisson phase-slip mechanism.
 
 ## Twisted Periodic Generator
@@ -76,11 +79,12 @@ kernel. Computing that kernel is the correct nonlinear problem.
 
 ## Scope
 
-- Cotler's Skellam law concerns planar winding around a puncture.
+- Cotler's normalized integer-order Bessel coefficients form a
+  Skellam law over angular Fourier modes, not winding sectors.
 - Circle confinement changes the exact bridge law to a
   discrete Gaussian.
 - Deep periodic wells may have an asymptotic Poisson-slip/Skellam
   regime, but that remains C37 rather than an exact consequence
-  of the Cotler formula.
+  of the Cotler angular-mode proxy.
 - These scalar laws determine only an abelian winding shadow.
   They do not determine a nonabelian B3 law.

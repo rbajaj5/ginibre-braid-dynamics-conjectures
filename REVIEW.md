@@ -82,13 +82,14 @@ privately supplied email address. The address is intentionally not stored here.
     bounded clock fixtures do not prove them.
 42. Check that T35 composes T20, T22, and T29 without turning controlled word
     programming into a claim about random braid support.
-43. Verify every diffusion-factor convention in the T36 planar heat kernel
-    and compare the normalized law directly with the Skellam PMF.
+43. Verify that T36 separates angular Fourier modes from winding sectors and
+    check the Aharonov-Bohm flux inversion convention.
 44. Check that T37 conditions on return modulo the circle rather than exact
     return on the lift.
 45. Audit the deck orientation, character sign, and gauge conjugation in T38.
-46. Keep T39 scoped to fixed endpoint radii across horizons; it does not rule
-    out an asymptotic Poisson-slip law after a different rescaling.
+46. Keep T39 scoped to the Cotler angular-mode proxy at fixed endpoint radii;
+    it does not describe the true Yor winding law or rule out an asymptotic
+    Poisson-slip law after a different rescaling.
 47. Require a genuine metastability and renewal argument before C37 is
     described as Skellam or as a continuous-time random walk.
 48. Verify the factor of two and Weil-Petersson volume convention in the

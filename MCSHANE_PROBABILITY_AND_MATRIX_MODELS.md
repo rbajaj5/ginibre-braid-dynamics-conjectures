@@ -2,10 +2,11 @@
 
 ## Purpose
 
-Cotler's two-particle Brownian-winding calculation succeeds because a
-topological observable is reduced to a scalar heat-kernel decomposition and
-the resulting law is recognized exactly. McShane's identity permits a
-different, equally symbolic reduction:
+Cotler's two-particle note pursues a scalar heat-kernel reduction, but the
+repository's later review found that its Skellam index is an angular Fourier
+mode rather than a winding sector. That correction is a warning to audit
+exactly what a normalized scalar law measures. McShane's identity permits a
+different symbolic reduction whose geometric indexing is explicit:
 
 1. use McShane's summands as a conditional probability law on simple
    geodesics of a fixed punctured torus;
@@ -337,7 +338,7 @@ The Cotler and McShane laws live at different levels:
 
 | Construction | Random object | Exact scalar law |
 | --- | --- | --- |
-| Cotler | planar Brownian bridge around a puncture | symmetric Skellam winding |
+| Cotler | polar heat-kernel angular Fourier coefficients | symmetric Skellam mode proxy |
 | McShane on fixed `X` | cusp visual ray / coding-tree path | discrete simple-geodesic law `p_X` |
 | McShane plus WP annealing | random punctured torus, then random simple geodesic | density `(12/pi^2)l/(1+exp(l))` |
 

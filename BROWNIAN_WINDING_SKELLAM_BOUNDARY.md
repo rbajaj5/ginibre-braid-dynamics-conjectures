@@ -8,42 +8,56 @@ configuration and ask for the induced distribution on `B_n`.  For `n=2`,
 relative motion reduces the problem to winding around the origin and
 `B_2` is isomorphic to `Z`.
 
-This gives an exact abelian baseline.  It does not by itself determine a
-nonabelian `B_3` law, and it does not imply that every nonlinear phase model
-has Skellam winding.
+This gives an exact abelian problem, but the Skellam identification in the
+note requires a correction.  The normalized integer-order Bessel
+coefficients form a Skellam law over angular Fourier modes.  They are not the
+homotopy winding sectors of a Brownian loop.
 
-## T36. Planar Puncture Winding Is Symmetric Skellam
+## T36. The Integer-Bessel Skellam Law Is an Angular-Mode Law
 
-Let a planar Brownian bridge have initial and final radii `r0,r1>0`, equal
-endpoint angle modulo `2*pi`, and duration `T`.  The fixed-winding heat-kernel
-sector is
-
-```text
-Q_k = (1/(2*pi*T))
-      exp(-(r0^2+r1^2)/(2T))
-      I_|k|(r0*r1/T).
-```
-
-After division by the unrestricted return kernel,
+The free planar heat kernel in polar coordinates has the Fourier expansion
 
 ```text
-P(N=k) = exp(-a) I_|k|(a),  a=r0*r1/T.
+K(T;r0,theta0;r1,theta1)
+  = C sum_(m in Z) I_|m|(a) exp(i m (theta1-theta0)),
+    a=r0*r1/T.
 ```
 
-The symmetric Skellam law with Poisson parameters `mu1=mu2=mu` has
+At equal endpoint angle, normalizing its nonnegative coefficients gives
 
 ```text
-P(X-Y=k)=exp(-2mu) I_|k|(2mu).
+p_mode(m)=exp(-a) I_|m|(a).
 ```
 
-Thus `mu=r0*r1/(2T)`, and
+This is symmetric Skellam with equal Poisson parameters `a/2`.  But `m` is
+the angular Fourier or angular-momentum index.  A winding sector is Fourier
+dual to an Aharonov-Bohm flux parameter.  Schematically, if
 
 ```text
-E exp(sN) = exp(a(cosh(s)-1)).
+K_alpha
+  = C sum_(m in Z) I_|m-alpha|(a)
+      exp(i m (theta1-theta0)),
 ```
 
-**Status:** `standard_theorem`.  The winding-sector heat kernel predates this
-repository; Cotler's note makes the Skellam identification explicit.
+then the winding-sector kernel is obtained by inverse Fourier transform in
+`alpha`, not by selecting the term `m=k`:
+
+```text
+Q_k = integral_0^1 exp(-2*pi*i*alpha*k) K_alpha d alpha
+```
+
+up to the chosen flux sign convention.
+
+Yor's exact Brownian-lace law makes the distinction decisive.  For a loop
+starting and ending at `z0 != 0`, with `r=|z0|^2/T`, the winding number has a
+Cauchy-mixture representation and inverse-square point probabilities.  Its
+variance is infinite.  A Skellam variable has exponential tails and all
+moments finite, so the two laws cannot agree.
+
+**Status:** `correction_from_standard_results`.  The polar heat-kernel
+expansion, Aharonov-Bohm flux decomposition, and Yor law are classical.  The
+repository previously repeated the mode/sector conflation and now corrects
+it.
 
 ## T37. Circle-Confined Bridge Winding Is Discrete Gaussian
 
@@ -75,8 +89,8 @@ For zero drift,
 log(P(N=m)/P(N=0)) = -pi^2*m^2/(D*T).
 ```
 
-This is a normalized discrete Gaussian, not the Bessel/Skellam law of planar
-motion around a puncture.
+This is a normalized discrete Gaussian, not Cotler's Bessel/Skellam
+angular-mode proxy and not Yor's point-puncture winding law.
 
 **Status:** `standard_theorem`, with the complete method-of-images derivation
 displayed above.
@@ -121,7 +135,7 @@ semigroup and is not automatically Skellam.
 **Status:** `standard_theorem` for the covering-space/twisted-kernel identity;
 the displayed conjugation is an exact calculation.
 
-## T39. A Skellam Marginal Does Not Identify a Poisson-Slip Mechanism
+## T39. The Skellam Proxy Does Not Identify a Poisson-Slip Mechanism
 
 A homogeneous difference of independent Poisson slip counts with symmetric
 rate `lambda` has
@@ -130,7 +144,7 @@ rate `lambda` has
 log E exp(sN_T) = 2*lambda*T*(cosh(s)-1).
 ```
 
-Matching Cotler's fixed-endpoint law at one horizon requires
+Matching Cotler's angular-mode proxy at one horizon requires
 
 ```text
 lambda(T) = r0*r1/(2*T^2).
@@ -138,12 +152,12 @@ lambda(T) = r0*r1/(2*T^2).
 
 For fixed nonzero endpoint radii this is not constant in `T`.  Hence no single
 time-homogeneous constant-rate Poisson-slip process reproduces the entire
-Cotler family over all horizons.
+proxy family over all horizons.
 
 **Status:** `proved_exact`.
 
-This does not deny the Skellam identity at a fixed horizon.  It blocks a
-stronger mechanistic inference from one-time distributional form.
+This is an algebraic statement about the proxy.  It makes no assertion about
+the true Brownian-loop winding mechanism.
 
 ## Consequences for the Nonlinear Moving-Well Branch
 
@@ -151,7 +165,8 @@ The three useful regimes are:
 
 | Geometry/dynamics | Exact or proposed winding law | Status |
 | --- | --- | --- |
-| Planar Brownian bridge around a puncture | symmetric Skellam | exact/classical |
+| Cotler integer-Bessel angular-mode weights | symmetric Skellam | exact algebraic proxy |
+| Planar Brownian loop around a point puncture | Yor Cauchy mixture; inverse-square tail | exact/classical |
 | Free lifted Brownian bridge on a circle | discrete Gaussian | exact/classical |
 | Deep periodic nonlinear well with rare clockwise/counterclockwise slips | asymptotic Skellam after metastable rescaling | C37, open |
 
@@ -168,13 +183,18 @@ KZ/Chen holonomy, not in three independent Skellam fits.
 
 ## Novelty Boundary
 
-No literature-new theorem is claimed here.  T36-T38 are classical
-heat-kernel and covering-space facts organized around the repository's model
-boundary.  T39 is an elementary exact observation.  Their value is to prevent
-an invalid transfer:
+No literature-new theorem is claimed here.  T36 is a correction based on
+classical heat-kernel and Brownian-winding results.  T37-T38 are classical
+covering-space facts organized around the repository's model boundary.  T39
+is an elementary exact observation about the proxy.  Their value is to
+prevent two invalid transfers:
 
 ```text
-planar Brownian bridge has a Skellam winding marginal
+integer Bessel order = angular Fourier mode
+    does not imply
+integer Bessel order = winding sector
+
+Skellam angular-mode proxy
     does not imply
 nonlinear circle-confined braid drivers have Poisson phase slips.
 ```

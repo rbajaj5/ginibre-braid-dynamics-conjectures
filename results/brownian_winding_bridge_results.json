@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-07-25T02:19:31.429894+00:00",
+  "generated_utc": "2026-07-25T17:36:56.940293+00:00",
   "scope": "exact scalar bridge-winding formulas and generator identity",
-  "planar_skellam": {
+  "angular_mode_skellam": {
     "status": "passed",
     "law": "symmetric Skellam",
     "cases": [
@@ -75,7 +75,7 @@
         "matching_rate": 0.1875
       }
     ],
-    "conclusion": "the rate scales as horizon^-2, so one homogeneous constant Poisson rate cannot match the Cotler family at all horizons"
+    "conclusion": "the rate scales as horizon^-2, so one homogeneous constant Poisson rate cannot match the Cotler angular-mode proxy family at all horizons"
   },
   "twisted_generator": {
     "status": "passed",

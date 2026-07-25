@@ -1,0 +1,53 @@
+{
+  "bounded_gibbs_fixture": {
+    "energy_oscillation": 3.0,
+    "epsilon": 0.2,
+    "likelihood_ratio_lower": 0.5488116360940264,
+    "likelihood_ratio_upper": 1.822118800390509,
+    "linear_log_ratio_example": -0.4,
+    "log_likelihood_radius": 0.6000000000000001,
+    "log_pmf_linearization_remainder": 0.09000000000000002,
+    "path_kl_upper": 0.04500000000000001,
+    "winding_tv_upper": 0.15000000000000002
+  },
+  "quartic_ou_girsanov_fixture": {
+    "formula": "epsilon*kappa*(2*I2-mass*I4)-epsilon^2*kappa^2*I6/2",
+    "log_weight": 1.0400000000000003
+  },
+  "yor_cauchy_cell_tail_fixture": {
+    "cauchy_scale": 1.7,
+    "interpretation": "the conditional Cauchy cell has inverse-square mass; mixing these cells in Yor's lace representation preserves the inverse-square winding tail",
+    "rows": [
+      {
+        "cell_probability": 0.0008627532604509873,
+        "scaled_probability": 0.08627532604509873,
+        "tail_constant": 0.08612300609598711,
+        "winding": 10
+      },
+      {
+        "cell_probability": 3.445163866101573e-05,
+        "scaled_probability": 0.08612909665253932,
+        "tail_constant": 0.08612300609598711,
+        "winding": 50
+      },
+      {
+        "cell_probability": 8.612452871764191e-06,
+        "scaled_probability": 0.08612452871764191,
+        "tail_constant": 0.08612300609598711,
+        "winding": 100
+      },
+      {
+        "cell_probability": 3.4449226806113747e-07,
+        "scaled_probability": 0.08612306701528437,
+        "tail_constant": 0.08612300609598711,
+        "winding": 500
+      },
+      {
+        "cell_probability": 8.612302128597594e-08,
+        "scaled_probability": 0.08612302128597595,
+        "tail_constant": 0.08612300609598711,
+        "winding": 1000
+      }
+    ]
+  }
+}
