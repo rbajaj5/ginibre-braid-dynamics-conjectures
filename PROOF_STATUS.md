@@ -58,6 +58,8 @@
 | T53 | Gap and diagonal-overlap caps bound the angular clock | `proved_exact` | Positive-semidefinite overlap inequality plus T51-T52 |
 | T54 | Ising characters recover the complete mod-two pair-winding law | `standard_theorem` | Walsh-Fourier inversion on `(Z/2Z)^m` |
 | T55 | Independent marked encounters obey the compound-Poisson master equation | `standard_theorem` | Poisson forward equation and character diagonalization |
+| T56 | The spectral-discriminant angle has an exact full-overlap clock | `proved_exact_from_standard_results` | Published circular eigenvalue covariance, holomorphic Ito formula, and Vandermonde scaling identity |
+| T57 | A capped discriminant clock bounds angular excursions and the braid tail on a closed-loop event | `proved_exact_from_standard_results` | Classical discriminant abelianization plus continuous-martingale maximal inequality |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -118,7 +120,8 @@ T10-T11 and finite-image conventions behind T15-T16. The separate control
 checkers regression-check T20-T28 fixtures. The moving-well checker verifies
 T29-T35 formulas on explicit clock, Hessian, energy, quotient, and compiler
 fixtures. The winding checkers evaluate the angular-mode proxy algebra behind
-T36-T39, the deterministic bounds behind T46-T53, and the finite character
-algebra behind T54-T55. They do not replace Yor's theorem, Girsanov
-integrability hypotheses, the published eigenvalue-overlap covariance, or a
-proof of C42-C46. They do not prove a new Ginibre asymptotic theorem.
+T36-T39, the deterministic bounds behind T46-T53, the finite character
+algebra behind T54-T55, and the normalization fixtures behind T56-T57. They
+do not replace Yor's theorem, Girsanov integrability hypotheses, the
+published eigenvalue-overlap covariance, or a proof of C42-C46. They do not
+prove a new Ginibre asymptotic theorem or establish literature novelty.

@@ -104,6 +104,9 @@ promoted to asymptotic theorems.
   and the open radial-confinement and quartic-score targets.
 - [EIGENVECTOR_OVERLAP_ANGULAR_CLOCK.md](EIGENVECTOR_OVERLAP_ANGULAR_CLOCK.md):
   exact overlap-weighted pair-angle clock and clock-capped winding bounds.
+- [DISCRIMINANT_ANGULAR_CLOCK_NOVELTY_AUDIT.md](DISCRIMINANT_ANGULAR_CLOCK_NOVELTY_AUDIT.md):
+  full discriminant-angle clock, braid exponent-sum tail, and close-prior-art
+  audit.
 - [ISING_BOLTZMANN_WINDING_KINETICS.md](ISING_BOLTZMANN_WINDING_KINETICS.md):
   exact Ising parity transforms, the marked-Poisson kinetic baseline, and
   open overlap-marked collision-history conjectures.
@@ -134,6 +137,9 @@ promoted to asymptotic theorems.
   and the quartic-OU score.
 - [results/OVERLAP_ANGULAR_CLOCK_RESULTS.md](results/OVERLAP_ANGULAR_CLOCK_RESULTS.md):
   deterministic formula checks for the overlap clock and cap bounds.
+- [results/DISCRIMINANT_ANGULAR_CLOCK_RESULTS.md](results/DISCRIMINANT_ANGULAR_CLOCK_RESULTS.md):
+  deterministic normalization checks for the discriminant clock and braid
+  tail.
 - [results/ISING_BOLTZMANN_RESULTS.md](results/ISING_BOLTZMANN_RESULTS.md):
   exact finite Walsh-inversion and compound-Poisson fixtures.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
@@ -167,6 +173,7 @@ python scripts/check_moving_well_claims.py --write-results
 python scripts/check_winding_bridge_claims.py --write-results
 python scripts/check_nonlinear_winding_perturbations.py
 python scripts/check_overlap_angular_clock_claims.py
+python scripts/check_discriminant_angular_clock_claims.py
 python scripts/check_ising_boltzmann_claims.py
 ```
 
@@ -237,6 +244,18 @@ overlap-weighted inverse-square gap integral. Standard martingale inequalities
 then show that substantial winding requires either a large clock or failure
 of declared gap/overlap caps. Controlling that singular clock in a local
 Ginibre regime remains open.
+
+The discriminant follow-up packages all pairs into one exact scalar clock.
+For circular complex matrix Brownian or OU dynamics, the discriminant angle
+has a quadratic variation given by the full overlap matrix acting on the
+Vandermonde logarithmic gradient. On a closed spectral loop, its winding is
+the braid exponent sum, yielding a clock-capped exponential tail bound.
+Yabuoku's reciprocal-Vandermonde martingale and overlap-dependent Brownian
+time change are close prior art, so this is recorded only as an apparently
+unrecorded synthesis pending specialist review, not as a new stochastic
+Vandermonde theory. Conditioning a matrix diffusion to close changes its
+drift, so the repository does not present the loop-event bound as a matrix
+Brownian-bridge law.
 
 The Ising-Boltzmann layer compresses pair winding in a different direction.
 Ising signs recover the complete mod-two pair-winding law by finite Fourier

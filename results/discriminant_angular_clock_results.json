@@ -1,0 +1,59 @@
+{
+  "claim_scope": "deterministic symbolic-regression fixtures only",
+  "theorems": [
+    "T56",
+    "T57"
+  ],
+  "novelty_status": "apparently_unrecorded_synthesis_pending_specialist_review",
+  "three_particle_fixture": {
+    "eigenvalues": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        -2.0,
+        0.5
+      ]
+    ],
+    "vandermonde_log_gradient": [
+      [
+        -0.02941176470588236,
+        0.6176470588235294
+      ],
+      [
+        0.8243243243243243,
+        -0.5540540540540541
+      ],
+      [
+        -0.7949125596184419,
+        -0.06359300476947535
+      ]
+    ],
+    "scaling_identity_actual": [
+      3.0,
+      5.551115123125783e-17
+    ],
+    "scaling_identity_expected": 3.0,
+    "identity_overlap_clock_rate": 1.336512983571807,
+    "ou_log_discriminant_drift_mass_0_7": -4.199999999999999
+  },
+  "two_particle_normalization": {
+    "gap": [
+      2.0,
+      -1.0
+    ],
+    "pair_angle_clock_rate": 0.09999999999999998,
+    "discriminant_angle_clock_rate": 0.4000000000000001,
+    "ratio": 4.000000000000002
+  },
+  "tail_fixture": {
+    "clock_cap": 4.0,
+    "one_exponent_unit": 0.014383766711652736,
+    "two_exponent_units": 5.350575982148486e-09
+  }
+}

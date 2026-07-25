@@ -32,6 +32,14 @@ Eigenvector overlaps quantify nonnormal spectral sensitivity and control the
 joint increments of eigenvalues under Dyson-type matrix dynamics. They are not
 optional nuisance variables in a path-level Ginibre braid model.
 
+Yabuoku's elliptic-Ginibre noncollision proof is especially close to the
+discriminant-clock branch: it defines the reciprocal Vandermonde, derives its
+complex local-martingale SDE, computes overlap-dependent real quadratic
+variations, and uses a Brownian time change. The repository therefore does
+not claim the stochastic Vandermonde/overlap/time-change mechanism as new.
+The narrower audited residue is the circular discriminant-argument clock
+combined with classical braid abelianization.
+
 ## Ginibre Interacting Brownian Motion
 
 - Hirofumi Osada, "Infinite-dimensional stochastic differential equations
@@ -63,6 +71,10 @@ finite-dimensional eigenvalue process of a nonnormal matrix OU diffusion.
 - Michael Lonne, "Braid monodromy of hypersurface singularities,"
   arXiv:math/0602371.
   https://arxiv.org/abs/math/0602371
+- Heming Wang, Lingling Fan, and Shanhui Fan,
+  "One-dimensional non-Hermitian band structures as Riemann surfaces,"
+  arXiv:2401.11661.
+  https://arxiv.org/abs/2401.11661
 
 The configuration-space identity `pi_1(UConf_n(C)) = B_n` and the associated
 discriminant description are classical. This repository applies them to random

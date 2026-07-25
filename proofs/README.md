@@ -925,6 +925,71 @@ Subtracting `f_t`, dividing by `dt`, and taking the limit gives the master
 equation. Characters diagonalize right translation in the abelian case. The
 one-pair parity formula is the character solution with `chi(1)=-1`.
 
+## T56. Spectral-Discriminant Angular Clock
+
+Let
+
+```text
+Disc(lambda)=product_(i<j)(lambda_i-lambda_j)^2,
+b_i=sum_(j != i)1/(lambda_i-lambda_j).
+```
+
+Holomorphic differentiation gives
+
+```text
+partial_(lambda_i) log Disc=2b_i.
+```
+
+The zero holomorphic bracket removes the Ito correction. Pairing terms shows
+
+```text
+sum_i lambda_i b_i=N(N-1)/2,
+```
+
+so matrix OU drift changes only the real part of `log Disc`. The angle is
+therefore the continuous local martingale
+
+```text
+dTheta_D=2 Im sum_i b_i dM_i.
+```
+
+The published covariance
+`d<M_i,conj(M_j)>=O_ij dt/N` gives
+
+```text
+d<Theta_D>
+  =(2/N)sum_(i,j)b_i O_ij conj(b_j)dt.
+```
+
+The quadratic form is nonnegative because it is `c^*Oc` for `c=conj(b)`.
+Dambis-Dubins-Schwarz gives the time-change representation.
+
+## T57. Discriminant Excursion and Loop-Event Braid Tail
+
+The discriminant map induces braid abelianization: a positive Artin
+half-twist makes the squared active pair difference wind once. Thus a closed
+spectral loop obeys
+
+```text
+exp(beta)=Delta Theta_D/(2 pi).
+```
+
+On `A_D(T)<=v`, the two-sided continuous-martingale maximal inequality bounds
+an angular excursion of `a` by `2 exp(-a^2/(2v))`. Consequently an angular
+excursion of `2 pi k` is bounded by
+
+```text
+2 exp(-2 pi^2 k^2/v).
+```
+
+Intersecting with any genuine closed-loop event and splitting according to
+`A_D(T)>v` proves the braid statement in T57. Conditioning the diffusion to
+close changes its drift, so this is not automatically a matrix-bridge law.
+Yabuoku's
+reciprocal-Vandermonde martingale and time-change argument is a close
+predecessor; the claimed novelty is limited to an apparently unrecorded
+combination of the circular argument clock with braid abelianization.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
@@ -932,6 +997,7 @@ lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
 The moving-well checker adds exact regression fixtures for T29-T35. It is not
 a substitute for the arguments above. The winding checkers evaluate T36-T39
-proxy algebra, T46-T53 deterministic fixtures, and the finite character
-algebra in T54-T55. They do not replace Yor's theorem, the cited
-covering-space and overlap results, Girsanov integrability, or prove C44-C46.
+proxy algebra, T46-T53 deterministic fixtures, the finite character algebra
+in T54-T55, and the T56-T57 normalization fixtures. They do not replace
+Yor's theorem, the cited covering-space and overlap results, Girsanov
+integrability, prove C44-C46, or establish literature novelty.

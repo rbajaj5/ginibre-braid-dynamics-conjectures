@@ -272,3 +272,11 @@ corollary stated for Ginibre eigenvalue pairs. That is not a novelty proof.
 T51-T53 should be described as elementary exact deductions from standard
 results until a specialist review establishes otherwise.
 
+## Follow-Up: Full Discriminant Corollary
+
+`DISCRIMINANT_ANGULAR_CLOCK_NOVELTY_AUDIT.md` performs a stricter follow-up
+review. It records that Yabuoku's reciprocal-Vandermonde local martingale,
+overlap-dependent quadratic variations, and Brownian time change are a close
+published predecessor. The follow-up therefore retains only the circular
+discriminant-angle formula and braid exponent-sum tail as an apparently
+unrecorded synthesis pending specialist review.

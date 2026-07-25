@@ -1489,3 +1489,73 @@ overlap augmentation, or depend on the episode partition.
 The exact finite baselines, proposed hierarchy, and the boundary with
 Deng-Hani-Ma's hard-sphere result are in
 `ISING_BOLTZMANN_WINDING_KINETICS.md`.
+
+## Discriminant-Angle Corollary
+
+## T56. Exact Spectral-Discriminant Angular Clock
+
+For circular complex matrix Brownian or OU dynamics before collision, define
+
+```text
+b_i = sum_(j != i) 1/(lambda_i-lambda_j),
+Q_D = sum_(i,j) b_i O_ij conj(b_j).
+```
+
+In the covariance convention
+
+```text
+d<M_i,conj(M_j)> = O_ij dt/N,
+d<M_i,M_j> = 0,
+```
+
+the continuously lifted discriminant angle satisfies
+
+```text
+d Theta_D = 2 Im sum_i b_i dM_i,
+d<Theta_D> = (2/N) Q_D dt.
+```
+
+The OU mass contributes only the real log-discriminant drift
+`-gamma N(N-1)dt`.
+
+**Proof status:** `proved_exact_from_standard_results`.
+
+**Novelty status:**
+`apparently_unrecorded_synthesis_pending_specialist_review`.
+
+## T57. Discriminant Excursion and Loop-Event Braid Tail
+
+For every `a,v>0`, the discriminant-angle martingale obeys
+
+```text
+P(sup_(t<=T)|Delta Theta_D(t)|>=a, A_D(T)<=v)
+  <= 2 exp(-a^2/(2v)).
+```
+
+On any event `L_T` where the same unconditioned process closes its unordered
+spectrum and defines a braid `beta`, discriminant winding equals `exp(beta)`,
+the Artin exponent sum. If
+
+```text
+A_D(T) = (2/N) integral_0^T Q_D(t) dt,
+```
+
+then for every integer `k>=1` and `v>0`,
+
+```text
+P(L_T and |exp(beta)|>=k)
+  <= P(A_D(T)>v)+2 exp(-2 pi^2 k^2/v).
+```
+
+**Proof status:** `proved_exact_from_standard_results`.
+
+**Novelty status:**
+`apparently_unrecorded_corollary_pending_specialist_review`.
+
+Yabuoku already records a reciprocal-Vandermonde complex local martingale,
+overlap-dependent quadratic variations, and a Brownian time change in the
+elliptic Ginibre noncollision proof. The claimed residue is only the explicit
+circular discriminant-angle/braid chain. The derivation and literature audit
+are in `DISCRIMINANT_ANGULAR_CLOCK_NOVELTY_AUDIT.md`. Exact endpoint
+conditioning changes the law and requires a separate angular-drift analysis;
+T57 is not asserted as a matrix-bridge theorem.

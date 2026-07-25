@@ -113,6 +113,16 @@ privately supplied email address. The address is intentionally not stored here.
     and a genuine recollision estimate before any kinetic-limit claim.
 57. Check that the Deng-Hani-Ma analogy is confined to collision-history proof
     architecture and does not transfer the hard-sphere theorem by assertion.
+58. Verify the covariance index order and factor of two in the T56
+    discriminant-angle clock.
+59. Check the identity `sum_i lambda_i b_i=N(N-1)/2` and that circular OU
+    drift is purely radial in the discriminant.
+60. Check T57's positive-half-twist orientation and its use of braid
+    abelianization rather than a complete braid invariant.
+61. Search independently for an explicit published combination of
+    discriminant argument, overlap covariance, and braid exponent-sum tails;
+    Yabuoku already supplies the reciprocal-Vandermonde martingale and time
+    change, so novelty must remain provisional.
 
 ## Suggested Review Output
 
