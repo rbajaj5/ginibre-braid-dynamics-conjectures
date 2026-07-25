@@ -91,6 +91,15 @@ privately supplied email address. The address is intentionally not stored here.
     out an asymptotic Poisson-slip law after a different rescaling.
 47. Require a genuine metastability and renewal argument before C37 is
     described as Skellam or as a continuous-time random walk.
+48. Verify the factor of two and Weil-Petersson volume convention in the
+    annealed McShane density T41.
+49. Check the domain of the MGF, the Fermi-Dirac moment formula, and the trace
+    moment threshold in T42-T43.
+50. Verify T44's use of Bernstein's theorem and keep its conclusion limited to
+    positive exponential mixtures.
+51. Distinguish the established equality of Mirzakhani and matrix-model
+    recursions in T45 from the stronger positive pathwise coupling proposed in
+    C41.
 
 ## Suggested Review Output
 

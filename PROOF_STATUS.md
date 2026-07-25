@@ -42,6 +42,12 @@
 | T37 | A free circle Brownian bridge has discrete-Gaussian winding sectors | `standard_theorem` | Lifted Gaussian heat kernel and method of images |
 | T38 | Periodic-diffusion bridge winding is encoded by a twisted diagonal heat kernel | `standard_theorem` | Covering-space deck decomposition and exact gauge conjugation |
 | T39 | The fixed-endpoint Cotler family is not one homogeneous constant-rate Poisson-slip process | `proved_exact` | Matching requires rate `r0*r1/(2T^2)` |
+| T40 | Normalized McShane summands define a conditional probability law | `standard_theorem` | McShane identity and positive normalization |
+| T41 | The Weil-Petersson-annealed selected length has density `(12/pi^2)l/(1+exp(l))` | `proved_exact_from_standard_results` | Mirzakhani unfolding divided by `Vol_WP(M_(1,1))` |
+| T42 | The annealed McShane length has the displayed exact MGF and zeta moments | `proved_exact_from_standard_results` | Fermi-Dirac integral and exponential-series integration |
+| T43 | The selected hyperbolic trace has critical moment exponent two | `proved_exact_from_standard_results` | Comparison with `exp(L/2)` and McShane-Rivin counting |
+| T44 | The McShane weight is not a positive exponential mixture | `proved_exact` | Failure of complete monotonicity at the third derivative |
+| T45 | Generalized McShane summands define a pants-selection probability kernel | `standard_theorem` | Mirzakhani identity; Eynard-Orantin loop-equation correspondence |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -88,6 +94,7 @@
 | C38 | Sequential nonlinear dwell wells generate noncentral packet order | `open` | No reliable symbolic protocol family has yet been characterized |
 | C39 | Reliable noncentral output is maximized at intermediate synchronization strength | `open` | Central collapse and weak-coupling clearance loss are only boundary mechanisms |
 | C40 | Small symmetry breaking expands finite-quotient support before reliability fails | `open` | T34 supplies only the perfectly symmetric obstruction |
+| C41 | The annealed McShane pants tree has a positive pathwise Kontsevich coupling | `open` | Equality of transformed recursions does not construct a positive coupling |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
@@ -97,5 +104,5 @@ checkers regression-check T20-T28 fixtures. The moving-well checker verifies
 T29-T35 formulas on explicit clock, Hessian, energy, quotient, and compiler
 fixtures. The winding checker evaluates the exact formulas and algebra behind
 T36-T39 on bounded numerical fixtures; it does not replace the classical
-heat-kernel proofs. It does not prove C1-C40 or a new Ginibre asymptotic
+heat-kernel proofs. It does not prove C1-C41 or a new Ginibre asymptotic
 theorem.

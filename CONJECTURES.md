@@ -1154,3 +1154,96 @@ No single constant rate matches the fixed-endpoint family at every horizon.
 
 The full argument and its consequence for C37 are in
 `BROWNIAN_WINDING_SKELLAM_BOUNDARY.md`.
+
+## McShane Probability and Matrix-Model Layer
+
+McShane's identity supplies a conditional probability law on simple geodesics
+of a fixed once-punctured torus. Mirzakhani's unfolding makes its
+Weil-Petersson-annealed length law explicit.
+
+## T40. Conditional McShane Probability
+
+For a complete finite-area once-punctured torus `X`,
+
+```text
+p_X(gamma) = 2/(1+exp(ell_X(gamma)))
+```
+
+is a probability mass function on unoriented simple closed geodesics.
+
+**Status:** `standard_theorem` plus normalization.
+
+## T41. Weil-Petersson-Annealed McShane Length Law
+
+Sample `X` from normalized Weil-Petersson measure on `M_(1,1)`, then sample
+`Gamma` from `p_X`. The selected length `L=ell_X(Gamma)` has density
+
+```text
+q(l) = (12/pi^2) l/(1+exp(l)),  l>0.
+```
+
+**Status:** `proved_exact_from_standard_results`.
+
+## T42. Exact McShane Length Transforms
+
+For `s<1`,
+
+```text
+E[exp(sL)]
+  = (12/pi^2) sum_(n>=1) (-1)^(n-1)/(n-s)^2.
+```
+
+For every integer `k>=0`,
+
+```text
+E[L^k]
+  = (12/pi^2)(1-2^(-k-1)) Gamma(k+2) zeta(k+2).
+```
+
+**Status:** `proved_exact_from_standard_results`.
+
+## T43. Trace and Markoff Moment Threshold
+
+For `T=2 cosh(L/2)` under the annealed law,
+
+```text
+E[T^r] < infinity  iff  0<=r<2,
+E[T] = 48/pi^2.
+```
+
+The same critical exponent holds under the fixed-surface McShane law. On the
+modular torus it therefore holds for the associated Markoff-number coordinate.
+
+**Status:** `proved_exact_from_standard_results`.
+
+## T44. No Positive Exponential-Mixture Representation
+
+The function `2/(1+exp(l))` is not completely monotone and hence is not the
+Laplace transform of a positive finite measure. A naive positive mixture of
+pure exponential length penalties cannot reproduce the McShane weight.
+
+**Status:** `proved_exact`.
+
+## T45. Generalized McShane Probability Kernel
+
+Dividing Mirzakhani's generalized McShane identity by the distinguished
+boundary length defines a probability kernel on adjacent embedded pairs of
+pants. Weil-Petersson integration gives the volume recursion; after Laplace
+transform, Eynard-Orantin identify it with a Kontsevich matrix-model loop
+equation.
+
+**Status:** `standard_theorem` plus probabilistic normalization.
+
+## C41. Pathwise McShane-Kontsevich Coupling
+
+The positive Weil-Petersson-annealed McShane pants-selection tree admits a
+coupling to a positive random ribbon-graph or matrix-model object in which
+topological splitting trees and internal length variables agree in law, not
+only after taking partition functions and Laplace transforms.
+
+**Falsifier:** No positive coupling can preserve both the pointwise McShane
+conditional probabilities and the matrix-model edge variables, even though
+their integrated recursions agree.
+
+Full proofs, model boundaries, and literature cautions are in
+`MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md`.

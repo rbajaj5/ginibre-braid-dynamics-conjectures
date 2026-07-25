@@ -216,6 +216,14 @@ configuration loop. It should not be reduced to sampled numerical paths.
 36. Formalize T39 only for fixed positive endpoint radii and two distinct
     horizons; do not turn a marginal no-go into a process-identification
     theorem.
+37. Treat McShane's identity and Mirzakhani's unfolding formula as imported
+    theorems when formalizing T40-T43; the repository's proof obligation is
+    the probability normalization and subsequent integral algebra.
+38. Formalize T44 early: three derivatives of `2/(1+exp l)` at zero and the
+    necessary complete-monotonicity condition give a small self-contained
+    obstruction.
+39. Keep C41 outside the theorem namespace until a positive measure-level
+    coupling is constructed; equality of transformed recursions is not enough.
 
 ## Automation Boundary
 

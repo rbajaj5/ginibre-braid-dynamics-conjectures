@@ -108,6 +108,36 @@ return-bridge method-of-images law, while T38 records the standard twisted
 generator needed for periodic nonlinear drift. None of these sources makes a
 general nonlinear B3 law Skellam.
 
+## McShane Probability and Matrix-Model Recursion
+
+- Greg McShane, "Simple geodesics and a series constant over Teichmuller
+  space," *Inventiones Mathematicae* 132 (1998), 607-632.
+  https://doi.org/10.1007/s002220050235
+- Greg McShane and Igor Rivin, "Simple curves on hyperbolic tori,"
+  arXiv:math/0005220.
+  https://arxiv.org/abs/math/0005220
+- Maryam Mirzakhani, "Simple geodesics and Weil-Petersson volumes of moduli
+  spaces of bordered Riemann surfaces," *Inventiones Mathematicae* 167
+  (2007), 179-222.
+  https://doi.org/10.1007/s00222-006-0013-2
+- Bertrand Eynard and Nicolas Orantin, "Weil-Petersson volume of moduli
+  spaces, Mirzakhani's recursion and matrix models," arXiv:0705.3600.
+  https://arxiv.org/abs/0705.3600
+- Francois Labourie and Ser Peow Tan, "The Probabilistic Nature of McShane's
+  Identity" (preprint).
+  https://math.univ-cotedazur.fr/~labourie/preprints/pdf/BowditchGD.pdf
+- Robbert Dijkgraaf and Cumrun Vafa, "Matrix Models, Topological Strings, and
+  Supersymmetric Gauge Theories," *Nuclear Physics B* 644 (2002), 3-20.
+  https://arxiv.org/abs/hep-th/0206255
+
+McShane's summands are geometrically normalized cusp-gap measures. Labourie
+and Tan make the harmonic-tree probability interpretation explicit.
+Mirzakhani's integration formula turns the conditional simple-geodesic law
+into exact Weil-Petersson integrals, and Eynard-Orantin identify the
+Laplace-transformed volume recursion with matrix-model loop equations. The
+Dijkgraaf-Vafa correspondence is broader motivation, not the direct proof of
+the McShane matrix-model link.
+
 ## Infinitesimal Braids, KZ Monodromy, and Iterated Integrals
 
 - Toshitake Kohno, "On the holonomy Lie algebra and the nilpotent completion of

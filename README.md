@@ -59,6 +59,7 @@ regression fixtures.
 | Label | Meaning |
 | --- | --- |
 | `proved_exact` | A complete argument is included. |
+| `proved_exact_from_standard_results` | A complete deduction is included, but its substantive inputs are cited classical theorems. |
 | `standard_theorem` | A published or classical theorem is cited; no authorship is claimed. |
 | `verified_bounded_numeric` | A numerical identity check passed on an explicit finite fixture set. |
 | `proved_bounded` | Exhaustive discrete computation proves a statement only within an explicit bound. |
@@ -94,6 +95,9 @@ promoted to asymptotic theorems.
 - [BROWNIAN_WINDING_SKELLAM_BOUNDARY.md](BROWNIAN_WINDING_SKELLAM_BOUNDARY.md):
   Cotler's planar Skellam law, the discrete-Gaussian circle-bridge law,
   twisted periodic generators, and the constant-rate phase-slip boundary.
+- [MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md](MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md):
+  the conditional McShane measure, its exact Weil-Petersson-annealed length
+  law, trace/Markoff moment threshold, and the matrix-loop-equation bridge.
 - [FORMALIZATION_BLUEPRINT.md](FORMALIZATION_BLUEPRINT.md):
   proof-assistant targets and the external supervision checklist.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
@@ -187,6 +191,16 @@ family cannot be realized at every horizon by one homogeneous constant-rate
 Poisson-slip process: its matching rate scales as `T^-2`. This is an
 elementary mechanism check, not a literature-new theorem. The rare-slip
 Skellam limit in C37 still requires a metastability proof.
+
+The McShane layer gives a second exact scalar law without simulation. On a
+fixed punctured torus, normalized McShane summands define a probability measure
+on simple geodesics. If the torus is first sampled from normalized
+Weil-Petersson measure, the selected geodesic length has density
+`(12/pi^2) l/(1+exp(l))`, with explicit zeta-valued moments. This is a
+probability reformulation of McShane-Mirzakhani unfolding, not a claimed new
+proof. Mirzakhani's generalized pants kernel becomes, after integration and
+Laplace transform, the matrix-model recursion identified by Eynard and
+Orantin.
 
 The holonomy branch replaces the informal phrase "continuous braid generator"
 with three precise objects: a configuration-space diffusion generator, its
