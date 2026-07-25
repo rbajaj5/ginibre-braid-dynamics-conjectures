@@ -877,13 +877,61 @@ x dot grad U=kappa|x|^4,
 which proves the displayed T50 formula under the usual Girsanov
 integrability condition.
 
+## T51-T53. Eigenvector-Overlap Angular Clock
+
+For `Z_ij=lambda_i-lambda_j`, circular complex matrix noise gives
+
+```text
+d log Z_ij = -gamma dt+d(M_i-M_j)/Z_ij
+```
+
+before collision. Taking imaginary parts removes the real OU drift. The
+published overlap covariance then gives
+
+```text
+d<Theta_ij>
+  = (O_ii+O_jj-2 Re O_ij)dt/(2N|Z_ij|^2).
+```
+
+Dambis-Dubins-Schwarz supplies the time-changed Brownian representation.
+The continuous-martingale maximal inequality proves T52. Positive
+semidefiniteness gives `|O_ij|<=sqrt(O_ii O_jj)`, from which the T53
+gap-overlap cap follows. Full normalization and stopping conventions are in
+`EIGENVECTOR_OVERLAP_ANGULAR_CLOCK.md`.
+
+## T54. Ising Character Inversion
+
+Character orthogonality on `(Z/2Z)^m` states
+
+```text
+2^(-m) sum_s (-1)^(s dot (a-b)) = 1_(a=b).
+```
+
+Multiplying by the mod-two pair-winding probability at `b` and summing proves
+the exact inversion formula. This is standard Walsh-Fourier analysis and
+contains no nonabelian braid information.
+
+## T55. Marked-Encounter Semigroup
+
+The small-time alternatives for independent Poisson marks give
+
+```text
+f_(t+dt)(g)
+  = (1-dt sum_a r_a)f_t(g)
+    +dt sum_a r_a f_t(g a^(-1))+o(dt).
+```
+
+Subtracting `f_t`, dividing by `dt`, and taking the limit gives the master
+equation. Characters diagonalize right translation in the abelian case. The
+one-pair parity formula is the character solution with `chi(1)=-1`.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these
 lemmas and numerically checks canonical T1 fixtures. Its output is useful for
 detecting implementation mistakes and for making the finite scope auditable.
 The moving-well checker adds exact regression fixtures for T29-T35. It is not
-a substitute for the arguments above and does not prove C1-C43. The winding
-checkers evaluate T36-T39 proxy algebra and T46-T50 deterministic fixtures
-but do not replace Yor's theorem, the cited covering-space results, or
-Girsanov integrability.
+a substitute for the arguments above. The winding checkers evaluate T36-T39
+proxy algebra, T46-T53 deterministic fixtures, and the finite character
+algebra in T54-T55. They do not replace Yor's theorem, the cited
+covering-space and overlap results, Girsanov integrability, or prove C44-C46.

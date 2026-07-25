@@ -1374,3 +1374,118 @@ integrability conditions.
 
 Full derivations and novelty boundaries are in
 `NONLINEAR_BROWNIAN_WINDING_PERTURBATIONS.md`.
+
+## Eigenvector-Overlap and Kinetic-Parity Layer
+
+## T51. Exact Eigenvector-Overlap Angular Clock
+
+For complex matrix OU eigenvalues in the covariance convention
+
+```text
+d<M_i,conj(M_j)> = O_ij dt/N,
+d<M_i,M_j> = 0,
+```
+
+the continuously lifted pair angle has quadratic-variation clock
+
+```text
+A_ij(t)
+  = (1/(2N)) integral_0^t
+      (O_ii+O_jj-2 Re O_ij)/|lambda_i-lambda_j|^2 ds.
+```
+
+After localization, its angular martingale is a Brownian motion evaluated at
+this clock.
+
+**Status:** `proved_exact_from_standard_results`.
+
+## T52. Clock-Capped Winding Suppression
+
+For every `a,v>0`,
+
+```text
+P(sup_(s<=T)|Delta Theta_ij(s)|>=a, A_ij(T)<=v)
+  <= 2 exp(-a^2/(2v)).
+```
+
+For a closed pair path this gives
+
+```text
+P(|W_ij|>=k)
+  <= P(A_ij(T)>v)+2 exp(-2 pi^2 k^2/v).
+```
+
+**Status:** `proved_exact_from_standard_results`.
+
+## T53. Deterministic Gap-Overlap Cap
+
+If the pair gap stays at least `delta` and both diagonal overlaps stay at most
+`K`, then
+
+```text
+A_ij(T) <= 2KT/(N delta^2)
+```
+
+and the cap event obeys the corresponding exponential winding bound.
+
+**Status:** `proved_exact`.
+
+Full conventions and proofs are in
+`EIGENVECTOR_OVERLAP_ANGULAR_CLOCK.md`.
+
+## T54. Ising Characters Recover Pair-Winding Parity
+
+For `W in Z^m` and `a in (Z/2Z)^m`,
+
+```text
+P(W mod 2=a)
+  = 2^(-m) sum_s (-1)^(s dot a)
+      E[(-1)^(s dot W)].
+```
+
+**Status:** `standard_finite_fourier_inversion`.
+
+## T55. Marked-Encounter Master Equation
+
+Independent Poisson braid packets of type `a` and rate `r_a` generate
+
+```text
+d f_t(g)/dt
+  = sum_a r_a[f_t(g a^(-1))-f_t(g)].
+```
+
+Characters diagonalize the equation. A single mod-two pair toggle of rate
+`lambda` has parity bias `exp(-2 lambda t)`.
+
+**Status:** `standard_compound_poisson_semigroup`.
+
+## C44. Overlap-Marked Ginibre Boltzmann Limit
+
+At a declared rare-gap scale and time acceleration, overlap-marked
+near-discriminant encounter episodes converge to a kinetic jump process on an
+augmented local spectral state and a finite braid quotient.
+
+**Falsifier:** no scaling has finite encounter intensity and negligible
+recollision cumulants, or no finite overlap augmentation removes the relevant
+memory.
+
+## C45. Encounter-Molecule Recollision Bound
+
+In the scaling of C44, tree-like encounter histories supply the kinetic term,
+while the total twisted weight of cyclic, repeated, and overlapping encounter
+molecules is `o(1)`.
+
+**Falsifier:** recurrent encounter graphs carry a nonvanishing fraction of a
+parity or finite-quotient transform.
+
+## C46. Ising-Parity Kinetic Closure
+
+Under C44-C45, the mod-two pair-winding characters converge to a closed
+twisted kinetic equation, and T54 reconstructs the limiting parity law.
+
+**Falsifier:** character dynamics retain nonlocal history after the declared
+overlap augmentation, or depend on the episode partition.
+
+The exact finite baselines, proposed hierarchy, and the boundary with
+Deng-Hani-Ma's hard-sphere result are in
+`ISING_BOLTZMANN_WINDING_KINETICS.md`.

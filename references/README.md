@@ -338,6 +338,29 @@ synchronization, gradient Langevin Gibbs measures, moving optical traps, and
 the central full twist are established ingredients. Their combination here
 does not establish novelty without a dedicated literature review.
 
+## Winding Spins and Collision-History Kinetics
+
+- Tim van de Brug, Federico Camia, and Marcin Lis, "Spin systems from loop
+  soups," *Electronic Journal of Probability* 23 (2018), paper 81.
+  https://arxiv.org/abs/1803.03636
+- Yu Deng, Zaher Hani, and Xiao Ma, "Long time derivation of the Boltzmann
+  equation from hard sphere dynamics" (2024).
+  https://arxiv.org/abs/2408.07818
+- International Mathematical Union, "Fields Medals 2026: Yu Deng" (2026).
+  https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026
+
+Van de Brug-Camia-Lis construct spin systems from loop-soup winding signs,
+showing that Ising-like parity observables of winding are established objects.
+T54 uses only elementary finite Fourier inversion and does not claim their
+loop-soup results.
+
+Deng-Hani-Ma retain complete hard-sphere collision histories and control
+recollision cumulants through a cutting procedure in their long-time
+Boltzmann derivation. C44-C46 borrow only that proof architecture. Ginibre
+eigenvalue encounters are not hard-sphere collisions, have no literal
+ballistic velocities, and depend on eigenvector overlaps. No theorem in their
+paper establishes the proposed Ginibre kinetic limit.
+
 ## Scope Note
 
 The stochastic objects here are non-Hermitian matrix processes, planar

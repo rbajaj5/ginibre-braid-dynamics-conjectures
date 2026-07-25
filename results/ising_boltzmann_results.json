@@ -1,0 +1,16 @@
+{
+  "claim_scope": "exact finite algebra; no Ginibre kinetic limit",
+  "theorems": [
+    "T54",
+    "T55"
+  ],
+  "walsh_inversion_max_error": 2.7755575615628914e-17,
+  "marked_rates": {
+    "100": 0.4,
+    "011": 0.25
+  },
+  "time": 2.0,
+  "character_100": 0.20189651799465538,
+  "one_pair_even_probability": 0.6009482589973277,
+  "one_pair_odd_probability": 0.3990517410026723
+}

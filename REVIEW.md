@@ -101,6 +101,18 @@ privately supplied email address. The address is intentionally not stored here.
 51. Distinguish the established equality of Mirzakhani and matrix-model
     recursions in T45 from the stronger positive pathwise coupling proposed in
     C41.
+52. Verify the complex-noise normalization, stopping convention, and factor
+    of two in the T51 overlap clock.
+53. Check that T52-T53 never assume independence between the
+    Dambis-Dubins-Schwarz Brownian motion and its random clock.
+54. Keep T54's Ising characters explicitly limited to mod-two abelian pair
+    winding; they do not detect packet order or knot type.
+55. Treat T55 as an assumed independent marked-encounter baseline, not as a
+    Ginibre derivation.
+56. Audit C44-C46 for a declared rare-gap scaling, an overlap-augmented state,
+    and a genuine recollision estimate before any kinetic-limit claim.
+57. Check that the Deng-Hani-Ma analogy is confined to collision-history proof
+    architecture and does not transfer the hard-sphere theorem by assertion.
 
 ## Suggested Review Output
 

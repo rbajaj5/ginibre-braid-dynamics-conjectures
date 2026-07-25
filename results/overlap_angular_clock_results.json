@@ -1,0 +1,49 @@
+{
+  "claim_scope": "deterministic regression only",
+  "theorems": [
+    "T51",
+    "T52",
+    "T53"
+  ],
+  "overlap_fixtures": [
+    {
+      "fixture": "orthogonal_relative_noise",
+      "overlap_ii": 1.0,
+      "overlap_jj": 1.0,
+      "overlap_ij": [
+        0.0,
+        0.0
+      ],
+      "relative_overlap_intensity": 2.0
+    },
+    {
+      "fixture": "perfect_common_noise_semidefinite_boundary",
+      "overlap_ii": 1.0,
+      "overlap_jj": 1.0,
+      "overlap_ij": [
+        1.0,
+        0.0
+      ],
+      "relative_overlap_intensity": 0.0
+    },
+    {
+      "fixture": "complex_positive_definite_overlap",
+      "overlap_ii": 4.0,
+      "overlap_jj": 3.0,
+      "overlap_ij": [
+        1.0,
+        2.0
+      ],
+      "relative_overlap_intensity": 5.0
+    }
+  ],
+  "cap_fixture": {
+    "matrix_size": 20,
+    "diagonal_overlap_cap": 3.0,
+    "gap_floor": 0.5,
+    "horizon": 2.0,
+    "angular_clock_cap": 2.4,
+    "one_turn_probability_bound": 0.0005359213441335672,
+    "two_turn_probability_bound": 1.0311319150704858e-14
+  }
+}

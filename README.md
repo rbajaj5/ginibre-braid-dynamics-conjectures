@@ -102,6 +102,11 @@ promoted to asymptotic theorems.
 - [NONLINEAR_WINDING_NOVELTY_AUDIT.md](NONLINEAR_WINDING_NOVELTY_AUDIT.md):
   claim-by-claim review separating classical inputs, elementary deductions,
   and the open radial-confinement and quartic-score targets.
+- [EIGENVECTOR_OVERLAP_ANGULAR_CLOCK.md](EIGENVECTOR_OVERLAP_ANGULAR_CLOCK.md):
+  exact overlap-weighted pair-angle clock and clock-capped winding bounds.
+- [ISING_BOLTZMANN_WINDING_KINETICS.md](ISING_BOLTZMANN_WINDING_KINETICS.md):
+  exact Ising parity transforms, the marked-Poisson kinetic baseline, and
+  open overlap-marked collision-history conjectures.
 - [MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md](MCSHANE_PROBABILITY_AND_MATRIX_MODELS.md):
   the conditional McShane measure, its exact Weil-Petersson-annealed length
   law, trace/Markoff moment threshold, and the matrix-loop-equation bridge.
@@ -127,6 +132,10 @@ promoted to asymptotic theorems.
 - [results/NONLINEAR_WINDING_PERTURBATION_RESULTS.md](results/NONLINEAR_WINDING_PERTURBATION_RESULTS.md):
   deterministic checks of nonlinear reweighting bounds, Cauchy-cell tails,
   and the quartic-OU score.
+- [results/OVERLAP_ANGULAR_CLOCK_RESULTS.md](results/OVERLAP_ANGULAR_CLOCK_RESULTS.md):
+  deterministic formula checks for the overlap clock and cap bounds.
+- [results/ISING_BOLTZMANN_RESULTS.md](results/ISING_BOLTZMANN_RESULTS.md):
+  exact finite Walsh-inversion and compound-Poisson fixtures.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -139,6 +148,10 @@ promoted to asymptotic theorems.
   circle discrete-Gaussian winding, and twisted-generator checks.
 - `scripts/check_nonlinear_winding_perturbations.py`: bounded Gibbs,
   Cauchy-cell tail, and quartic-OU regression fixtures.
+- `scripts/check_overlap_angular_clock_claims.py`: deterministic T51-T53
+  overlap-clock fixtures.
+- `scripts/check_ising_boltzmann_claims.py`: finite T54-T55 character and
+  marked-encounter fixtures.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -153,6 +166,8 @@ python scripts/check_control_energy_claims.py --max-word-length 7 --write-result
 python scripts/check_moving_well_claims.py --write-results
 python scripts/check_winding_bridge_claims.py --write-results
 python scripts/check_nonlinear_winding_perturbations.py
+python scripts/check_overlap_angular_clock_claims.py
+python scripts/check_ising_boltzmann_claims.py
 ```
 
 ## What Is Actually New Here?
@@ -214,6 +229,24 @@ TV, and Taylor bounds; and a quartic OU drift has an explicit Girsanov radial
 occupation score. These are exact deductions from standard machinery, not
 claimed literature-new theorems. C42-C43 isolate the real open asymptotic
 questions.
+
+The overlap-clock layer turns the qualitative eigenvector warning into an
+exact finite-dimensional statement. Before collision, pair angle is a
+continuous local martingale whose quadratic variation is the
+overlap-weighted inverse-square gap integral. Standard martingale inequalities
+then show that substantial winding requires either a large clock or failure
+of declared gap/overlap caps. Controlling that singular clock in a local
+Ginibre regime remains open.
+
+The Ising-Boltzmann layer compresses pair winding in a different direction.
+Ising signs recover the complete mod-two pair-winding law by finite Fourier
+inversion, but they discard integer magnitude and nonabelian packet order.
+Independent marked encounters obey an exact compound-Poisson master equation.
+The new research question is whether overlap-marked near-discriminant
+encounter histories converge to such a kinetic process after a justified
+scaling. Deng-Hani-Ma's hard-sphere collision-history method motivates the
+organization of tree and recollision histories; it does not prove the
+Ginibre limit.
 
 The McShane layer gives a second exact scalar law without simulation. On a
 fixed punctured torus, normalized McShane summands define a probability measure

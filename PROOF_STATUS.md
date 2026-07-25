@@ -53,6 +53,11 @@
 | T48 | Bounded nonlinear energies give uniform likelihood and winding-TV bounds | `proved_exact` | Bounded ratios; Hoeffding; data processing; Pinsker |
 | T49 | Conditional energy gives the first-order log-PMF correction with uniform remainder | `proved_exact` | Two log-Laplace Taylor bounds |
 | T50 | Quartic OU bridge perturbation has the displayed radial Girsanov score | `proved_exact_under_Girsanov_integrability` | Girsanov and Ito formula |
+| T51 | Pair angle is Brownian motion under an exact eigenvector-overlap clock | `proved_exact_from_standard_results` | Published overlap covariance, holomorphic Ito formula, and Dambis-Dubins-Schwarz |
+| T52 | A capped overlap clock gives an exponential winding-suppression bound | `proved_exact_from_standard_results` | Continuous-martingale maximal inequality |
+| T53 | Gap and diagonal-overlap caps bound the angular clock | `proved_exact` | Positive-semidefinite overlap inequality plus T51-T52 |
+| T54 | Ising characters recover the complete mod-two pair-winding law | `standard_theorem` | Walsh-Fourier inversion on `(Z/2Z)^m` |
+| T55 | Independent marked encounters obey the compound-Poisson master equation | `standard_theorem` | Poisson forward equation and character diagonalization |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -102,6 +107,9 @@
 | C41 | A positive McShane pants-tree/metric-ribbon-graph coupling exists with specified marginals | `research_question_novelty_uncertain` | Geometric recursion overlaps strongly; sample spaces and marginals remain undefined |
 | C42 | Smooth radial confinement preserves the inverse-square point-puncture winding tail | `open` | High winding should be controlled locally near the puncture; no proof yet |
 | C43 | The quartic OU sector score has a stable large-winding asymptotic | `open` | Flux-twisted Feynman-Kac differentiation is available; asymptotics are not |
+| C44 | Overlap-marked near-discriminant encounters have a Ginibre Boltzmann limit | `open` | Scaling, augmented state, and kinetic kernel remain unspecified |
+| C45 | Non-tree encounter molecules have negligible twisted weight | `open` | No Ginibre recollision or cutting estimate exists |
+| C46 | Ising pair-winding characters close under the limiting kinetic equation | `open` | Depends on C44-C45 and loss of encounter-history memory |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
@@ -110,6 +118,7 @@ T10-T11 and finite-image conventions behind T15-T16. The separate control
 checkers regression-check T20-T28 fixtures. The moving-well checker verifies
 T29-T35 formulas on explicit clock, Hessian, energy, quotient, and compiler
 fixtures. The winding checkers evaluate the angular-mode proxy algebra behind
-T36-T39 and the deterministic bounds behind T46-T50. They do not replace
-Yor's theorem, Girsanov integrability hypotheses, or a proof of C42-C43. They
-do not prove C1-C43 or a new Ginibre asymptotic theorem.
+T36-T39, the deterministic bounds behind T46-T53, and the finite character
+algebra behind T54-T55. They do not replace Yor's theorem, Girsanov
+integrability hypotheses, the published eigenvalue-overlap covariance, or a
+proof of C42-C46. They do not prove a new Ginibre asymptotic theorem.
