@@ -1,0 +1,44 @@
+{
+  "ambiguous_contact_count": 0,
+  "assignment_cap": 4096,
+  "assignment_space_size": 1,
+  "assignments_evaluated": 1,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "17159964406504365fa6a0117c40ce14a1ef865727aa6e248ab39fa525b3850d",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "29060b2ef7ac465139e6976001bfecab9e54a1c98d9b38ad2083b2818ba17f0e"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 4,
+  "detected_intersection_count": 4,
+  "elapsed_seconds": 3.15488746799997,
+  "enumeration_complete": true,
+  "error": "",
+  "fixture_id": "H",
+  "provenance": [
+    {
+      "canonical_form": [],
+      "corridor_assignment": [],
+      "corridor_records": [],
+      "duplicate_of_first_assignment": null,
+      "fixture_id": "H",
+      "structural_errors": [
+        "component endpoint defects: {'8': [('crossing', 0, 'left')], '6': [('crossing', 0, 'up')], '5': [('crossing', 1, 'right')], '3': [('crossing', 1, 'up')], '7': [('crossing', 2, 'left')], '11': [('crossing', 2, 'right')], '1': [('crossing', 3, 'right')], '13': [('crossing', 3, 'down')]}"
+      ],
+      "structural_status": "error",
+      "tangency_assignment": [],
+      "tangency_records": []
+    }
+  ],
+  "raster_sha256": "17159964406504365fa6a0117c40ce14a1ef865727aa6e248ab39fa525b3850d",
+  "source_path": "H.pdf",
+  "source_sha256": "29060b2ef7ac465139e6976001bfecab9e54a1c98d9b38ad2083b2818ba17f0e",
+  "status": "success",
+  "structural_failure_count": 1,
+  "tangency_count": 0,
+  "unique_candidates": []
+}

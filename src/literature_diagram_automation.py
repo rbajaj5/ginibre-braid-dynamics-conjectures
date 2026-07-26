@@ -783,3 +783,651 @@ def reconstruct_orthogonal_gauss_code(
         "overlap_pairing_scores": overlap_pairing_scores,
         "method": "orthogonal_skeleton_traversal_v1",
     }
+
+
+# ---------------------------------------------------------------------------
+# Phase 4 additions: independent corridor/tangency branching, canonical
+# deduplication, and Dehn-transform realizability certificates.
+# The Phase 1 functions above are unmodified; reconstruct_orthogonal_gauss_code
+# is retained for provenance compatibility.
+# ---------------------------------------------------------------------------
+
+
+def canonical_gauss_form(code: Iterable[int]) -> tuple:
+    """Canonical form under crossing relabeling, cyclic shift, and reversal.
+
+    Global sign handling (documented): a global sign flip exchanges every
+    over-passage for an under-passage and therefore denotes a *different*
+    diagram (all crossings switched).  Sign-flipped candidates are NOT merged;
+    use ``canonical_gauss_form([-v for v in code])`` to obtain the flip class
+    and record the relation separately.
+    """
+    values = list(code)
+    if not values:
+        return ()
+    best = None
+    for oriented in (values, list(reversed(values))):
+        for rotation in range(len(oriented)):
+            shifted = oriented[rotation:] + oriented[:rotation]
+            candidate = tuple(normalize_gauss_code(shifted))
+            if best is None or candidate < best:
+                best = candidate
+    return best
+
+
+def resolve_corridor_pairings(
+    junction_arms: list[dict],
+    corridor_assignment: tuple[int, ...],
+) -> dict:
+    """Pair matched three-arm junction corridors with per-corridor choices.
+
+    Corridors are discovered in deterministic (first-junction-index) order.
+    ``corridor_assignment[c]`` selects the pairing for corridor ``c``:
+    index 0 is the tangent-continuity-preferred pairing (lowest score),
+    index 1 the alternative.  Missing entries default to 0.  Each corridor
+    has exactly two pairings, so independent enumeration over
+    ``{0,1}**k`` is complete for ``k`` corridors.
+    """
+    logical_jump: dict[tuple, tuple] = {}
+    ignored_overlap_components: set[int] = set()
+    handled_junctions: set[int] = set()
+    corridor_records = []
+    errors: list[str] = []
+
+    corridor_number = 0
+    for first_index, first_arms in enumerate(junction_arms):
+        if first_index in handled_junctions or len(first_arms) != 3:
+            continue
+        matches = []
+        for second_index in range(first_index + 1, len(junction_arms)):
+            if second_index in handled_junctions:
+                continue
+            shared = set(first_arms) & set(junction_arms[second_index])
+            if len(junction_arms[second_index]) == 3 and len(shared) == 1:
+                matches.append((second_index, shared.pop()))
+        if len(matches) != 1:
+            errors.append(f"could not resolve three-arm junction {first_index}")
+            continue
+        second_index, shared_component = matches[0]
+        second_arms = junction_arms[second_index]
+        first_external = sorted(set(first_arms) - {shared_component})
+        second_external = sorted(set(second_arms) - {shared_component})
+        possible = [
+            list(zip(first_external, second_external)),
+            list(zip(first_external, reversed(second_external))),
+        ]
+        scored_matchings = sorted(
+            (
+                (
+                    sum(
+                        (
+                            1.0
+                            + first_arms[first][0] * second_arms[second][0]
+                            + first_arms[first][1] * second_arms[second][1]
+                        )
+                        ** 2
+                        for first, second in pairs
+                    ),
+                    pairs,
+                )
+                for pairs in possible
+            ),
+            key=lambda item: item[0],
+        )
+        choice = (
+            corridor_assignment[corridor_number]
+            if corridor_number < len(corridor_assignment)
+            else 0
+        )
+        if not 0 <= choice < len(scored_matchings):
+            errors.append(
+                f"corridor {corridor_number} choice {choice} unavailable"
+            )
+            continue
+        matching = scored_matchings[choice][1]
+        for first_component, second_component in matching:
+            first_endpoint = ("junction", first_index, first_component)
+            second_endpoint = ("junction", second_index, second_component)
+            logical_jump[first_endpoint] = second_endpoint
+            logical_jump[second_endpoint] = first_endpoint
+        ignored_overlap_components.add(shared_component)
+        handled_junctions.update((first_index, second_index))
+        corridor_records.append(
+            {
+                "corridor_index": corridor_number,
+                "junction_pair": [first_index, second_index],
+                "shared_component": shared_component,
+                "choice": choice,
+                "pairing_scores": [score for score, _ in scored_matchings],
+                "chosen_pairing": [list(pair) for pair in matching],
+            }
+        )
+        corridor_number += 1
+
+    return {
+        "logical_jump": logical_jump,
+        "ignored_overlap_components": ignored_overlap_components,
+        "handled_junctions": handled_junctions,
+        "corridor_records": corridor_records,
+        "corridor_count": corridor_number,
+        "errors": errors,
+    }
+
+
+def resolve_tangency_pairings(
+    junction_arms: list[dict],
+    handled_junctions: set[int],
+    tangency_assignment: tuple[int, ...],
+) -> dict:
+    """Pair four-arm tangency junctions with explicit per-junction choices.
+
+    Each four-arm junction admits three perfect matchings of its arms,
+    presented in ascending tangent-continuity score order, so index 0
+    reproduces the Phase 1 deterministic heuristic.  Missing entries
+    default to 0.  Independent enumeration over ``{0,1,2}**m`` is complete
+    for ``m`` tangency junctions.
+    """
+    logical_jump: dict[tuple, tuple] = {}
+    tangency_records = []
+    errors: list[str] = []
+
+    tangency_number = 0
+    for junction_index, arms in enumerate(junction_arms):
+        if junction_index in handled_junctions:
+            continue
+        labels = sorted(arms)
+        if len(labels) != 4:
+            if labels:
+                errors.append(
+                    f"junction {junction_index} has {len(labels)} arms"
+                )
+            continue
+        matchings = [
+            ((labels[0], labels[1]), (labels[2], labels[3])),
+            ((labels[0], labels[2]), (labels[1], labels[3])),
+            ((labels[0], labels[3]), (labels[1], labels[2])),
+        ]
+        scored = sorted(
+            ((_matching_score(matching, arms), matching) for matching in matchings),
+            key=lambda item: item[0],
+        )
+        choice = (
+            tangency_assignment[tangency_number]
+            if tangency_number < len(tangency_assignment)
+            else 0
+        )
+        if not 0 <= choice < len(scored):
+            errors.append(
+                f"tangency {tangency_number} choice {choice} unavailable"
+            )
+            continue
+        matching = scored[choice][1]
+        for first_component, second_component in matching:
+            first_endpoint = ("junction", junction_index, first_component)
+            second_endpoint = ("junction", junction_index, second_component)
+            logical_jump[first_endpoint] = second_endpoint
+            logical_jump[second_endpoint] = first_endpoint
+        tangency_records.append(
+            {
+                "tangency_index": tangency_number,
+                "junction": junction_index,
+                "choice": choice,
+                "matching_scores": [score for score, _ in scored],
+                "chosen_pairing": [list(pair) for pair in scored[choice][1]],
+            }
+        )
+        tangency_number += 1
+
+    return {
+        "logical_jump": logical_jump,
+        "tangency_records": tangency_records,
+        "tangency_count": tangency_number,
+        "errors": errors,
+    }
+
+
+def reconstruct_orthogonal_gauss_code_branched(
+    image_path: str | Path,
+    crossings: list[dict],
+    *,
+    dpi: int = 300,
+    corridor_assignment: tuple[int, ...] = (),
+    tangency_assignment: tuple[int, ...] = (),
+) -> dict:
+    """Branch-explicit variant of :func:`reconstruct_orthogonal_gauss_code`.
+
+    Identical raster analysis; corridor pairings and four-arm tangency
+    pairings are selected independently per site from the supplied
+    assignments instead of one global index / deterministic heuristic.
+    """
+    try:
+        import cv2
+        import numpy as np
+    except ImportError as exc:
+        raise RuntimeError(
+            "diagram reconstruction requires numpy and opencv-python-headless"
+        ) from exc
+
+    image_path = Path(image_path)
+    grayscale = cv2.imread(str(image_path), cv2.IMREAD_GRAYSCALE)
+    if grayscale is None:
+        raise ValueError(f"could not read image: {image_path}")
+    _, ink = cv2.threshold(
+        grayscale, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU
+    )
+    skeleton, thinning_iterations = _zhang_suen_thinning(ink)
+    scale = dpi / 300.0
+    crossing_radius = max(7, int(round(13 * scale)))
+    junction_radius = max(3, int(round(5 * scale)))
+    arm_lookahead = max(15, int(round(30 * scale)))
+
+    cut = skeleton.copy()
+    for crossing in crossings:
+        x, y = crossing["x"], crossing["y"]
+        cut[
+            max(0, y - crossing_radius) : y + crossing_radius + 1,
+            max(0, x - crossing_radius) : x + crossing_radius + 1,
+        ] = 0
+
+    branch_pixels = ((cut > 0) & (_transition_count(cut) >= 3)).astype(np.uint8)
+    cluster_kernel = np.ones(
+        (max(3, int(round(7 * scale))),) * 2, dtype=np.uint8
+    )
+    dilated_branches = cv2.dilate(branch_pixels, cluster_kernel)
+    junction_component_count, junction_labels, _, _ = (
+        cv2.connectedComponentsWithStats(dilated_branches, 8)
+    )
+    junctions = []
+    for component in range(1, junction_component_count):
+        ys, xs = np.where((junction_labels == component) & (branch_pixels > 0))
+        if len(xs):
+            junctions.append({"x": float(xs.mean()), "y": float(ys.mean())})
+
+    for junction in junctions:
+        x, y = int(round(junction["x"])), int(round(junction["y"]))
+        cut[
+            max(0, y - junction_radius) : y + junction_radius + 1,
+            max(0, x - junction_radius) : x + junction_radius + 1,
+        ] = 0
+
+    component_count, component_labels, _, _ = cv2.connectedComponentsWithStats(
+        cut.astype(np.uint8), 8
+    )
+    component_endpoints: dict[int, list[tuple]] = defaultdict(list)
+    crossing_endpoint: dict[tuple[int, str], tuple] = {}
+    vectors = {
+        "left": (-1, 0),
+        "right": (1, 0),
+        "up": (0, -1),
+        "down": (0, 1),
+    }
+    errors = []
+    for crossing_index, crossing in enumerate(crossings):
+        for direction, (dx, dy) in vectors.items():
+            target_x = crossing["x"] + dx * (crossing_radius + 4)
+            target_y = crossing["y"] + dy * (crossing_radius + 4)
+            label = _nearest_component_label(
+                cut, component_labels, target_x, target_y
+            )
+            if label is None:
+                errors.append(
+                    f"missing component at crossing {crossing_index} {direction}"
+                )
+                continue
+            endpoint = ("crossing", crossing_index, direction)
+            crossing_endpoint[(crossing_index, direction)] = endpoint
+            component_endpoints[label].append(endpoint)
+
+    junction_arms: list[dict[int, tuple[float, float]]] = []
+    for junction in junctions:
+        x, y = int(round(junction["x"])), int(round(junction["y"]))
+        search_radius = junction_radius + 4
+        y0 = max(0, y - search_radius)
+        y1 = min(cut.shape[0], y + search_radius + 1)
+        x0 = max(0, x - search_radius)
+        x1 = min(cut.shape[1], x + search_radius + 1)
+        nearby_labels = {
+            int(value)
+            for value in component_labels[y0:y1, x0:x1].ravel()
+            if value
+        }
+        arms = {}
+        for label in nearby_labels:
+            ys, xs = np.where(component_labels == label)
+            squared_distances = (xs - x) ** 2 + (ys - y) ** 2
+            if squared_distances.min() > (junction_radius + 3) ** 2:
+                continue
+            near = squared_distances <= arm_lookahead**2
+            near_xs, near_ys = xs[near], ys[near]
+            near_distances = squared_distances[near]
+            farthest = int(np.argmax(near_distances))
+            vx = float(near_xs[farthest] - x)
+            vy = float(near_ys[farthest] - y)
+            norm = math.hypot(vx, vy)
+            if norm:
+                arms[label] = (vx / norm, vy / norm)
+        junction_arms.append(arms)
+
+    corridors = resolve_corridor_pairings(junction_arms, corridor_assignment)
+    errors.extend(corridors["errors"])
+    tangencies = resolve_tangency_pairings(
+        junction_arms, corridors["handled_junctions"], tangency_assignment
+    )
+    errors.extend(tangencies["errors"])
+    logical_jump = dict(corridors["logical_jump"])
+    logical_jump.update(tangencies["logical_jump"])
+    ignored_overlap_components = corridors["ignored_overlap_components"]
+
+    for junction_index, arms in enumerate(junction_arms):
+        for label in arms:
+            if label in ignored_overlap_components:
+                continue
+            endpoint = ("junction", junction_index, label)
+            component_endpoints[label].append(endpoint)
+
+    bad_components = {
+        str(label): endpoints
+        for label, endpoints in component_endpoints.items()
+        if len(endpoints) != 2
+    }
+    if bad_components:
+        errors.append(f"component endpoint defects: {bad_components}")
+
+    physical_edge = {}
+    if not errors:
+        for endpoints in component_endpoints.values():
+            first, second = endpoints
+            physical_edge[first] = second
+            physical_edge[second] = first
+
+    crossing_edges = {}
+    if not errors:
+        for port, endpoint in crossing_endpoint.items():
+            current = physical_edge[endpoint]
+            seen = set()
+            while current[0] == "junction":
+                if current in seen or current not in logical_jump:
+                    errors.append(f"unresolved junction path from {port}")
+                    break
+                seen.add(current)
+                current = physical_edge[logical_jump[current]]
+            if errors:
+                break
+            crossing_edges[port] = (current[1], current[2])
+
+    code = []
+    if not errors and crossings:
+        start = (0, "left")
+        state = start
+        for _ in range(2 * len(crossings) + 1):
+            crossing_index, outgoing_direction = state
+            traversal_orientation = (
+                "horizontal"
+                if outgoing_direction in ("left", "right")
+                else "vertical"
+            )
+            sign = (
+                1
+                if crossings[crossing_index]["over_orientation"]
+                == traversal_orientation
+                else -1
+            )
+            code.append(sign * (crossing_index + 1))
+            destination = crossing_edges[state]
+            state = (destination[0], _opposite_direction(destination[1]))
+            if state == start:
+                break
+        if state != start:
+            errors.append("traversal did not close")
+
+    validation = validate_gauss_code(code, len(crossings)) if code else {}
+    if code and not validation["valid"]:
+        errors.append("reconstructed signed Gauss code failed validation")
+
+    return {
+        "status": "success" if not errors else "error",
+        "errors": errors,
+        "gauss_code": code,
+        "normalized_gauss_code": normalize_gauss_code(code),
+        "canonical_gauss_form": list(canonical_gauss_form(code)),
+        "gauss_validation": validation,
+        "thinning_iterations": thinning_iterations,
+        "skeleton_component_count": component_count - 1,
+        "junction_count": len(junctions),
+        "junction_arm_counts": [len(arms) for arms in junction_arms],
+        "corridor_count": corridors["corridor_count"],
+        "corridor_records": corridors["corridor_records"],
+        "tangency_count": tangencies["tangency_count"],
+        "tangency_records": tangencies["tangency_records"],
+        "corridor_assignment": list(corridor_assignment),
+        "tangency_assignment": list(tangency_assignment),
+        "method": "orthogonal_skeleton_traversal_v2_branched",
+    }
+
+
+def enumerate_branched_reconstructions(
+    image_path: str | Path,
+    crossings: list[dict],
+    *,
+    dpi: int = 300,
+    assignment_cap: int = 2**12,
+) -> dict:
+    """Enumerate all independent corridor/tangency assignments up to a cap.
+
+    A probe run with all-default assignments discovers the corridor count
+    ``k`` and tangency count ``m``; enumeration then covers the full
+    ``2**k * 3**m`` product in lexicographic order, truncated at
+    ``assignment_cap`` with ``enumeration_complete=False`` if exceeded.
+    """
+    from itertools import islice, product
+
+    probe = reconstruct_orthogonal_gauss_code_branched(
+        image_path, crossings, dpi=dpi
+    )
+    k = probe["corridor_count"]
+    m = probe["tangency_count"]
+    total = (2**k) * (3**m)
+    space = product(
+        product(range(2), repeat=k), product(range(3), repeat=m)
+    )
+    results = []
+    for corridor_assignment, tangency_assignment in islice(
+        space, assignment_cap
+    ):
+        if corridor_assignment == (0,) * k and tangency_assignment == (0,) * m:
+            reconstruction = probe
+        else:
+            reconstruction = reconstruct_orthogonal_gauss_code_branched(
+                image_path,
+                crossings,
+                dpi=dpi,
+                corridor_assignment=corridor_assignment,
+                tangency_assignment=tangency_assignment,
+            )
+        results.append(reconstruction)
+    return {
+        "corridor_count": k,
+        "tangency_count": m,
+        "assignment_space_size": total,
+        "assignments_evaluated": len(results),
+        "enumeration_complete": len(results) == total,
+        "assignment_cap": assignment_cap,
+        "reconstructions": results,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Dehn-transform realizability certificates (matches Regina 7.4.1
+# engine/link/gauss-impl.h, the fromGauss() classical-realizability test).
+# ---------------------------------------------------------------------------
+
+
+def dehn_transform(code: Iterable[int]) -> dict:
+    """Apply Regina's fromGauss subsequence-reversal transform.
+
+    For each crossing label 1..n in ascending order, the subsequence
+    strictly between that label's two occurrences is reversed (Dehn's
+    classical procedure).  Returns the transformed unsigned word and the
+    reversal transcript so the transform is human-repeatable.
+    """
+    values = [abs(value) for value in code]
+    labels = sorted(set(values))
+    if labels != list(range(1, len(labels) + 1)):
+        raise ValueError("labels must be 1..n")
+    transcript = []
+    word = list(values)
+    for label in range(1, len(labels) + 1):
+        first = word.index(label)
+        second = word.index(label, first + 1)
+        word[first + 1 : second] = reversed(word[first + 1 : second])
+        transcript.append(
+            {"label": label, "positions": [first, second]}
+        )
+    return {"transformed_word": word, "reversal_transcript": transcript}
+
+
+def transformed_interlacement_graph(code: Iterable[int]) -> dict:
+    """Interlacement graph of the Dehn-transformed word.
+
+    Vertices are crossing labels; labels i and j are adjacent when their
+    occurrences interleave (i .. j .. i .. j) in the transformed word.
+    Non-bipartiteness matches one explicit rejection path in Regina's
+    ``Link.fromGauss()`` implementation. Bipartiteness alone does not prove
+    that a signed input passes Regina's other Gauss-code preconditions.
+    """
+    transform = dehn_transform(code)
+    word = transform["transformed_word"]
+    positions: dict[int, list[int]] = defaultdict(list)
+    for index, label in enumerate(word):
+        positions[label].append(index)
+    labels = sorted(positions)
+    edges = set()
+    for i in labels:
+        ai, bi = positions[i]
+        for j in labels:
+            if j <= i:
+                continue
+            aj, bj = positions[j]
+            if (ai < aj < bi < bj) or (aj < ai < bj < bi):
+                edges.add((i, j))
+    adjacency: dict[int, set[int]] = {label: set() for label in labels}
+    for i, j in edges:
+        adjacency[i].add(j)
+        adjacency[j].add(i)
+    return {
+        "transformed_word": word,
+        "reversal_transcript": transform["reversal_transcript"],
+        "positions": {str(k): v for k, v in positions.items()},
+        "edges": sorted(edges),
+        "adjacency": adjacency,
+    }
+
+
+def shortest_odd_cycle(adjacency: dict[int, set[int]]) -> list[int] | None:
+    """Shortest odd cycle via parity-layered BFS from every vertex.
+
+    Returns the vertex sequence of a minimum-length odd cycle, or None if
+    the graph is bipartite.
+    """
+    from collections import deque
+
+    best: list[int] | None = None
+    vertices = sorted(adjacency)
+    for source in vertices:
+        # BFS on (vertex, parity) layers.
+        parent: dict[tuple[int, int], tuple[int, int] | None] = {
+            (source, 0): None
+        }
+        distance = {(source, 0): 0}
+        queue = deque([(source, 0)])
+        while queue:
+            vertex, parity = queue.popleft()
+            for neighbor in sorted(adjacency[vertex]):
+                state = (neighbor, 1 - parity)
+                if state not in distance:
+                    distance[state] = distance[(vertex, parity)] + 1
+                    parent[state] = (vertex, parity)
+                    queue.append(state)
+        odd_state = (source, 1)
+        if odd_state in distance:
+            walk = []
+            state: tuple[int, int] | None = odd_state
+            while state is not None:
+                walk.append(state[0])
+                state = parent[state]
+            walk.reverse()  # closed odd walk source .. source
+            if best is None or len(walk) < len(best):
+                best = walk
+    if best is None:
+        return None
+    # A minimum-length closed odd walk contains a minimum odd cycle; for the
+    # minimum it is already vertex-simple apart from the repeated source.
+    return best[:-1]
+
+
+def realizability_certificate(code: Iterable[int]) -> dict:
+    """Search for a human-checkable transformed-graph obstruction.
+
+    A shortest odd cycle certifies the non-bipartite rejection used by
+    Regina's ``Link.fromGauss()``. If the graph is bipartite, this function
+    returns a two-coloring but makes no positive realizability claim:
+    Regina can still reject a signed sequence at an earlier input check.
+    """
+    graph = transformed_interlacement_graph(code)
+    adjacency = graph["adjacency"]
+    cycle = shortest_odd_cycle(adjacency)
+    if cycle is None:
+        side: dict[int, int] = {}
+        for start in sorted(adjacency):
+            if start in side:
+                continue
+            side[start] = 1
+            stack = [start]
+            while stack:
+                vertex = stack.pop()
+                for neighbor in adjacency[vertex]:
+                    if neighbor not in side:
+                        side[neighbor] = -side[vertex]
+                        stack.append(neighbor)
+        return {
+            "obstruction_found": False,
+            "dehn_graph_bipartite": True,
+            "classical_nonrealizability_certified": False,
+            "transformed_word": graph["transformed_word"],
+            "two_coloring": {str(k): v for k, v in sorted(side.items())},
+        }
+    edge_witnesses = []
+    for index, label in enumerate(cycle):
+        other = cycle[(index + 1) % len(cycle)]
+        edge_witnesses.append(
+            {
+                "edge": [label, other],
+                "positions_in_transformed_word": {
+                    str(label): graph["positions"][str(label)],
+                    str(other): graph["positions"][str(other)],
+                },
+            }
+        )
+    return {
+        "obstruction_found": True,
+        "dehn_graph_bipartite": False,
+        "classical_nonrealizability_certified": True,
+        "obstruction_kind": "transformed_interlacement_odd_cycle",
+        "transformed_word": graph["transformed_word"],
+        "reversal_transcript": graph["reversal_transcript"],
+        "odd_cycle": cycle,
+        "odd_cycle_length": len(cycle),
+        "edge_witnesses": edge_witnesses,
+        "verification_instructions": (
+            "1) Take abs() of the candidate code. 2) For labels 1..n in "
+            "ascending order, reverse the subsequence strictly between the "
+            "two occurrences of the label (transcript provided). 3) Check "
+            "the result equals transformed_word. 4) For each consecutive "
+            "pair in odd_cycle, confirm their occurrence positions "
+            "interleave (a<c<b<d). 5) Confirm odd_cycle has odd length. "
+            "An odd cycle in the interlacement graph of the transformed "
+            "word forbids the bipartition Regina's fromGauss() requires "
+            "(engine/link/gauss-impl.h), certifying classical "
+            "non-realizability of the code."
+        ),
+    }

@@ -1,0 +1,31 @@
+{
+  "ambiguous_contact_count": 0,
+  "assignment_cap": 4096,
+  "assignment_space_size": 0,
+  "assignments_evaluated": 0,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "7fa8fa01dfde8128e1fe77d3eb5f66e0b251c685260f215fde750182a4d9eea7",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "7096c7d86fe9bcc9f5d7343a4f0fa18c61580f98c4c2ea98253b9397ee758cd0"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 0,
+  "detected_intersection_count": 0,
+  "elapsed_seconds": 3.7485225129999833,
+  "enumeration_complete": false,
+  "error": "",
+  "fixture_id": "Monster",
+  "provenance": [],
+  "raster_sha256": "7fa8fa01dfde8128e1fe77d3eb5f66e0b251c685260f215fde750182a4d9eea7",
+  "reconstruction_skipped_reason": "no_decodable_crossings",
+  "source_path": "Monster.pdf",
+  "source_sha256": "7096c7d86fe9bcc9f5d7343a4f0fa18c61580f98c4c2ea98253b9397ee758cd0",
+  "status": "success",
+  "structural_failure_count": 0,
+  "tangency_count": 0,
+  "unique_candidates": []
+}

@@ -1,0 +1,13 @@
+fixture_id,candidate_rank,candidate_crossings,reference_equivalent,orientation_reversed,rotation,global_sign_flip_only,regina_import_status,regina_error,has_obstruction_certificate
+D28,0,28,True,False,6,False,success,,False
+D43,0,43,True,True,58,False,success,,False
+PZ78,0,78,False,,,False,error,InvalidArgument: fromGauss(): non-bipartite graph,True
+PZ78,1,78,True,True,145,False,success,,False
+Ochiai_I,0,16,True,False,25,False,success,,False
+TuzunSikora,0,21,True,True,28,False,success,,False
+Ochiai_II,0,45,True,True,87,False,success,,False
+Ochiai_II_reduced,0,35,True,False,43,False,success,,False
+Ochiai_III,0,67,True,True,12,False,success,,False
+Ochiai_IV,0,55,True,False,68,False,success,,False
+PZ31,0,31,True,False,42,False,success,,False
+PZ138,0,138,True,False,16,False,success,,False

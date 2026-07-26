@@ -1,0 +1,31 @@
+{
+  "ambiguous_contact_count": 1,
+  "assignment_cap": 4096,
+  "assignment_space_size": 0,
+  "assignments_evaluated": 0,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "b17426e6fc1f3c0720df69f18b4f9d67a629dd8fc20a41b76946715796587067",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "5de535f1eb6e9c13e4a8a0a0d031f5357f5c164eb3cc9e2734effd7c3ec22b8f"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 32,
+  "detected_intersection_count": 33,
+  "elapsed_seconds": 0.8515406910000252,
+  "enumeration_complete": false,
+  "error": "",
+  "fixture_id": "FHW",
+  "provenance": [],
+  "raster_sha256": "b17426e6fc1f3c0720df69f18b4f9d67a629dd8fc20a41b76946715796587067",
+  "reconstruction_skipped_reason": "ambiguous_contacts_present",
+  "source_path": "FHW.pdf",
+  "source_sha256": "5de535f1eb6e9c13e4a8a0a0d031f5357f5c164eb3cc9e2734effd7c3ec22b8f",
+  "status": "success",
+  "structural_failure_count": 0,
+  "tangency_count": 0,
+  "unique_candidates": []
+}

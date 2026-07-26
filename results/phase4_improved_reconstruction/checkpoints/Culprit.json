@@ -1,0 +1,31 @@
+{
+  "ambiguous_contact_count": 0,
+  "assignment_cap": 4096,
+  "assignment_space_size": 0,
+  "assignments_evaluated": 0,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "6cc42d7b9fc54e91d943df49c7622e4ed7394e7a957638f3188e8a93f72e9493",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "0db842fcafa8f1c4f8c0e0f16c22fdf20f458b3d11a6795c53bd2699586751c6"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 0,
+  "detected_intersection_count": 0,
+  "elapsed_seconds": 0.8339064879999967,
+  "enumeration_complete": false,
+  "error": "",
+  "fixture_id": "Culprit",
+  "provenance": [],
+  "raster_sha256": "6cc42d7b9fc54e91d943df49c7622e4ed7394e7a957638f3188e8a93f72e9493",
+  "reconstruction_skipped_reason": "no_decodable_crossings",
+  "source_path": "Culprit.pdf",
+  "source_sha256": "0db842fcafa8f1c4f8c0e0f16c22fdf20f458b3d11a6795c53bd2699586751c6",
+  "status": "success",
+  "structural_failure_count": 0,
+  "tangency_count": 0,
+  "unique_candidates": []
+}

@@ -1,0 +1,31 @@
+{
+  "ambiguous_contact_count": 0,
+  "assignment_cap": 4096,
+  "assignment_space_size": 0,
+  "assignments_evaluated": 0,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "033286917c0b82a4dbde9898e4c763f8b1ab7bfcfd6bcd86935aba0b2dd1c31d",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "01bf31119396ab1b2cb7b594846bb639bad0af4b57ad46159a7230a641021709"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 0,
+  "detected_intersection_count": 0,
+  "elapsed_seconds": 6.9234218990000045,
+  "enumeration_complete": false,
+  "error": "",
+  "fixture_id": "Goeritz",
+  "provenance": [],
+  "raster_sha256": "033286917c0b82a4dbde9898e4c763f8b1ab7bfcfd6bcd86935aba0b2dd1c31d",
+  "reconstruction_skipped_reason": "no_decodable_crossings",
+  "source_path": "goeritz.pdf",
+  "source_sha256": "01bf31119396ab1b2cb7b594846bb639bad0af4b57ad46159a7230a641021709",
+  "status": "success",
+  "structural_failure_count": 0,
+  "tangency_count": 0,
+  "unique_candidates": []
+}

@@ -1,0 +1,31 @@
+{
+  "ambiguous_contact_count": 0,
+  "assignment_cap": 4096,
+  "assignment_space_size": 0,
+  "assignments_evaluated": 0,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "d518614050e8b13f83e7e374e36af7904c1eb71ef2382155708dd4b7abeb9572",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "e846fdb91a83dae12681f1bde65a7047a9e9a9eba143b739362074d8249d06b9"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 0,
+  "detected_intersection_count": 0,
+  "elapsed_seconds": 2.7101947209999935,
+  "enumeration_complete": false,
+  "error": "",
+  "fixture_id": "J",
+  "provenance": [],
+  "raster_sha256": "d518614050e8b13f83e7e374e36af7904c1eb71ef2382155708dd4b7abeb9572",
+  "reconstruction_skipped_reason": "no_decodable_crossings",
+  "source_path": "J.pdf",
+  "source_sha256": "e846fdb91a83dae12681f1bde65a7047a9e9a9eba143b739362074d8249d06b9",
+  "status": "success",
+  "structural_failure_count": 0,
+  "tangency_count": 0,
+  "unique_candidates": []
+}

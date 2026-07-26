@@ -1,0 +1,31 @@
+{
+  "ambiguous_contact_count": 0,
+  "assignment_cap": 4096,
+  "assignment_space_size": 0,
+  "assignments_evaluated": 0,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "d2ff92cabd1701e66f5950f0bae4491329d050b56c215f2f5521249010af2543",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "ae3d18ed6743c87968986bbcbed9e03fa45dd8090f9e2ca2cefaa1c507a2291c"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 0,
+  "detected_intersection_count": 0,
+  "elapsed_seconds": 0.9337375160000079,
+  "enumeration_complete": false,
+  "error": "",
+  "fixture_id": "Thistlethwaite",
+  "provenance": [],
+  "raster_sha256": "d2ff92cabd1701e66f5950f0bae4491329d050b56c215f2f5521249010af2543",
+  "reconstruction_skipped_reason": "no_decodable_crossings",
+  "source_path": "Thistlethwaite.pdf",
+  "source_sha256": "ae3d18ed6743c87968986bbcbed9e03fa45dd8090f9e2ca2cefaa1c507a2291c",
+  "status": "success",
+  "structural_failure_count": 0,
+  "tangency_count": 0,
+  "unique_candidates": []
+}
