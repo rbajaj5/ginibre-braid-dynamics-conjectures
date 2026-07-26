@@ -1,0 +1,22 @@
+figure_id,expected_crossings,detected_intersections,decodable_crossings,ambiguous_contacts,crossing_count_matches,reconstruction_attempt_count,successful_reconstruction_count,candidate_count,unique_reference_match,reference_in_candidate_set,overlap_corridors,status,errors
+D28,28,28,28,0,True,1,1,1,True,True,0,unique_match,
+D43,43,43,43,0,True,1,1,1,True,True,0,unique_match,
+PZ78,78,78,78,0,True,2,2,2,False,True,1,ambiguous_match,
+H,9,4,4,0,False,0,0,0,False,False,0,failed,detected crossing count differs from fixture
+J,9,0,0,0,False,0,0,0,False,False,0,failed,detected crossing count differs from fixture
+Culprit,10,0,0,0,False,0,0,0,False,False,0,failed,detected crossing count differs from fixture
+Monster,10,0,0,0,False,0,0,0,False,False,0,failed,detected crossing count differs from fixture
+Goeritz,11,0,0,0,False,0,0,0,False,False,0,failed,detected crossing count differs from fixture
+Thistlethwaite,15,0,0,0,False,0,0,0,False,False,0,failed,detected crossing count differs from fixture
+Ochiai_I,16,16,16,0,True,1,1,1,True,True,0,unique_match,
+TuzunSikora,21,21,21,0,True,1,1,1,True,True,0,unique_match,
+fake_FHW,32,33,32,1,True,1,0,0,False,False,0,failed,junction 1 has 2 arms | junction 2 has 2 arms
+FHW,32,33,32,1,True,1,0,0,False,False,0,failed,junction 0 has 2 arms | junction 1 has 2 arms
+Ochiai_II,45,45,45,0,True,1,1,1,True,True,0,unique_match,
+Ochiai_II_reduced,35,35,35,0,True,1,1,1,True,True,0,unique_match,
+Ochiai_III,67,67,67,0,True,1,1,1,True,True,0,unique_match,
+Ochiai_IV,55,55,55,0,True,1,1,1,True,True,0,unique_match,
+Haken,141,141,37,104,False,0,0,0,False,False,0,failed,detected crossing count differs from fixture
+PZ31,31,31,31,0,True,1,1,1,True,True,0,unique_match,
+PZ120,120,117,5,112,False,0,0,0,False,False,0,failed,detected crossing count differs from fixture
+PZ138,138,138,138,0,True,1,1,1,True,True,0,unique_match,

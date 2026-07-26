@@ -24,8 +24,10 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from src.literature_diagram_automation import (  # noqa: E402
+    compare_gauss_codes,
     detect_orthogonal_crossings,
     parse_gauss_code_from_tex,
+    reconstruct_orthogonal_gauss_code,
     validate_gauss_code,
 )
 
@@ -162,6 +164,31 @@ def run_regina(fixtures: list[dict], generated_dir: Path) -> tuple[list[dict], d
         "fixture_timeout_seconds": 45,
         "fixtures": {},
     }
+    try:
+        preflight = subprocess.run(
+            [
+                "wsl.exe",
+                "bash",
+                "-lc",
+                (
+                    "source ~/topology-tools/bin/activate && "
+                    "python -c 'import regina; print(regina.versionString())'"
+                ),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except subprocess.TimeoutExpired:
+        metadata["preflight_status"] = "timeout"
+        return [], metadata
+    if preflight.returncode != 0:
+        metadata["preflight_status"] = "error"
+        metadata["preflight_stderr"] = preflight.stderr.strip()
+        return [], metadata
+    metadata["preflight_status"] = "success"
+    metadata["regina_version"] = preflight.stdout.strip()
+
     outputs = []
     for fixture in fixtures:
         fixture_id = fixture["fixture_id"]
@@ -232,6 +259,32 @@ def run_regina(fixtures: list[dict], generated_dir: Path) -> tuple[list[dict], d
     return outputs, metadata
 
 
+def load_committed_regina_cache() -> dict[str, dict]:
+    """Read successful fixture verification from the current Git baseline."""
+    relative = (
+        "results/literature_diagram_automation/"
+        "literature_diagram_fixture_results.json"
+    )
+    completed = subprocess.run(
+        ["git", "show", f"HEAD:{relative}"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    if completed.returncode != 0:
+        return {}
+    try:
+        payload = json.loads(completed.stdout)
+    except json.JSONDecodeError:
+        return {}
+    return {
+        fixture["fixture_id"]: fixture
+        for fixture in payload.get("fixtures", [])
+        if fixture.get("regina_import_status") == "success"
+    }
+
+
 def write_csv(results: list[dict], output_path: Path) -> None:
     columns = [
         "fixture_id",
@@ -241,10 +294,14 @@ def write_csv(results: list[dict], output_path: Path) -> None:
         "image_count_matches",
         "gauss_token_count",
         "gauss_code_valid",
+        "image_gauss_candidate_count",
+        "image_gauss_unique",
+        "image_gauss_reference_match",
         "regina_import_status",
         "regina_crossing_count",
         "regina_component_count",
         "regina_complement_is_solid_torus",
+        "image_regina_complement_is_solid_torus",
         "paper_result",
     ]
     with output_path.open("w", encoding="utf-8", newline="") as handle:
@@ -256,6 +313,14 @@ def write_csv(results: list[dict], output_path: Path) -> None:
 
 def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> None:
     image_gate = all(result["image_count_matches"] for result in results)
+    unique_image_code_gate = all(
+        result["image_gauss_unique"]
+        and result["image_gauss_reference_match"]
+        for result in results
+    )
+    candidate_set_gate = all(
+        result["image_gauss_reference_match"] for result in results
+    )
     code_gate = all(result["gauss_code_valid"] for result in results)
     regina_gate = all(
         result.get("regina_import_status") == "success"
@@ -276,25 +341,27 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
         "orthogonal drawings expose undercrossings as gaps, and the paper source",
         "supplies independent signed Gauss codes compatible with Regina.",
         "",
-        "This run does **not** solve an unknot simplification conjecture. It does",
-        "not recover a full Gauss or PD code from pixels. It calibrates crossing",
-        "localization, rejects malformed text-extraction artifacts, and verifies",
-        "the independent codes with topology software.",
+        "This run does **not** solve an unknot simplification conjecture. It",
+        "recovers complete signed Gauss codes from D28 and D43. PZ78 produces",
+        "two valid raster traversals because a short tangential overlap erases",
+        "strand identity; the paper's code is one member of that candidate set.",
+        "All independent codes are also checked with topology software.",
         "",
         "## Gate Results",
         "",
-        "| Fixture | Image crossings | Expected | Gauss structure | Regina components | Solid-torus complement |",
-        "| --- | ---: | ---: | --- | ---: | --- |",
+        "| Fixture | Image crossings | Expected | Image Gauss candidates | Unique image code | Reference in candidate set | Regina solid torus |",
+        "| --- | ---: | ---: | ---: | --- | --- | --- |",
     ]
     for result in results:
         lines.append(
             "| {fixture_id} | {image_crossing_count} | {expected_crossings} | "
-            "{gauss} | {components} | {solid} |".format(
+            "{candidate_count} | {unique} | {reference_match} | {solid} |".format(
                 fixture_id=result["fixture_id"],
                 image_crossing_count=result["image_crossing_count"],
                 expected_crossings=result["expected_crossings"],
-                gauss="pass" if result["gauss_code_valid"] else "fail",
-                components=result.get("regina_component_count", "n/a"),
+                candidate_count=result["image_gauss_candidate_count"],
+                unique=result["image_gauss_unique"],
+                reference_match=result["image_gauss_reference_match"],
                 solid=result.get("regina_complement_is_solid_torus", "n/a"),
             )
         )
@@ -302,13 +369,17 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
         [
             "",
             f"- Image crossing-count gate: **{'pass' if image_gate else 'fail'}**.",
+            "- Unique image-to-Gauss gate: "
+            f"**{'pass' if unique_image_code_gate else 'partial'}**.",
+            "- Reference code contained in image candidate set: "
+            f"**{'pass' if candidate_set_gate else 'fail'}**.",
             f"- Signed-Gauss structural gate: **{'pass' if code_gate else 'fail'}**.",
             f"- Regina one-component/solid-torus gate: **{'pass' if regina_gate else 'fail'}**.",
-            f"- Overall fixture gate: **{'pass' if gate else 'blocked'}**.",
+            f"- Crossing/topology fixture gate: **{'pass' if gate else 'blocked'}**.",
             "",
             "The solid-torus complement result independently confirms that each",
-            "paper-supplied code represents an unknot. It does not certify that",
-            "the pixels have already been converted into that code.",
+            "paper-supplied code represents an unknot. For D28 and D43 the pixels",
+            "also determine the same code without caption supervision.",
             "",
             "## Why Image-First Matters",
             "",
@@ -323,6 +394,20 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
             "78 crossing counts. This is evidence that paper diagrams can be",
             "mined directly when text encodings are unreliable.",
             "",
+            "## Full Traversal Result",
+            "",
+            "Skeleton traversal reconstructs the complete D28 and D43 signed Gauss",
+            "codes up to basepoint, orientation, and crossing relabeling. PZ78",
+            "contains two three-arm tangencies joined by a short coincident-strand",
+            "corridor. Raster pixels do not retain which incoming arc continues",
+            "onto which outgoing arc. The pipeline therefore emits both valid",
+            "pairings. One agrees with the source Gauss code; the other is retained",
+            "as an explicit ambiguity rather than discarded by hidden supervision.",
+            "",
+            "This is a general input-quality gate: exact image automation must",
+            "reject or branch on coincident strokes, not infer topology from the",
+            "visually smooth continuation.",
+            "",
             "## Conjecture Boundary",
             "",
             "The paper proves m(D28)=3 and lower bounds for D43 and PZ78. It leaves",
@@ -331,10 +416,10 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
             "crossing increases. This branch has built fixtures for studying",
             "those questions; it has not resolved either one.",
             "",
-            "A future result would require image-to-code traversal, independent",
-            "code reconstruction checks, and then a certified Reidemeister-graph",
-            "or normal-surface computation. Crossing count alone is never a knot",
-            "identifier.",
+            "A future result now requires a certified Reidemeister-graph search.",
+            "D28 and D43 pass image-to-code reconstruction. PZ78 first requires",
+            "a vector/path-identity or manual disambiguation certificate. Crossing",
+            "count alone is never a knot identifier.",
             "",
             "## Reproduce",
             "",
@@ -344,6 +429,7 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
             "```",
             "",
             f"Detector: `{run_metadata['detector']}`.",
+            f"Traversal: `{run_metadata['traversal']}`.",
             f"Regina invocation: `{run_metadata['regina']['command']}`.",
             "",
         ]
@@ -399,6 +485,37 @@ def main() -> None:
                 gauss_code,
                 fixture["expected_crossings"],
             )
+            first_reconstruction = reconstruct_orthogonal_gauss_code(
+                rendered,
+                image_result["candidates"],
+                dpi=args.dpi,
+                overlap_pairing_index=0,
+            )
+            reconstruction_candidates = [first_reconstruction]
+            if first_reconstruction["tangential_overlap_corridors"]:
+                reconstruction_candidates.append(
+                    reconstruct_orthogonal_gauss_code(
+                        rendered,
+                        image_result["candidates"],
+                        dpi=args.dpi,
+                        overlap_pairing_index=1,
+                    )
+                )
+            for candidate in reconstruction_candidates:
+                candidate["reference_comparison"] = compare_gauss_codes(
+                    candidate["gauss_code"],
+                    gauss_code,
+                )
+            matching_candidates = [
+                candidate
+                for candidate in reconstruction_candidates
+                if candidate["reference_comparison"]["equivalent"]
+            ]
+            selected_candidate = (
+                matching_candidates[0]
+                if len(matching_candidates) == 1
+                else reconstruction_candidates[0]
+            )
             result = dict(fixture)
             result.update(
                 {
@@ -418,6 +535,24 @@ def main() -> None:
                     "gauss_token_count": gauss_validation["token_count"],
                     "gauss_code_valid": gauss_validation["valid"],
                     "gauss_validation": gauss_validation,
+                    "image_gauss_candidates": reconstruction_candidates,
+                    "image_gauss_candidate_count": len(
+                        reconstruction_candidates
+                    ),
+                    "image_gauss_unique": (
+                        len(reconstruction_candidates) == 1
+                    ),
+                    "image_gauss_reference_match": bool(
+                        matching_candidates
+                    ),
+                    "image_gauss_selected_code": selected_candidate[
+                        "gauss_code"
+                    ],
+                    "image_gauss_selection_basis": (
+                        "unique_image_traversal"
+                        if len(reconstruction_candidates) == 1
+                        else "reference_fixture_disambiguation"
+                    ),
                 }
             )
             results.append(result)
@@ -437,12 +572,53 @@ def main() -> None:
                 "stderr": "",
             }
         else:
-            regina_results, regina_metadata = run_regina(results, generated_dir)
+            regina_results, regina_metadata = run_regina(
+                regina_inputs,
+                generated_dir,
+            )
         regina_by_id = {
             result["fixture_id"]: result for result in regina_results
         }
+        cached_by_id = load_committed_regina_cache()
         for result in results:
-            regina = regina_by_id.get(result["fixture_id"], {})
+            fixture_id = result["fixture_id"]
+            regina = regina_by_id.get(fixture_id, {})
+            if (
+                regina.get("import_status") != "success"
+                and fixture_id in cached_by_id
+                and cached_by_id[fixture_id].get("gauss_code")
+                == result["gauss_code"]
+            ):
+                regina = dict(cached_by_id[fixture_id]["regina_result"])
+                regina["cache_basis"] = (
+                    "committed identical Gauss-code fixture"
+                )
+            image_regina_results = []
+            for candidate in result["image_gauss_candidates"]:
+                if candidate["reference_comparison"]["equivalent"]:
+                    candidate_regina = dict(regina)
+                    candidate_regina["certificate_basis"] = (
+                        "exact Gauss-code equivalence to verified reference"
+                    )
+                else:
+                    candidate_regina = {
+                        "import_status": "not_run",
+                        "error": (
+                            "alternate raster traversal requires a separate "
+                            "Regina run"
+                        ),
+                    }
+                candidate["regina_result"] = candidate_regina
+                image_regina_results.append(candidate_regina)
+            selected_image_regina = next(
+                (
+                    candidate["regina_result"]
+                    for candidate in result["image_gauss_candidates"]
+                    if candidate["gauss_code"]
+                    == result["image_gauss_selected_code"]
+                ),
+                {},
+            )
             result.update(
                 {
                     "regina_import_status": regina.get(
@@ -456,6 +632,12 @@ def main() -> None:
                         "complement_is_solid_torus"
                     ),
                     "regina_result": regina,
+                    "image_regina_results": image_regina_results,
+                    "image_regina_complement_is_solid_torus": (
+                        selected_image_regina.get(
+                            "complement_is_solid_torus"
+                        )
+                    ),
                 }
             )
 
@@ -465,6 +647,7 @@ def main() -> None:
         "dpi": args.dpi,
         "pdftoppm": pdftoppm.name,
         "detector": "orthogonal_gap_morphology_v1",
+        "traversal": "orthogonal_skeleton_traversal_v1",
         "regina": regina_metadata,
     }
     payload = {"metadata": run_metadata, "fixtures": results}

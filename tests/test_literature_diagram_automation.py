@@ -1,6 +1,9 @@
 import unittest
 
 from src.literature_diagram_automation import (
+    compare_gauss_codes,
+    normalize_gauss_code,
+    parse_caption_texttt_code_from_tex,
     parse_gauss_code_from_tex,
     validate_gauss_code,
 )
@@ -31,6 +34,18 @@ class LiteratureDiagramAutomationTests(unittest.TestCase):
             [1, -2, 3, -1, 2, -3],
         )
 
+    def test_parse_caption_texttt_without_gauss_marker(self):
+        tex = r"""
+        \begin{figure}
+        \includegraphics[height=7cm]{H}
+        \caption{H: \texttt{-1 2 1 -2}}
+        \end{figure}
+        """
+        self.assertEqual(
+            parse_caption_texttt_code_from_tex(tex, "H"),
+            [-1, 2, 1, -2],
+        )
+
     def test_rejects_pdf_text_extraction_artifact(self):
         result = validate_gauss_code(
             [1, -2, 3, -1, 2, -3, 14],
@@ -44,6 +59,25 @@ class LiteratureDiagramAutomationTests(unittest.TestCase):
         result = validate_gauss_code([1, -2, 3, 1, 2, -3], 3)
         self.assertFalse(result["valid"])
         self.assertFalse(result["opposite_signs_ok"])
+
+    def test_gauss_normalization_forgets_crossing_labels(self):
+        self.assertEqual(
+            normalize_gauss_code([-7, 12, 7, -12]),
+            [-1, 2, 1, -2],
+        )
+
+    def test_gauss_comparison_allows_basepoint_and_reversal(self):
+        reference = [1, -1, 2, -3, -2, 3]
+        candidate = normalize_gauss_code(list(reversed(reference)))
+        result = compare_gauss_codes(candidate, reference)
+        self.assertTrue(result["equivalent"])
+        self.assertTrue(result["orientation_reversed"])
+
+    def test_gauss_comparison_reports_global_sign_flip(self):
+        reference = [1, -1, 2, -3, -2, 3]
+        result = compare_gauss_codes([-value for value in reference], reference)
+        self.assertFalse(result["equivalent"])
+        self.assertTrue(result["global_sign_flip"])
 
 
 if __name__ == "__main__":

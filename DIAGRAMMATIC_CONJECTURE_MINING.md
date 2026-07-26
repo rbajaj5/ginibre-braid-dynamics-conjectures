@@ -35,24 +35,32 @@ D43, and PZ78 figures are unusually strong automation fixtures:
 - the authors point toward possible infinite families with unbounded temporary
   crossing increase.
 
-The implemented detector recovers crossing sites from pixels. It does not read
-the caption to obtain the count. The source Gauss codes are used only as an
-independent answer key and topology input.
+The implemented detector recovers crossing sites from pixels and traverses the
+skeleton to propose signed Gauss codes. It does not read the caption to obtain
+the count or traversal. The source Gauss codes are used only as independent
+fixture answers and topology inputs.
 
-## Current Gate
+## Reconstructed Fixtures
 
-The calibration has three layers:
+The image-first pipeline now gives the following results:
 
-1. Raster morphology finds every orthogonal crossing site and its apparent
-   over-strand orientation.
-2. The source Gauss code must contain exactly two visits to every crossing,
-   with opposite over/under signs.
-3. Regina must import the code as a one-component diagram whose complement is
-   a solid torus.
+- **D28:** one valid image-derived Gauss code, equivalent to the paper code up
+  to basepoint and crossing relabeling.
+- **D43:** one valid image-derived Gauss code, equivalent after reversing the
+  traversal orientation and relabeling crossings.
+- **PZ78:** two valid image-derived Gauss codes. One is equivalent to the paper
+  code; the other comes from the alternate pairing across a short
+  coincident-strand corridor.
 
-Passing all three layers establishes fixture readiness. It does not prove that
-the image path has recovered the Gauss code, and it does not compute
-Reidemeister height.
+The PZ78 ambiguity is not merely low confidence. The raster image has erased
+which strand continues through the overlap. The geometrically smoother pairing
+is not the paper code, so smooth continuation cannot be used as a hidden
+topological oracle. Exact automation must branch or reject at such contacts.
+
+The paper codes import in Regina as one-component diagrams with solid-torus
+complements. D28 and D43 image codes inherit that certificate through exact
+Gauss-code equivalence. The selected PZ78 candidate inherits it only after the
+independent fixture code resolves the raster ambiguity.
 
 ## Why Caption Text Is Not the Input
 
@@ -62,17 +70,30 @@ times. This is precisely the encoding failure that motivates image-first
 mining. Structural code validation caught the corruption; it should remain
 mandatory even after image-to-code traversal exists.
 
+## Paper-Wide Benchmark
+
+The same extractor was run on all 21 source figures whose captions contain
+Gauss codes:
+
+- 11 figures yielded at least one structurally valid image code;
+- 10 yielded a unique code exactly equivalent to the caption fixture;
+- PZ78 yielded the two-candidate ambiguity above;
+- the FHW pair exposed a mixed-geometry failure: one diagonal crossing is
+  missed while one tangential four-way contact is falsely counted;
+- Haken and PZ120 use a crossing style for which horizontal and vertical ink
+  supports tie at most intersections, so over/under orientation is not
+  recoverable by the current gap detector; and
+- six curved or non-orthogonal figures remain outside the detector's declared
+  input class.
+
+These failures are retained as negative capability evidence. No row is repaired
+from its caption.
+
 ## Next Exact Step
 
-The next implementation target is component traversal on the skeletonized
-projection:
-
-- pair each detected crossing with its four incident arms;
-- follow rounded corners between crossings;
-- record the continuous over-strand versus gapped under-strand;
-- emit a signed Gauss code up to basepoint and orientation;
-- compare it with the independent fixture modulo cyclic shift and reversal;
-- reconstruct the diagram in Regina.
-
-Only after this passes on D28, D43, and PZ78 should the pipeline ingest figures
-whose codes are not printed in the paper.
+The next topology target is a bounded Reidemeister-graph search on a supported,
+uniquely reconstructed fixture. D28 is the calibration case because the paper
+proves its Reidemeister height is three. Reproducing that known result from the
+image-derived code is required before attempting the open exact height of
+PZ78. PZ78 also requires a path-identity certificate that cannot be obtained
+from its current raster alone.

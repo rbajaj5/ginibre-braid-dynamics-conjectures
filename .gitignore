@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 .venv/
 results/literature_diagram_automation/generated/
+results/literature_diagram_benchmark/generated/
