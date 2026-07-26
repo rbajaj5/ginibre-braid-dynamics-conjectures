@@ -1,0 +1,31 @@
+{
+  "ambiguous_contact_count": 112,
+  "assignment_cap": 4096,
+  "assignment_space_size": 0,
+  "assignments_evaluated": 0,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "7e797c98d39ab6ee8632d17a96855b6ac771cb3e55b796c490672cb7cf493ce8",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "955db82540c6a21067d2ed10fe4c9a91a8697442c173889fd737d77de5f520b9"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 5,
+  "detected_intersection_count": 117,
+  "elapsed_seconds": 1.132758674999991,
+  "enumeration_complete": false,
+  "error": "",
+  "fixture_id": "PZ120",
+  "provenance": [],
+  "raster_sha256": "7e797c98d39ab6ee8632d17a96855b6ac771cb3e55b796c490672cb7cf493ce8",
+  "reconstruction_skipped_reason": "ambiguous_contacts_present",
+  "source_path": "PZ120.pdf",
+  "source_sha256": "955db82540c6a21067d2ed10fe4c9a91a8697442c173889fd737d77de5f520b9",
+  "status": "success",
+  "structural_failure_count": 0,
+  "tangency_count": 0,
+  "unique_candidates": []
+}

@@ -1,0 +1,31 @@
+{
+  "ambiguous_contact_count": 104,
+  "assignment_cap": 4096,
+  "assignment_space_size": 0,
+  "assignments_evaluated": 0,
+  "checkpoint_key": {
+    "assignment_cap": 4096,
+    "check_solid_torus": false,
+    "dpi": 300,
+    "minimum_over_confidence": 0.1,
+    "raster_sha256": "5037bd69dfa7c5ed3972004ab323fde689041f8506b14ed449b535162142fd13",
+    "schema": "phase4-improved-runner-v5",
+    "source_sha256": "c80b766223a3de99995ef8ead1c9bb52fc9677b6cb685373ad84f4655f97d15d"
+  },
+  "corridor_count": 0,
+  "decodable_crossing_count": 37,
+  "detected_intersection_count": 141,
+  "elapsed_seconds": 0.23163718299997527,
+  "enumeration_complete": false,
+  "error": "",
+  "fixture_id": "Haken",
+  "provenance": [],
+  "raster_sha256": "5037bd69dfa7c5ed3972004ab323fde689041f8506b14ed449b535162142fd13",
+  "reconstruction_skipped_reason": "ambiguous_contacts_present",
+  "source_path": "Haken.pdf",
+  "source_sha256": "c80b766223a3de99995ef8ead1c9bb52fc9677b6cb685373ad84f4655f97d15d",
+  "status": "success",
+  "structural_failure_count": 0,
+  "tangency_count": 0,
+  "unique_candidates": []
+}

@@ -33,7 +33,7 @@ from src.literature_diagram_automation import (  # noqa: E402
     realizability_certificate,
 )
 
-RUNNER_SCHEMA = "phase4-improved-runner-v2"
+RUNNER_SCHEMA = "phase4-improved-runner-v5"
 
 
 def load_fixture_index(index_path: Path) -> list[dict[str, str]]:
@@ -148,6 +148,7 @@ def checkpoint_key(
     dpi: int,
     assignment_cap: int,
     check_solid_torus: bool,
+    minimum_over_confidence: float,
 ) -> dict:
     return {
         "schema": RUNNER_SCHEMA,
@@ -156,6 +157,7 @@ def checkpoint_key(
         "dpi": dpi,
         "assignment_cap": assignment_cap,
         "check_solid_torus": check_solid_torus,
+        "minimum_over_confidence": minimum_over_confidence,
     }
 
 
@@ -175,6 +177,7 @@ def process_figure(
     dpi: int,
     assignment_cap: int,
     check_solid_torus: bool,
+    minimum_over_confidence: float,
     resume: bool,
 ) -> dict:
     checkpoint = output_dir / "checkpoints" / f"{fixture_id}.json"
@@ -185,6 +188,7 @@ def process_figure(
         dpi=dpi,
         assignment_cap=assignment_cap,
         check_solid_torus=check_solid_torus,
+        minimum_over_confidence=minimum_over_confidence,
     )
     if resume and checkpoint.exists():
         prior = json.loads(checkpoint.read_text(encoding="utf-8"))
@@ -211,14 +215,59 @@ def process_figure(
             dpi=dpi,
             overlay_path=overlay_dir / f"{fixture_id}.png",
         )
+        decodable_crossings = [
+            candidate
+            for candidate in detection["candidates"]
+            if candidate["over_orientation_confidence"]
+            >= minimum_over_confidence
+        ]
+        ambiguous_contact_count = (
+            detection["crossing_count"] - len(decodable_crossings)
+        )
+        result.update(
+            {
+                "status": "success",
+                "source_sha256": sha256(source_path),
+                "raster_sha256": sha256(raster_path),
+                "detected_intersection_count": detection["crossing_count"],
+                "decodable_crossing_count": len(decodable_crossings),
+                "ambiguous_contact_count": ambiguous_contact_count,
+            }
+        )
+        if not decodable_crossings or ambiguous_contact_count:
+            result.update(
+                {
+                    "reconstruction_skipped_reason": (
+                        "no_decodable_crossings"
+                        if not decodable_crossings
+                        else "ambiguous_contacts_present"
+                    ),
+                    "corridor_count": 0,
+                    "tangency_count": 0,
+                    "assignment_space_size": 0,
+                    "assignments_evaluated": 0,
+                    "enumeration_complete": False,
+                    "assignment_cap": assignment_cap,
+                    "structural_failure_count": 0,
+                }
+            )
+            result["elapsed_seconds"] = time.perf_counter() - started
+            write_checkpoint(checkpoint, result)
+            print(
+                f"{fixture_id}: reconstruction skipped "
+                f"({result['reconstruction_skipped_reason']})",
+                flush=True,
+            )
+            return result
         print(
             f"{fixture_id}: enumerating branch assignments from "
-            f"{detection['crossing_count']} crossings",
+            f"{len(decodable_crossings)} decodable crossings "
+            f"({detection['crossing_count']} intersections detected)",
             flush=True,
         )
         enumeration = enumerate_branched_reconstructions(
             raster_path,
-            detection["candidates"],
+            decodable_crossings,
             dpi=dpi,
             assignment_cap=assignment_cap,
         )
@@ -290,10 +339,6 @@ def process_figure(
 
         result.update(
             {
-                "status": "success",
-                "source_sha256": sha256(source_path),
-                "raster_sha256": sha256(raster_path),
-                "image_crossing_count": detection["crossing_count"],
                 "corridor_count": enumeration["corridor_count"],
                 "tangency_count": enumeration["tangency_count"],
                 "assignment_space_size": enumeration[
@@ -409,9 +454,12 @@ def write_aggregate_outputs(results: list[dict], output_dir: Path) -> None:
             "fixture_id",
             "status",
             "error",
+            "reconstruction_skipped_reason",
             "source_sha256",
             "raster_sha256",
-            "image_crossing_count",
+            "detected_intersection_count",
+            "decodable_crossing_count",
+            "ambiguous_contact_count",
             "corridor_count",
             "tangency_count",
             "assignment_space_size",
@@ -432,10 +480,19 @@ def write_aggregate_outputs(results: list[dict], output_dir: Path) -> None:
                     "fixture_id": result["fixture_id"],
                     "status": result["status"],
                     "error": result["error"],
+                    "reconstruction_skipped_reason": result.get(
+                        "reconstruction_skipped_reason", ""
+                    ),
                     "source_sha256": result.get("source_sha256"),
                     "raster_sha256": result.get("raster_sha256"),
-                    "image_crossing_count": result.get(
-                        "image_crossing_count"
+                    "detected_intersection_count": result.get(
+                        "detected_intersection_count"
+                    ),
+                    "decodable_crossing_count": result.get(
+                        "decodable_crossing_count"
+                    ),
+                    "ambiguous_contact_count": result.get(
+                        "ambiguous_contact_count"
                     ),
                     "corridor_count": result.get("corridor_count"),
                     "tangency_count": result.get("tangency_count"),
@@ -498,6 +555,7 @@ def main() -> None:
     )
     parser.add_argument("--dpi", type=int, default=300)
     parser.add_argument("--assignment-cap", type=int, default=2**12)
+    parser.add_argument("--minimum-over-confidence", type=float, default=0.10)
     parser.add_argument("--figures", nargs="*", default=None)
     parser.add_argument("--pdftoppm")
     parser.add_argument("--resume", action="store_true")
@@ -539,6 +597,7 @@ def main() -> None:
                 dpi=args.dpi,
                 assignment_cap=args.assignment_cap,
                 check_solid_torus=args.check_solid_torus,
+                minimum_over_confidence=args.minimum_over_confidence,
                 resume=args.resume,
             )
         )
