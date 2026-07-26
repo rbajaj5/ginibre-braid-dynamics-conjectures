@@ -1,0 +1,462 @@
+{
+  "central_histograms": {
+    "skellam_proxy_rate_0.5": {
+      "-1": 0.20582,
+      "-10": 0.0,
+      "-11": 0.0,
+      "-12": 0.0,
+      "-2": 0.05042,
+      "-3": 0.00824,
+      "-4": 0.00102,
+      "-5": 0.0001,
+      "-6": 2e-05,
+      "-7": 0.0,
+      "-8": 0.0,
+      "-9": 0.0,
+      "0": 0.46632,
+      "1": 0.20952,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0,
+      "2": 0.0491,
+      "3": 0.00816,
+      "4": 0.00116,
+      "5": 0.00012,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "<-12": 0.0,
+      ">12": 0.0
+    },
+    "skellam_proxy_rate_2": {
+      "-1": 0.18056,
+      "-10": 0.0,
+      "-11": 0.0,
+      "-12": 0.0,
+      "-2": 0.11608,
+      "-3": 0.05818,
+      "-4": 0.02584,
+      "-5": 0.00846,
+      "-6": 0.00294,
+      "-7": 0.00082,
+      "-8": 0.00016,
+      "-9": 4e-05,
+      "0": 0.20886,
+      "1": 0.18026,
+      "10": 0.0,
+      "11": 2e-05,
+      "12": 0.0,
+      "2": 0.11734,
+      "3": 0.06126,
+      "4": 0.02664,
+      "5": 0.0091,
+      "6": 0.00258,
+      "7": 0.00072,
+      "8": 0.00012,
+      "9": 2e-05,
+      "<-12": 0.0,
+      ">12": 0.0
+    },
+    "skellam_proxy_rate_8": {
+      "-1": 0.0975,
+      "-10": 0.00504,
+      "-11": 0.00234,
+      "-12": 0.00112,
+      "-2": 0.08824,
+      "-3": 0.07478,
+      "-4": 0.05884,
+      "-5": 0.0458,
+      "-6": 0.02996,
+      "-7": 0.0223,
+      "-8": 0.01332,
+      "-9": 0.0079,
+      "0": 0.09996,
+      "1": 0.09706,
+      "10": 0.00428,
+      "11": 0.00246,
+      "12": 0.00118,
+      "2": 0.08692,
+      "3": 0.07702,
+      "4": 0.0599,
+      "5": 0.04634,
+      "6": 0.03324,
+      "7": 0.02022,
+      "8": 0.01362,
+      "9": 0.00864,
+      "<-12": 0.00106,
+      ">12": 0.00096
+    },
+    "yor_lace_r_0_5": {
+      "-1": 0.03218,
+      "-10": 0.00034,
+      "-11": 0.00032,
+      "-12": 0.0003,
+      "-2": 0.00772,
+      "-3": 0.00326,
+      "-4": 0.00152,
+      "-5": 0.00086,
+      "-6": 0.00082,
+      "-7": 0.00046,
+      "-8": 0.00034,
+      "-9": 0.0005,
+      "0": 0.89828,
+      "1": 0.03204,
+      "10": 0.0004,
+      "11": 0.00014,
+      "12": 0.0001,
+      "2": 0.0078,
+      "3": 0.00318,
+      "4": 0.0018,
+      "5": 0.0012,
+      "6": 0.00054,
+      "7": 0.00076,
+      "8": 0.00056,
+      "9": 0.00022,
+      "<-12": 0.002,
+      ">12": 0.00236
+    }
+  },
+  "conclusion": "raw independent winding likelihoods are projection scores, not knot invariants; canonical reduction or move-covariant weights are required before equivalence testing",
+  "equivalent_projection_fixtures": [
+    {
+      "canonical_original": [
+        3
+      ],
+      "canonical_refined": [
+        3
+      ],
+      "exact_same_rational_tangle": true,
+      "fixture_id": "trefoil_tangle_terminal_refinement",
+      "fraction": "3/1",
+      "law_scores": {
+        "skellam_proxy_rate_8": {
+          "canonical_original_log_score": -2.5868628549946013,
+          "canonical_refined_log_score": -2.5868628549946013,
+          "canonical_score_difference": 0.0,
+          "raw_original_log_score": -2.5868628549946013,
+          "raw_refined_log_score": -4.755607844353687,
+          "raw_score_difference": -2.1687449893590856,
+          "terminal_refinement_defect": 2.168744989359085
+        },
+        "yor_lace_r_0_5": {
+          "canonical_original_log_score": -5.741169608473916,
+          "canonical_refined_log_score": -5.741169608473916,
+          "canonical_score_difference": 0.0,
+          "raw_original_log_score": -5.741169608473916,
+          "raw_refined_log_score": -8.332043778258335,
+          "raw_score_difference": -2.590874169784419,
+          "terminal_refinement_defect": 2.5908741697844193
+        }
+      },
+      "original_blocks": [
+        3
+      ],
+      "refined_blocks": [
+        2,
+        1
+      ]
+    },
+    {
+      "canonical_original": [
+        2,
+        2
+      ],
+      "canonical_refined": [
+        2,
+        2
+      ],
+      "exact_same_rational_tangle": true,
+      "fixture_id": "figure_eight_tangle_terminal_refinement",
+      "fraction": "5/2",
+      "law_scores": {
+        "skellam_proxy_rate_8": {
+          "canonical_original_log_score": -4.852322679756112,
+          "canonical_refined_log_score": -4.852322679756112,
+          "canonical_score_difference": 0.0,
+          "raw_original_log_score": -4.852322679756112,
+          "raw_refined_log_score": -7.085054348829317,
+          "raw_score_difference": -2.232731669073205,
+          "terminal_refinement_defect": 2.232731669073205
+        },
+        "yor_lace_r_0_5": {
+          "canonical_original_log_score": -9.818503367267999,
+          "canonical_refined_log_score": -9.818503367267999,
+          "canonical_score_difference": 0.0,
+          "raw_original_log_score": -9.818503367267999,
+          "raw_refined_log_score": -11.754835872882671,
+          "raw_score_difference": -1.936332505614672,
+          "terminal_refinement_defect": 1.936332505614672
+        }
+      },
+      "original_blocks": [
+        2,
+        2
+      ],
+      "refined_blocks": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "canonical_original": [
+        2,
+        3
+      ],
+      "canonical_refined": [
+        2,
+        3
+      ],
+      "exact_same_rational_tangle": true,
+      "fixture_id": "seven_over_three_terminal_refinement",
+      "fraction": "7/3",
+      "law_scores": {
+        "skellam_proxy_rate_8": {
+          "canonical_original_log_score": -5.013024194872657,
+          "canonical_refined_log_score": -5.013024194872657,
+          "canonical_score_difference": 0.0,
+          "raw_original_log_score": -5.013024194872657,
+          "raw_refined_log_score": -7.181769184231742,
+          "raw_score_difference": -2.1687449893590847,
+          "terminal_refinement_defect": 2.168744989359085
+        },
+        "yor_lace_r_0_5": {
+          "canonical_original_log_score": -10.650421292107914,
+          "canonical_refined_log_score": -10.650421292107914,
+          "canonical_score_difference": 0.0,
+          "raw_original_log_score": -10.650421292107914,
+          "raw_refined_log_score": -13.241295461892335,
+          "raw_score_difference": -2.5908741697844206,
+          "terminal_refinement_defect": 2.5908741697844193
+        }
+      },
+      "original_blocks": [
+        2,
+        3
+      ],
+      "refined_blocks": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "canonical_original": [
+        3,
+        2,
+        2
+      ],
+      "canonical_refined": [
+        3,
+        2,
+        2
+      ],
+      "exact_same_rational_tangle": true,
+      "fixture_id": "nested_terminal_refinement",
+      "fraction": "17/5",
+      "law_scores": {
+        "skellam_proxy_rate_8": {
+          "canonical_original_log_score": -7.439185534750713,
+          "canonical_refined_log_score": -7.439185534750713,
+          "canonical_score_difference": 0.0,
+          "raw_original_log_score": -7.439185534750713,
+          "raw_refined_log_score": -9.671917203823918,
+          "raw_score_difference": -2.232731669073205,
+          "terminal_refinement_defect": 2.232731669073205
+        },
+        "yor_lace_r_0_5": {
+          "canonical_original_log_score": -15.559672975741915,
+          "canonical_refined_log_score": -15.559672975741915,
+          "canonical_score_difference": 0.0,
+          "raw_original_log_score": -15.559672975741915,
+          "raw_refined_log_score": -17.496005481356587,
+          "raw_score_difference": -1.936332505614672,
+          "terminal_refinement_defect": 1.936332505614672
+        }
+      },
+      "original_blocks": [
+        3,
+        2,
+        2
+      ],
+      "refined_blocks": [
+        3,
+        2,
+        1,
+        1
+      ]
+    }
+  ],
+  "law_boundary": {
+    "skellam": "Cotler angular-mode or declared phase-slip proxy; not planar Brownian-loop winding",
+    "yor": "point-puncture Brownian-lace winding with inverse-square tail"
+  },
+  "maximum_absolute_sample": {
+    "skellam_proxy_rate_0.5": 6,
+    "skellam_proxy_rate_2": 11,
+    "skellam_proxy_rate_8": 17,
+    "yor_lace_r_0_5": 6664
+  },
+  "non_equivalent_controls": [
+    {
+      "blocks": [
+        2,
+        2
+      ],
+      "canonical_blocks": [
+        2,
+        2
+      ],
+      "fixture_id": "five_over_two",
+      "fraction": "5/2",
+      "skellam_proxy_rate_8_log_score": -4.852322679756112,
+      "yor_lace_r_0_5_log_score": -9.818503367267999
+    },
+    {
+      "blocks": [
+        2,
+        3
+      ],
+      "canonical_blocks": [
+        2,
+        3
+      ],
+      "fixture_id": "seven_over_three",
+      "fraction": "7/3",
+      "skellam_proxy_rate_8_log_score": -5.013024194872657,
+      "yor_lace_r_0_5_log_score": -10.650421292107914
+    },
+    {
+      "blocks": [
+        3,
+        3
+      ],
+      "canonical_blocks": [
+        3,
+        3
+      ],
+      "fixture_id": "ten_over_three",
+      "fraction": "10/3",
+      "skellam_proxy_rate_8_log_score": -5.173725709989203,
+      "yor_lace_r_0_5_log_score": -11.482339216947832
+    },
+    {
+      "blocks": [
+        2,
+        2,
+        3
+      ],
+      "canonical_blocks": [
+        2,
+        2,
+        3
+      ],
+      "fixture_id": "seventeen_over_seven",
+      "fraction": "17/7",
+      "skellam_proxy_rate_8_log_score": -7.439185534750713,
+      "yor_lace_r_0_5_log_score": -15.559672975741915
+    }
+  ],
+  "samples_per_law": 50000,
+  "scope": "bounded rational-tangle twist-block fixture experiment",
+  "seed": 20260726,
+  "tail_comparison": [
+    {
+      "analytic_tail": 0.018542007918495584,
+      "empirical_tail": 0.01882,
+      "law": "skellam_proxy_rate_0.5",
+      "threshold": 3
+    },
+    {
+      "analytic_tail": 0.00021753185819151089,
+      "empirical_tail": 0.00024,
+      "law": "skellam_proxy_rate_0.5",
+      "threshold": 5
+    },
+    {
+      "analytic_tail": 2.1213764078709119e-10,
+      "empirical_tail": 0.0,
+      "law": "skellam_proxy_rate_0.5",
+      "threshold": 10
+    },
+    {
+      "analytic_tail": 0.0,
+      "empirical_tail": 0.0,
+      "law": "skellam_proxy_rate_0.5",
+      "threshold": 20
+    },
+    {
+      "analytic_tail": 0.20024339682560466,
+      "empirical_tail": 0.1969,
+      "law": "skellam_proxy_rate_2",
+      "threshold": 3
+    },
+    {
+      "analytic_tail": 0.026114731909732902,
+      "empirical_tail": 0.02498,
+      "law": "skellam_proxy_rate_2",
+      "threshold": 5
+    },
+    {
+      "analytic_tail": 1.79023759966368e-05,
+      "empirical_tail": 2e-05,
+      "law": "skellam_proxy_rate_2",
+      "threshold": 10
+    },
+    {
+      "analytic_tail": 2.120525977034049e-14,
+      "empirical_tail": 0.0,
+      "law": "skellam_proxy_rate_2",
+      "threshold": 20
+    },
+    {
+      "analytic_tail": 0.5280057920924248,
+      "empirical_tail": 0.53032,
+      "law": "skellam_proxy_rate_8",
+      "threshold": 3
+    },
+    {
+      "analytic_tail": 0.25718524308741963,
+      "empirical_tail": 0.25978,
+      "law": "skellam_proxy_rate_8",
+      "threshold": 5
+    },
+    {
+      "analytic_tail": 0.01803219462780159,
+      "empirical_tail": 0.01844,
+      "law": "skellam_proxy_rate_8",
+      "threshold": 10
+    },
+    {
+      "analytic_tail": 2.8108546537009005e-06,
+      "empirical_tail": 0.0,
+      "law": "skellam_proxy_rate_8",
+      "threshold": 20
+    },
+    {
+      "analytic_tail": 0.02261247367630681,
+      "empirical_tail": 0.02198,
+      "law": "yor_lace_r_0_5",
+      "threshold": 3
+    },
+    {
+      "analytic_tail": 0.012605060853022154,
+      "empirical_tail": 0.01222,
+      "law": "yor_lace_r_0_5",
+      "threshold": 5
+    },
+    {
+      "analytic_tail": 0.0059778809592934135,
+      "empirical_tail": 0.00596,
+      "law": "yor_lace_r_0_5",
+      "threshold": 10
+    },
+    {
+      "analytic_tail": 0.0029130628347012744,
+      "empirical_tail": 0.00266,
+      "law": "yor_lace_r_0_5",
+      "threshold": 20
+    }
+  ]
+}

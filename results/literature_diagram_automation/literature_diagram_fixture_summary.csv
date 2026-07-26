@@ -1,0 +1,4 @@
+fixture_id,paper_page,expected_crossings,image_crossing_count,image_count_matches,gauss_token_count,gauss_code_valid,regina_import_status,regina_crossing_count,regina_component_count,regina_complement_is_solid_torus,paper_result
+D28,13,28,28,True,56,True,success,28,1,True,m(D28)=3
+D43,13,43,43,True,86,True,success,43,1,True,m(D43)>=3
+PZ78,14,78,78,True,156,True,success,78,1,True,m(PZ78)>=3; exact value remains open in the paper

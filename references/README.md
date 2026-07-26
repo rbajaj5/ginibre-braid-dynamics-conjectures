@@ -94,6 +94,25 @@ planar Brownian particles using a universal-cover construction. The proposed
 Ginibre work must therefore distinguish itself through nonnormal
 matrix-generated dynamics, overlap conditioning, bridges, or new observables.
 
+## Diagrammatic Knot Computation
+
+- Benjamin A. Burton, Ryan He, Amanda de Paiva, and Daniel Hui,
+  "Hard diagrams of the unknot," arXiv:2104.14076.
+  https://arxiv.org/abs/2104.14076
+- Adam M. Lowrance, Emily R. McNeill, and Roland van der Veen,
+  "The straight knots," arXiv:1801.10428.
+  https://arxiv.org/abs/1801.10428
+- Roger Frigerio and Daniel Tubbenhauer,
+  "The KnotMosaics package for SageMath," arXiv:2605.14189.
+  https://arxiv.org/abs/2605.14189
+
+Burton et al. provide a particularly useful image-automation benchmark:
+orthogonal diagrams D28, D43, and PZ78, exact crossing counts, and
+Regina-compatible signed Gauss codes. The fixture branch uses the figure
+pixels for crossing localization and the codes only as independent validation
+data. It does not claim to resolve the exact Reidemeister height of PZ78 or
+the proposed unbounded-family direction.
+
 ## Scalar Brownian Windings and Circle Diffusions
 
 - Samuel F. Edwards, "Statistical mechanics with topological constraints: I,"

@@ -128,6 +128,9 @@ promoted to asymptotic theorems.
 - [NOVEL_COROLLARY_REVIEW_BRIEF.md](NOVEL_COROLLARY_REVIEW_BRIEF.md):
   accessible statement of the candidate novel corollary, its
   Bourgade-Dubach lineage, and review/software questions.
+- [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
+  image-first extraction gates for published knot projections, beginning with
+  hard unknot diagrams and exact Regina fixtures.
 - [ISING_BOLTZMANN_WINDING_KINETICS.md](ISING_BOLTZMANN_WINDING_KINETICS.md):
   exact Ising parity transforms, the marked-Poisson kinetic baseline, and
   open overlap-marked collision-history conjectures.
@@ -163,6 +166,12 @@ promoted to asymptotic theorems.
   tail.
 - [results/ISING_BOLTZMANN_RESULTS.md](results/ISING_BOLTZMANN_RESULTS.md):
   exact finite Walsh-inversion and compound-Poisson fixtures.
+- [results/literature_diagram_automation/LITERATURE_DIAGRAM_AUTOMATION_REPORT.md](results/literature_diagram_automation/LITERATURE_DIAGRAM_AUTOMATION_REPORT.md):
+  pixel crossing localization and independent signed-Gauss/Regina checks for
+  D28, D43, and PZ78.
+- [results/TWIST_PROJECTION_FINGERPRINT_RESULTS.md](results/TWIST_PROJECTION_FINGERPRINT_RESULTS.md):
+  exact obstruction showing that naive independent winding-product scores are
+  diagram scores rather than rational-tangle invariants.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -196,7 +205,19 @@ python scripts/check_nonlinear_winding_perturbations.py
 python scripts/check_overlap_angular_clock_claims.py
 python scripts/check_discriminant_angular_clock_claims.py
 python scripts/check_ising_boltzmann_claims.py
+python scripts/check_twist_projection_fingerprints.py
 ```
+
+The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,
+and the WSL Regina environment:
+
+```bash
+python -m pip install -r requirements-diagram-automation.txt
+python scripts/check_literature_diagram_fixtures.py
+```
+
+It downloads or accepts the arXiv source bundle, renders vector figure PDFs,
+and does not use caption text as its crossing detector input.
 
 ## What Is Actually New Here?
 
