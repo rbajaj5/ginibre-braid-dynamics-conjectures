@@ -68,15 +68,19 @@ def write_report(rows: list[dict], output: Path) -> None:
         "",
         f"All coded vector figures in [Hard Diagrams of the Unknot]({PAPER_URL})",
         "were rendered at 300 DPI and processed without using caption text as",
-        "the image input. Caption Gauss codes serve only as fixture answers.",
+        "the image input or as a reconstruction gate. Caption Gauss codes serve",
+        "as fixture answers after image reconstruction.",
         "",
-        "This is an extraction benchmark, not a Reidemeister-height computation.",
+        "This is an in-sample supervised calibration benchmark: the traversal",
+        "logic and this fixture set were developed together. It is not an",
+        "independent generalization test or a Reidemeister-height computation.",
         "",
         "## Aggregate",
         "",
         f"- Coded figures processed: **{len(rows)}**.",
         f"- Provisional decodable-crossing count matches: **{count_pass}/{len(rows)}**.",
-        f"- At least one valid image reconstruction: **{reconstruction_ready}/{len(rows)}**.",
+        "- At least one structurally valid image candidate, including partial "
+        f"rows: **{reconstruction_ready}/{len(rows)}**.",
         f"- Unique exact Gauss reconstructions: **{unique_match}/{len(rows)}**.",
         f"- Reference present in emitted candidate set: **{candidate_match}/{len(rows)}**.",
         f"- Multi-candidate raster ambiguities: `{ambiguous}`.",
@@ -113,6 +117,11 @@ def write_report(rows: list[dict], output: Path) -> None:
             "certificate. In the FHW pair, one missed diagonal crossing and one",
             "false four-way contact cancel numerically. The invalid junction graph",
             "correctly prevents those rows from becoming Gauss candidates.",
+            "",
+            "Haken and PZ120 emit structurally balanced codes for only the small",
+            "subset of crossings understood by this detector. They remain failed",
+            "full-diagram rows because their decodable counts do not match the",
+            "caption fixtures.",
             "",
             "No failed or ambiguous image is silently repaired from its caption.",
             "",
@@ -171,7 +180,7 @@ def main() -> None:
             ]
             candidates = []
             errors = []
-            if len(decodable_crossings) == expected:
+            if decodable_crossings:
                 first = reconstruct_orthogonal_gauss_code(
                     rendered,
                     decodable_crossings,
@@ -195,7 +204,7 @@ def main() -> None:
                     )
                     errors.extend(candidate["errors"])
             else:
-                errors.append("detected crossing count differs from fixture")
+                errors.append("no decodable image crossings")
 
             successful_candidates = [
                 candidate

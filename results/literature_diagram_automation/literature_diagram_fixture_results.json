@@ -620,15 +620,15 @@
           },
           "regina_candidate_id": "D28__image_candidate_0",
           "regina_result": {
-            "certificate_basis": "exact Gauss-code equivalence to verified reference",
-            "complement_elapsed_seconds": 0.0123388770000048,
+            "certificate_basis": "direct Regina import of image-derived candidate",
+            "complement_elapsed_seconds": 0.008483581000007234,
             "complement_is_solid_torus": true,
-            "complement_tetrahedra": 3,
+            "complement_tetrahedra": 2,
             "component_count": 1,
             "diagram_crossing_count": 28,
-            "elapsed_seconds": 0.013312661000000503,
+            "elapsed_seconds": 0.008834372999999118,
             "error": "",
-            "fixture_id": "D28",
+            "fixture_id": "D28__image_candidate_0",
             "import_status": "success",
             "is_classical": true,
             "regina_version": "7.4.1"
@@ -708,15 +708,15 @@
       "image_regina_complement_is_solid_torus": true,
       "image_regina_results": [
         {
-          "certificate_basis": "exact Gauss-code equivalence to verified reference",
-          "complement_elapsed_seconds": 0.0123388770000048,
+          "certificate_basis": "direct Regina import of image-derived candidate",
+          "complement_elapsed_seconds": 0.008483581000007234,
           "complement_is_solid_torus": true,
-          "complement_tetrahedra": 3,
+          "complement_tetrahedra": 2,
           "component_count": 1,
           "diagram_crossing_count": 28,
-          "elapsed_seconds": 0.013312661000000503,
+          "elapsed_seconds": 0.008834372999999118,
           "error": "",
-          "fixture_id": "D28",
+          "fixture_id": "D28__image_candidate_0",
           "import_status": "success",
           "is_classical": true,
           "regina_version": "7.4.1"
@@ -730,12 +730,12 @@
       "regina_crossing_count": 28,
       "regina_import_status": "success",
       "regina_result": {
-        "complement_elapsed_seconds": 0.0123388770000048,
+        "complement_elapsed_seconds": 0.02504728300000636,
         "complement_is_solid_torus": true,
         "complement_tetrahedra": 3,
         "component_count": 1,
         "diagram_crossing_count": 28,
-        "elapsed_seconds": 0.013312661000000503,
+        "elapsed_seconds": 0.02667257999999606,
         "error": "",
         "fixture_id": "D28",
         "import_status": "success",
@@ -1664,15 +1664,15 @@
           },
           "regina_candidate_id": "D43__image_candidate_0",
           "regina_result": {
-            "certificate_basis": "exact Gauss-code equivalence to verified reference",
-            "complement_elapsed_seconds": 0.020218780000000436,
+            "certificate_basis": "direct Regina import of image-derived candidate",
+            "complement_elapsed_seconds": 0.04267475499999307,
             "complement_is_solid_torus": true,
             "complement_tetrahedra": 3,
             "component_count": 1,
             "diagram_crossing_count": 43,
-            "elapsed_seconds": 0.02042226400000402,
+            "elapsed_seconds": 0.04308041899999182,
             "error": "",
-            "fixture_id": "D43",
+            "fixture_id": "D43__image_candidate_0",
             "import_status": "success",
             "is_classical": true,
             "regina_version": "7.4.1"
@@ -1782,15 +1782,15 @@
       "image_regina_complement_is_solid_torus": true,
       "image_regina_results": [
         {
-          "certificate_basis": "exact Gauss-code equivalence to verified reference",
-          "complement_elapsed_seconds": 0.020218780000000436,
+          "certificate_basis": "direct Regina import of image-derived candidate",
+          "complement_elapsed_seconds": 0.04267475499999307,
           "complement_is_solid_torus": true,
           "complement_tetrahedra": 3,
           "component_count": 1,
           "diagram_crossing_count": 43,
-          "elapsed_seconds": 0.02042226400000402,
+          "elapsed_seconds": 0.04308041899999182,
           "error": "",
-          "fixture_id": "D43",
+          "fixture_id": "D43__image_candidate_0",
           "import_status": "success",
           "is_classical": true,
           "regina_version": "7.4.1"
@@ -1804,12 +1804,12 @@
       "regina_crossing_count": 43,
       "regina_import_status": "success",
       "regina_result": {
-        "complement_elapsed_seconds": 0.020218780000000436,
+        "complement_elapsed_seconds": 0.048491136999999185,
         "complement_is_solid_torus": true,
         "complement_tetrahedra": 3,
         "component_count": 1,
         "diagram_crossing_count": 43,
-        "elapsed_seconds": 0.02042226400000402,
+        "elapsed_seconds": 0.04897392300000547,
         "error": "",
         "fixture_id": "D43",
         "import_status": "success",
@@ -3485,7 +3485,7 @@
           "regina_candidate_id": "PZ78__image_candidate_0",
           "regina_result": {
             "certificate_basis": "direct Regina import of image-derived candidate",
-            "elapsed_seconds": 0.007643121000000974,
+            "elapsed_seconds": 0.01440432000001124,
             "error": "InvalidArgument: fromGauss(): non-bipartite graph",
             "fixture_id": "PZ78__image_candidate_0",
             "import_status": "error",
@@ -3887,15 +3887,15 @@
           },
           "regina_candidate_id": "PZ78__image_candidate_1",
           "regina_result": {
-            "certificate_basis": "exact Gauss-code equivalence to verified reference",
-            "complement_elapsed_seconds": 0.04645696600000093,
+            "certificate_basis": "direct Regina import of image-derived candidate",
+            "complement_elapsed_seconds": 0.1814861139999948,
             "complement_is_solid_torus": true,
-            "complement_tetrahedra": 3,
+            "complement_tetrahedra": 82,
             "component_count": 1,
             "diagram_crossing_count": 78,
-            "elapsed_seconds": 0.046677503999994485,
+            "elapsed_seconds": 0.18216425800000025,
             "error": "",
-            "fixture_id": "PZ78",
+            "fixture_id": "PZ78__image_candidate_1",
             "import_status": "success",
             "is_classical": true,
             "regina_version": "7.4.1"
@@ -4076,22 +4076,22 @@
       "image_regina_results": [
         {
           "certificate_basis": "direct Regina import of image-derived candidate",
-          "elapsed_seconds": 0.007643121000000974,
+          "elapsed_seconds": 0.01440432000001124,
           "error": "InvalidArgument: fromGauss(): non-bipartite graph",
           "fixture_id": "PZ78__image_candidate_0",
           "import_status": "error",
           "regina_version": "7.4.1"
         },
         {
-          "certificate_basis": "exact Gauss-code equivalence to verified reference",
-          "complement_elapsed_seconds": 0.04645696600000093,
+          "certificate_basis": "direct Regina import of image-derived candidate",
+          "complement_elapsed_seconds": 0.1814861139999948,
           "complement_is_solid_torus": true,
-          "complement_tetrahedra": 3,
+          "complement_tetrahedra": 82,
           "component_count": 1,
           "diagram_crossing_count": 78,
-          "elapsed_seconds": 0.046677503999994485,
+          "elapsed_seconds": 0.18216425800000025,
           "error": "",
-          "fixture_id": "PZ78",
+          "fixture_id": "PZ78__image_candidate_1",
           "import_status": "success",
           "is_classical": true,
           "regina_version": "7.4.1"
@@ -4105,12 +4105,12 @@
       "regina_crossing_count": 78,
       "regina_import_status": "success",
       "regina_result": {
-        "complement_elapsed_seconds": 0.04645696600000093,
+        "complement_elapsed_seconds": 0.1617724489999972,
         "complement_is_solid_torus": true,
         "complement_tetrahedra": 3,
         "component_count": 1,
         "diagram_crossing_count": 78,
-        "elapsed_seconds": 0.046677503999994485,
+        "elapsed_seconds": 0.16212925899999675,
         "error": "",
         "fixture_id": "PZ78",
         "import_status": "success",
@@ -4126,6 +4126,7 @@
     "paper_url": "https://arxiv.org/abs/2104.14076",
     "pdftoppm": "pdftoppm.exe",
     "regina": {
+      "cache_policy": "fresh results required",
       "command": "per-fixture WSL topology-tools Python + scripts/regina_verify_gauss.py",
       "fixture_timeout_seconds": 45,
       "fixtures": {
@@ -4135,11 +4136,23 @@
           "stderr": "",
           "stdout": "D28: importing Gauss code\nD28: building complement from 28 crossings\nD28: testing 3-tetrahedron complement for solid torus\nD28: verification complete"
         },
+        "D28__image_candidate_0": {
+          "returncode": 0,
+          "status": "completed",
+          "stderr": "",
+          "stdout": "D28__image_candidate_0: importing Gauss code\nD28__image_candidate_0: building complement from 28 crossings\nD28__image_candidate_0: testing 2-tetrahedron complement for solid torus\nD28__image_candidate_0: verification complete"
+        },
         "D43": {
           "returncode": 0,
           "status": "completed",
           "stderr": "",
           "stdout": "D43: importing Gauss code\nD43: building complement from 43 crossings\nD43: testing 3-tetrahedron complement for solid torus\nD43: verification complete"
+        },
+        "D43__image_candidate_0": {
+          "returncode": 0,
+          "status": "completed",
+          "stderr": "",
+          "stdout": "D43__image_candidate_0: importing Gauss code\nD43__image_candidate_0: building complement from 43 crossings\nD43__image_candidate_0: testing 3-tetrahedron complement for solid torus\nD43__image_candidate_0: verification complete"
         },
         "PZ78": {
           "returncode": 0,
@@ -4152,6 +4165,12 @@
           "status": "completed",
           "stderr": "",
           "stdout": "PZ78__image_candidate_0: importing Gauss code"
+        },
+        "PZ78__image_candidate_1": {
+          "returncode": 0,
+          "status": "completed",
+          "stderr": "",
+          "stdout": "PZ78__image_candidate_1: importing Gauss code\nPZ78__image_candidate_1: building complement from 78 crossings\nPZ78__image_candidate_1: testing 82-tetrahedron complement for solid torus\nPZ78__image_candidate_1: verification complete"
         }
       },
       "preflight_status": "success",

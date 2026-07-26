@@ -56,15 +56,15 @@ The PZ78 ambiguity is not merely low confidence. The raster image has erased
 which strand continues through the overlap. The geometrically smoother pairing
 is not the paper code, so smooth continuation cannot be used as a hidden
 topological oracle. Exact automation must branch or reject at such contacts.
-Here the global classical-realizability check resolves the branch: precisely
-one candidate imports as a classical diagram, without using the caption as the
-selector.
+Here the global classical-realizability check resolves the branch within the
+implemented one-corridor model: precisely one of its two candidates imports as
+a classical diagram, without using the caption as the selector.
 
 The paper codes import in Regina as one-component diagrams with solid-torus
 complements. D28 and D43 image codes inherit that certificate through exact
-Gauss-code equivalence. The selected PZ78 candidate is first selected by
-classical realizability and then inherits the solid-torus certificate through
-exact equivalence to the independently verified fixture.
+Gauss-code equivalence and also pass direct candidate-level Regina imports.
+The selected PZ78 candidate is first selected by classical realizability and
+its direct Regina reconstruction has a solid-torus complement.
 
 ## Why Caption Text Is Not the Input
 
@@ -76,12 +76,16 @@ mandatory even after image-to-code traversal exists.
 
 ## Paper-Wide Benchmark
 
-The same extractor was run on all 21 source figures whose captions contain
-Gauss codes:
+The same extractor was calibrated on all 21 source figures whose captions
+contain Gauss codes. The image reconstruction now runs without using the
+caption count as a gate, but this remains an in-sample supervised fixture set
+rather than an independent generalization benchmark:
 
-- 11 figures yielded at least one structurally valid image code;
-- 10 yielded a unique code exactly equivalent to the caption fixture;
-- PZ78 yielded the two-candidate ambiguity above;
+- 13 figures yielded at least one structurally balanced candidate, including
+  two incomplete partial-diagram rows;
+- 11 contained a candidate exactly equivalent to the caption fixture;
+- 10 of those reference recoveries were unique;
+- PZ78 supplied the remaining two-candidate reference recovery;
 - the FHW pair exposed a mixed-geometry failure: one diagonal crossing is
   missed while one tangential four-way contact is falsely counted;
 - Haken and PZ120 use a crossing style for which horizontal and vertical ink

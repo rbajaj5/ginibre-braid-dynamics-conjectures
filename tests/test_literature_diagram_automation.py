@@ -73,6 +73,31 @@ class LiteratureDiagramAutomationTests(unittest.TestCase):
         self.assertTrue(result["equivalent"])
         self.assertTrue(result["orientation_reversed"])
 
+    def test_gauss_comparison_exhausts_rotations_reversals_and_relabelings(self):
+        reference = [1, -2, 3, -1, 2, -3]
+        relabeling = {1: 9, 2: 4, 3: 7}
+        relabeled = [
+            (1 if value > 0 else -1) * relabeling[abs(value)]
+            for value in reference
+        ]
+        for reversed_order in (False, True):
+            ordered = (
+                list(reversed(relabeled))
+                if reversed_order
+                else relabeled
+            )
+            for rotation in range(len(reference)):
+                with self.subTest(
+                    reversed_order=reversed_order,
+                    rotation=rotation,
+                ):
+                    candidate = ordered[rotation:] + ordered[:rotation]
+                    self.assertTrue(
+                        compare_gauss_codes(candidate, reference)[
+                            "equivalent"
+                        ]
+                    )
+
     def test_gauss_comparison_reports_global_sign_flip(self):
         reference = [1, -1, 2, -3, -2, 3]
         result = compare_gauss_codes([-value for value in reference], reference)

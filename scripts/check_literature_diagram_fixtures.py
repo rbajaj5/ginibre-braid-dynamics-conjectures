@@ -334,11 +334,20 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
         and result.get("regina_complement_is_solid_torus") is True
         for result in results
     )
+    image_topology_gate = all(
+        result.get("image_regina_complement_is_solid_torus") is True
+        for result in results
+    )
+    regina_cache_used = any(
+        "cache_basis" in result.get("regina_result", {})
+        for result in results
+    )
     gate = (
         image_gate
         and code_gate
         and classical_realizability_gate
         and regina_gate
+        and image_topology_gate
     )
 
     lines = [
@@ -378,7 +387,10 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
                 ],
                 classical_unique=result["image_gauss_classical_unique"],
                 reference_match=result["image_gauss_reference_match"],
-                solid=result.get("regina_complement_is_solid_torus", "n/a"),
+                solid=result.get(
+                    "image_regina_complement_is_solid_torus",
+                    "n/a",
+                ),
             )
         )
     lines.extend(
@@ -392,12 +404,18 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
             "- Unique classical-realizability gate: "
             f"**{'pass' if classical_realizability_gate else 'fail'}**.",
             f"- Signed-Gauss structural gate: **{'pass' if code_gate else 'fail'}**.",
-            f"- Regina one-component/solid-torus gate: **{'pass' if regina_gate else 'fail'}**.",
+            "- Paper-code Regina one-component/solid-torus gate: "
+            f"**{'pass' if regina_gate else 'fail'}**.",
+            "- Selected image-candidate solid-torus gate: "
+            f"**{'pass' if image_topology_gate else 'fail'}**.",
+            "- Committed Regina cache used for reference fixtures: "
+            f"**{'yes' if regina_cache_used else 'no'}**.",
             f"- Crossing/topology fixture gate: **{'pass' if gate else 'blocked'}**.",
             "",
-            "The solid-torus complement result independently confirms that each",
-            "paper-supplied code represents an unknot. For D28 and D43 the pixels",
-            "also determine the same code without caption supervision.",
+            "For each paper-supplied code, Regina's imported classical",
+            "reconstruction has a solid-torus complement. For D28 and D43 the",
+            "pixels also determine an equivalent code without caption",
+            "supervision.",
             "",
             "## Why Image-First Matters",
             "",
@@ -421,7 +439,8 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
             "onto which outgoing arc. The pipeline therefore emits both pairings.",
             "Both pass the local twice-per-label and opposite-sign checks, but",
             "Regina rejects the alternate with `fromGauss(): non-bipartite graph`.",
-            "The surviving classical realization agrees with the source code.",
+            "Among the two pairings emitted by this one-corridor model, the",
+            "surviving classical realization agrees with the source code.",
             "",
             "This is a general input-quality gate: exact image automation must",
             "reject or branch on coincident strokes, not infer topology from the",
@@ -464,6 +483,7 @@ def main() -> None:
     parser.add_argument("--pdftoppm")
     parser.add_argument("--dpi", type=int, default=300)
     parser.add_argument("--skip-regina", action="store_true")
+    parser.add_argument("--allow-regina-cache", action="store_true")
     args = parser.parse_args()
 
     output_dir = (
@@ -594,7 +614,6 @@ def main() -> None:
                     "gauss_code": candidate["gauss_code"],
                 }
                 for candidate in reconstruction_candidates
-                if not candidate["reference_comparison"]["equivalent"]
             )
 
         if args.skip_regina:
@@ -613,7 +632,16 @@ def main() -> None:
         regina_by_id = {
             result["fixture_id"]: result for result in regina_results
         }
-        cached_by_id = load_committed_regina_cache()
+        cached_by_id = (
+            load_committed_regina_cache()
+            if args.allow_regina_cache
+            else {}
+        )
+        regina_metadata["cache_policy"] = (
+            "allow committed identical-code fallback"
+            if args.allow_regina_cache
+            else "fresh results required"
+        )
         for result in results:
             fixture_id = result["fixture_id"]
             regina = regina_by_id.get(fixture_id, {})
@@ -629,26 +657,20 @@ def main() -> None:
                 )
             image_regina_results = []
             for candidate in result["image_gauss_candidates"]:
-                if candidate["reference_comparison"]["equivalent"]:
-                    candidate_regina = dict(regina)
-                    candidate_regina["certificate_basis"] = (
-                        "exact Gauss-code equivalence to verified reference"
+                candidate_regina = dict(
+                    regina_by_id.get(
+                        candidate["regina_candidate_id"],
+                        {
+                            "import_status": "not_run",
+                            "error": (
+                                "candidate-level Regina result unavailable"
+                            ),
+                        },
                     )
-                else:
-                    candidate_regina = dict(
-                        regina_by_id.get(
-                            candidate["regina_candidate_id"],
-                            {
-                                "import_status": "not_run",
-                                "error": (
-                                    "candidate-level Regina result unavailable"
-                                ),
-                            },
-                        )
-                    )
-                    candidate_regina["certificate_basis"] = (
-                        "direct Regina import of image-derived candidate"
-                    )
+                )
+                candidate_regina["certificate_basis"] = (
+                    "direct Regina import of image-derived candidate"
+                )
                 candidate["regina_result"] = candidate_regina
                 image_regina_results.append(candidate_regina)
             classical_candidates = [
@@ -661,6 +683,8 @@ def main() -> None:
             classical_gate_complete = all(
                 candidate["regina_result"].get("import_status")
                 in {"success", "error"}
+                and candidate["regina_result"].get("certificate_basis")
+                == "direct Regina import of image-derived candidate"
                 for candidate in result["image_gauss_candidates"]
             )
             if classical_gate_complete and len(classical_candidates) == 1:

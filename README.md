@@ -131,6 +131,8 @@ promoted to asymptotic theorems.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
+- [FABLE_INDEPENDENT_REPLICATION_TASK.md](FABLE_INDEPENDENT_REPLICATION_TASK.md):
+  blind two-phase review protocol for the image-to-Gauss and Regina claims.
 - [ISING_BOLTZMANN_WINDING_KINETICS.md](ISING_BOLTZMANN_WINDING_KINETICS.md):
   exact Ising parity transforms, the marked-Poisson kinetic baseline, and
   open overlap-marked collision-history conjectures.
@@ -171,8 +173,8 @@ promoted to asymptotic theorems.
   raster ambiguity for PZ78 resolved by Regina classical realizability, and
   independent solid-torus checks.
 - [results/literature_diagram_benchmark/LITERATURE_DIAGRAM_EXTRACTION_BENCHMARK.md](results/literature_diagram_benchmark/LITERATURE_DIAGRAM_EXTRACTION_BENCHMARK.md):
-  image-first benchmark over all 21 coded figures in the hard-unknot paper,
-  including exact matches and declared unsupported diagram styles.
+  in-sample image-first calibration over all 21 coded figures in the
+  hard-unknot paper, including exact matches and declared unsupported styles.
 - [results/TWIST_PROJECTION_FINGERPRINT_RESULTS.md](results/TWIST_PROJECTION_FINGERPRINT_RESULTS.md):
   exact obstruction showing that naive independent winding-product scores are
   diagram scores rather than rational-tangle invariants.

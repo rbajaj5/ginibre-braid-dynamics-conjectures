@@ -168,9 +168,11 @@ python scripts/benchmark_literature_diagram_extraction.py \
   --source-dir path/to/hard_unknot_source
 ```
 
-The benchmark processes all 21 coded figures in the paper. Eleven yield a
-valid image-derived code, ten are unique exact fixture matches, and PZ78
-contains the reference in a two-code candidate set. Failed rows remain
-explicit: curved diagrams are outside the current orthogonal input class, the
-FHW pair contains a missed diagonal crossing plus a false tangential contact,
-and Haken/PZ120 use unsupported crossing notation.
+The calibration processes all 21 coded figures in the paper without using the
+caption count as a reconstruction gate. It is in-sample because the traversal
+logic and fixture set were developed together. Eleven figures contain the
+reference in an image-derived candidate set, ten are unique exact fixture
+matches, and PZ78 contains the reference in a two-sequence raw candidate set.
+Failed rows remain explicit: curved diagrams are outside the current
+orthogonal input class, the FHW pair contains a missed diagonal crossing plus
+a false tangential contact, and Haken/PZ120 use unsupported crossing notation.

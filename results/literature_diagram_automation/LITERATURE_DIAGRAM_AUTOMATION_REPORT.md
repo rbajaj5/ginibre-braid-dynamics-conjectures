@@ -28,12 +28,15 @@ without using the caption to choose the imported traversal.
 - Reference code contained in image candidate set: **pass**.
 - Unique classical-realizability gate: **pass**.
 - Signed-Gauss structural gate: **pass**.
-- Regina one-component/solid-torus gate: **pass**.
+- Paper-code Regina one-component/solid-torus gate: **pass**.
+- Selected image-candidate solid-torus gate: **pass**.
+- Committed Regina cache used for reference fixtures: **no**.
 - Crossing/topology fixture gate: **pass**.
 
-The solid-torus complement result independently confirms that each
-paper-supplied code represents an unknot. For D28 and D43 the pixels
-also determine the same code without caption supervision.
+For each paper-supplied code, Regina's imported classical
+reconstruction has a solid-torus complement. For D28 and D43 the
+pixels also determine an equivalent code without caption
+supervision.
 
 ## Why Image-First Matters
 
@@ -57,7 +60,8 @@ corridor. Raster pixels do not retain which incoming arc continues
 onto which outgoing arc. The pipeline therefore emits both pairings.
 Both pass the local twice-per-label and opposite-sign checks, but
 Regina rejects the alternate with `fromGauss(): non-bipartite graph`.
-The surviving classical realization agrees with the source code.
+Among the two pairings emitted by this one-corridor model, the
+surviving classical realization agrees with the source code.
 
 This is a general input-quality gate: exact image automation must
 reject or branch on coincident strokes, not infer topology from the
