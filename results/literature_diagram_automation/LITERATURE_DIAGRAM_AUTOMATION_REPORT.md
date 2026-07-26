@@ -10,21 +10,23 @@ supplies independent signed Gauss codes compatible with Regina.
 
 This run does **not** solve an unknot simplification conjecture. It
 recovers complete signed Gauss codes from D28 and D43. PZ78 produces
-two valid raster traversals because a short tangential overlap erases
-strand identity; the paper's code is one member of that candidate set.
-All independent codes are also checked with topology software.
+two structurally balanced raster traversals because a short tangential
+overlap erases strand identity. Regina imports only one as a classical
+diagram; that survivor is the paper code. All candidates are checked
+without using the caption to choose the imported traversal.
 
 ## Gate Results
 
-| Fixture | Image crossings | Expected | Image Gauss candidates | Unique image code | Reference in candidate set | Regina solid torus |
-| --- | ---: | ---: | ---: | --- | --- | --- |
-| D28 | 28 | 28 | 1 | True | True | True |
-| D43 | 43 | 43 | 1 | True | True | True |
-| PZ78 | 78 | 78 | 2 | False | True | True |
+| Fixture | Image crossings | Expected | Raw candidates | Classical candidates | Unique classical code | Reference in raw set | Regina solid torus |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| D28 | 28 | 28 | 1 | 1 | True | True | True |
+| D43 | 43 | 43 | 1 | 1 | True | True | True |
+| PZ78 | 78 | 78 | 2 | 1 | True | True | True |
 
 - Image crossing-count gate: **pass**.
 - Unique image-to-Gauss gate: **partial**.
 - Reference code contained in image candidate set: **pass**.
+- Unique classical-realizability gate: **pass**.
 - Signed-Gauss structural gate: **pass**.
 - Regina one-component/solid-torus gate: **pass**.
 - Crossing/topology fixture gate: **pass**.
@@ -52,9 +54,10 @@ Skeleton traversal reconstructs the complete D28 and D43 signed Gauss
 codes up to basepoint, orientation, and crossing relabeling. PZ78
 contains two three-arm tangencies joined by a short coincident-strand
 corridor. Raster pixels do not retain which incoming arc continues
-onto which outgoing arc. The pipeline therefore emits both valid
-pairings. One agrees with the source Gauss code; the other is retained
-as an explicit ambiguity rather than discarded by hidden supervision.
+onto which outgoing arc. The pipeline therefore emits both pairings.
+Both pass the local twice-per-label and opposite-sign checks, but
+Regina rejects the alternate with `fromGauss(): non-bipartite graph`.
+The surviving classical realization agrees with the source code.
 
 This is a general input-quality gate: exact image automation must
 reject or branch on coincident strokes, not infer topology from the
@@ -69,9 +72,10 @@ crossing increases. This branch has built fixtures for studying
 those questions; it has not resolved either one.
 
 A future result now requires a certified Reidemeister-graph search.
-D28 and D43 pass image-to-code reconstruction. PZ78 first requires
-a vector/path-identity or manual disambiguation certificate. Crossing
-count alone is never a knot identifier.
+D28 and D43 pass image-to-code reconstruction. PZ78 passes only after
+the classical-realizability gate removes its impossible alternate.
+Crossing count and local signed-code balance alone are never knot
+identifiers.
 
 ## Reproduce
 

@@ -9,7 +9,6 @@ import argparse
 import json
 from pathlib import Path
 import time
-import traceback
 
 import regina
 
@@ -55,8 +54,8 @@ def verify_fixture(fixture: dict) -> dict:
             }
         )
         print(f"{fixture['fixture_id']}: verification complete", flush=True)
-    except Exception:
-        result["error"] = traceback.format_exc(limit=8)
+    except Exception as exc:
+        result["error"] = f"{type(exc).__name__}: {exc}"
     result["elapsed_seconds"] = time.perf_counter() - started
     return result
 

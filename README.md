@@ -167,8 +167,9 @@ promoted to asymptotic theorems.
 - [results/ISING_BOLTZMANN_RESULTS.md](results/ISING_BOLTZMANN_RESULTS.md):
   exact finite Walsh-inversion and compound-Poisson fixtures.
 - [results/literature_diagram_automation/LITERATURE_DIAGRAM_AUTOMATION_REPORT.md](results/literature_diagram_automation/LITERATURE_DIAGRAM_AUTOMATION_REPORT.md):
-  full pixel-to-Gauss reconstruction for D28 and D43, an explicit two-code
-  raster ambiguity for PZ78, and independent Regina checks.
+  full pixel-to-Gauss reconstruction for D28 and D43, an explicit two-sequence
+  raster ambiguity for PZ78 resolved by Regina classical realizability, and
+  independent solid-torus checks.
 - [results/literature_diagram_benchmark/LITERATURE_DIAGRAM_EXTRACTION_BENCHMARK.md](results/literature_diagram_benchmark/LITERATURE_DIAGRAM_EXTRACTION_BENCHMARK.md):
   image-first benchmark over all 21 coded figures in the hard-unknot paper,
   including exact matches and declared unsupported diagram styles.

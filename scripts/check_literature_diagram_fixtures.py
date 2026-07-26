@@ -177,7 +177,7 @@ def run_regina(fixtures: list[dict], generated_dir: Path) -> tuple[list[dict], d
             ],
             capture_output=True,
             text=True,
-            timeout=10,
+            timeout=20,
         )
     except subprocess.TimeoutExpired:
         metadata["preflight_status"] = "timeout"
@@ -296,6 +296,9 @@ def write_csv(results: list[dict], output_path: Path) -> None:
         "gauss_code_valid",
         "image_gauss_candidate_count",
         "image_gauss_unique",
+        "image_gauss_classical_candidate_count",
+        "image_gauss_classical_gate_complete",
+        "image_gauss_classical_unique",
         "image_gauss_reference_match",
         "regina_import_status",
         "regina_crossing_count",
@@ -321,6 +324,9 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
     candidate_set_gate = all(
         result["image_gauss_reference_match"] for result in results
     )
+    classical_realizability_gate = all(
+        result["image_gauss_classical_unique"] for result in results
+    )
     code_gate = all(result["gauss_code_valid"] for result in results)
     regina_gate = all(
         result.get("regina_import_status") == "success"
@@ -328,7 +334,12 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
         and result.get("regina_complement_is_solid_torus") is True
         for result in results
     )
-    gate = image_gate and code_gate and regina_gate
+    gate = (
+        image_gate
+        and code_gate
+        and classical_realizability_gate
+        and regina_gate
+    )
 
     lines = [
         "# Literature Diagram Automation Fixture Report",
@@ -343,24 +354,29 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
         "",
         "This run does **not** solve an unknot simplification conjecture. It",
         "recovers complete signed Gauss codes from D28 and D43. PZ78 produces",
-        "two valid raster traversals because a short tangential overlap erases",
-        "strand identity; the paper's code is one member of that candidate set.",
-        "All independent codes are also checked with topology software.",
+        "two structurally balanced raster traversals because a short tangential",
+        "overlap erases strand identity. Regina imports only one as a classical",
+        "diagram; that survivor is the paper code. All candidates are checked",
+        "without using the caption to choose the imported traversal.",
         "",
         "## Gate Results",
         "",
-        "| Fixture | Image crossings | Expected | Image Gauss candidates | Unique image code | Reference in candidate set | Regina solid torus |",
-        "| --- | ---: | ---: | ---: | --- | --- | --- |",
+        "| Fixture | Image crossings | Expected | Raw candidates | Classical candidates | Unique classical code | Reference in raw set | Regina solid torus |",
+        "| --- | ---: | ---: | ---: | ---: | --- | --- | --- |",
     ]
     for result in results:
         lines.append(
             "| {fixture_id} | {image_crossing_count} | {expected_crossings} | "
-            "{candidate_count} | {unique} | {reference_match} | {solid} |".format(
+            "{candidate_count} | {classical_count} | {classical_unique} | "
+            "{reference_match} | {solid} |".format(
                 fixture_id=result["fixture_id"],
                 image_crossing_count=result["image_crossing_count"],
                 expected_crossings=result["expected_crossings"],
                 candidate_count=result["image_gauss_candidate_count"],
-                unique=result["image_gauss_unique"],
+                classical_count=result[
+                    "image_gauss_classical_candidate_count"
+                ],
+                classical_unique=result["image_gauss_classical_unique"],
                 reference_match=result["image_gauss_reference_match"],
                 solid=result.get("regina_complement_is_solid_torus", "n/a"),
             )
@@ -373,6 +389,8 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
             f"**{'pass' if unique_image_code_gate else 'partial'}**.",
             "- Reference code contained in image candidate set: "
             f"**{'pass' if candidate_set_gate else 'fail'}**.",
+            "- Unique classical-realizability gate: "
+            f"**{'pass' if classical_realizability_gate else 'fail'}**.",
             f"- Signed-Gauss structural gate: **{'pass' if code_gate else 'fail'}**.",
             f"- Regina one-component/solid-torus gate: **{'pass' if regina_gate else 'fail'}**.",
             f"- Crossing/topology fixture gate: **{'pass' if gate else 'blocked'}**.",
@@ -400,9 +418,10 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
             "codes up to basepoint, orientation, and crossing relabeling. PZ78",
             "contains two three-arm tangencies joined by a short coincident-strand",
             "corridor. Raster pixels do not retain which incoming arc continues",
-            "onto which outgoing arc. The pipeline therefore emits both valid",
-            "pairings. One agrees with the source Gauss code; the other is retained",
-            "as an explicit ambiguity rather than discarded by hidden supervision.",
+            "onto which outgoing arc. The pipeline therefore emits both pairings.",
+            "Both pass the local twice-per-label and opposite-sign checks, but",
+            "Regina rejects the alternate with `fromGauss(): non-bipartite graph`.",
+            "The surviving classical realization agrees with the source code.",
             "",
             "This is a general input-quality gate: exact image automation must",
             "reject or branch on coincident strokes, not infer topology from the",
@@ -417,9 +436,10 @@ def write_report(results: list[dict], run_metadata: dict, output_path: Path) -> 
             "those questions; it has not resolved either one.",
             "",
             "A future result now requires a certified Reidemeister-graph search.",
-            "D28 and D43 pass image-to-code reconstruction. PZ78 first requires",
-            "a vector/path-identity or manual disambiguation certificate. Crossing",
-            "count alone is never a knot identifier.",
+            "D28 and D43 pass image-to-code reconstruction. PZ78 passes only after",
+            "the classical-realizability gate removes its impossible alternate.",
+            "Crossing count and local signed-code balance alone are never knot",
+            "identifiers.",
             "",
             "## Reproduce",
             "",
@@ -501,7 +521,13 @@ def main() -> None:
                         overlap_pairing_index=1,
                     )
                 )
-            for candidate in reconstruction_candidates:
+            for candidate_index, candidate in enumerate(
+                reconstruction_candidates
+            ):
+                candidate["regina_candidate_id"] = (
+                    f"{fixture['fixture_id']}__image_candidate_"
+                    f"{candidate_index}"
+                )
                 candidate["reference_comparison"] = compare_gauss_codes(
                     candidate["gauss_code"],
                     gauss_code,
@@ -562,6 +588,14 @@ def main() -> None:
                     "gauss_code": gauss_code,
                 }
             )
+            regina_inputs.extend(
+                {
+                    "fixture_id": candidate["regina_candidate_id"],
+                    "gauss_code": candidate["gauss_code"],
+                }
+                for candidate in reconstruction_candidates
+                if not candidate["reference_comparison"]["equivalent"]
+            )
 
         if args.skip_regina:
             regina_results = []
@@ -601,15 +635,41 @@ def main() -> None:
                         "exact Gauss-code equivalence to verified reference"
                     )
                 else:
-                    candidate_regina = {
-                        "import_status": "not_run",
-                        "error": (
-                            "alternate raster traversal requires a separate "
-                            "Regina run"
-                        ),
-                    }
+                    candidate_regina = dict(
+                        regina_by_id.get(
+                            candidate["regina_candidate_id"],
+                            {
+                                "import_status": "not_run",
+                                "error": (
+                                    "candidate-level Regina result unavailable"
+                                ),
+                            },
+                        )
+                    )
+                    candidate_regina["certificate_basis"] = (
+                        "direct Regina import of image-derived candidate"
+                    )
                 candidate["regina_result"] = candidate_regina
                 image_regina_results.append(candidate_regina)
+            classical_candidates = [
+                candidate
+                for candidate in result["image_gauss_candidates"]
+                if candidate["regina_result"].get("import_status")
+                == "success"
+                and candidate["regina_result"].get("is_classical") is True
+            ]
+            classical_gate_complete = all(
+                candidate["regina_result"].get("import_status")
+                in {"success", "error"}
+                for candidate in result["image_gauss_candidates"]
+            )
+            if classical_gate_complete and len(classical_candidates) == 1:
+                result["image_gauss_selected_code"] = classical_candidates[0][
+                    "gauss_code"
+                ]
+                result["image_gauss_selection_basis"] = (
+                    "unique_regina_classical_realization"
+                )
             selected_image_regina = next(
                 (
                     candidate["regina_result"]
@@ -633,6 +693,16 @@ def main() -> None:
                     ),
                     "regina_result": regina,
                     "image_regina_results": image_regina_results,
+                    "image_gauss_classical_candidate_count": len(
+                        classical_candidates
+                    ),
+                    "image_gauss_classical_gate_complete": (
+                        classical_gate_complete
+                    ),
+                    "image_gauss_classical_unique": (
+                        classical_gate_complete
+                        and len(classical_candidates) == 1
+                    ),
                     "image_regina_complement_is_solid_torus": (
                         selected_image_regina.get(
                             "complement_is_solid_torus"

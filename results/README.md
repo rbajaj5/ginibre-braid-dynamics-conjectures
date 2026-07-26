@@ -150,12 +150,13 @@ python scripts/check_literature_diagram_fixtures.py
 
 At 300 DPI the orthogonal-gap detector finds exactly 28, 43, and 78 crossings
 in the D28, D43, and PZ78 figures. Skeleton traversal recovers unique complete
-signed Gauss codes for D28 and D43. PZ78 produces two valid image codes because
-a coincident-strand corridor has erased the local pairing; one candidate agrees
-with the paper fixture. Independently parsed signed Gauss codes pass structural
-validation, and Regina recognizes one-component diagrams with solid-torus
-complements. This is an image-to-code fixture result, not a
-Reidemeister-height result.
+signed Gauss codes for D28 and D43. PZ78 produces two image-derived sequences
+because a coincident-strand corridor has erased the local pairing. Both pass
+local signed-code balance, but Regina rejects the alternate as a non-bipartite
+Gauss graph; the unique classical candidate agrees with the paper fixture.
+Independently parsed signed Gauss codes pass structural validation, and Regina
+recognizes one-component diagrams with solid-torus complements. This is an
+image-to-code fixture result, not a Reidemeister-height result.
 
 ## Literature Diagram Extraction Benchmark
 

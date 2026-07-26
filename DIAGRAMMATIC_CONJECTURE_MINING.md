@@ -48,19 +48,23 @@ The image-first pipeline now gives the following results:
   to basepoint and crossing relabeling.
 - **D43:** one valid image-derived Gauss code, equivalent after reversing the
   traversal orientation and relabeling crossings.
-- **PZ78:** two valid image-derived Gauss codes. One is equivalent to the paper
-  code; the other comes from the alternate pairing across a short
-  coincident-strand corridor.
+- **PZ78:** two locally balanced image-derived Gauss sequences. One is
+  equivalent to the paper code; Regina rejects the alternate pairing with
+  `fromGauss(): non-bipartite graph`.
 
 The PZ78 ambiguity is not merely low confidence. The raster image has erased
 which strand continues through the overlap. The geometrically smoother pairing
 is not the paper code, so smooth continuation cannot be used as a hidden
 topological oracle. Exact automation must branch or reject at such contacts.
+Here the global classical-realizability check resolves the branch: precisely
+one candidate imports as a classical diagram, without using the caption as the
+selector.
 
 The paper codes import in Regina as one-component diagrams with solid-torus
 complements. D28 and D43 image codes inherit that certificate through exact
-Gauss-code equivalence. The selected PZ78 candidate inherits it only after the
-independent fixture code resolves the raster ambiguity.
+Gauss-code equivalence. The selected PZ78 candidate is first selected by
+classical realizability and then inherits the solid-torus certificate through
+exact equivalence to the independently verified fixture.
 
 ## Why Caption Text Is Not the Input
 
@@ -95,5 +99,6 @@ The next topology target is a bounded Reidemeister-graph search on a supported,
 uniquely reconstructed fixture. D28 is the calibration case because the paper
 proves its Reidemeister height is three. Reproducing that known result from the
 image-derived code is required before attempting the open exact height of
-PZ78. PZ78 also requires a path-identity certificate that cannot be obtained
-from its current raster alone.
+PZ78. The PZ78 raster ambiguity is now resolved at the
+classical-realizability gate, but this does not supply any Reidemeister-height
+bound.
