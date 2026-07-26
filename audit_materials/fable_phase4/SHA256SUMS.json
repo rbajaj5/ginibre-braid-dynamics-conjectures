@@ -1,0 +1,126 @@
+﻿{
+    "schema":  "fable-phase4-input-manifest-v1",
+    "entry_count":  24,
+    "entries":  [
+                    {
+                        "path":  "caption_ground_truth_locked/main.tex",
+                        "bytes":  44482,
+                        "sha256":  "375651763473d408629ba547416fda56d2452aac0b7ce7aa9facb8459f6f3357"
+                    },
+                    {
+                        "path":  "figure_index.csv",
+                        "bytes":  427,
+                        "sha256":  "d38a5f8dd2863f114a857cdc59e5dc0ce6c46e2ae86e191f87e1bfebe6446c89"
+                    },
+                    {
+                        "path":  "figures_blind/Culprit.pdf",
+                        "bytes":  1918,
+                        "sha256":  "0db842fcafa8f1c4f8c0e0f16c22fdf20f458b3d11a6795c53bd2699586751c6"
+                    },
+                    {
+                        "path":  "figures_blind/D28.pdf",
+                        "bytes":  2832,
+                        "sha256":  "7d9b93f3f928e0ca926a6f11b8742bb676aca4e00ec140b12b91bd7674c5af02"
+                    },
+                    {
+                        "path":  "figures_blind/D43.pdf",
+                        "bytes":  3532,
+                        "sha256":  "557af763b428cb83bd0de5df220ea27e4b514eb8f330a4d06dfb01a3a32c03c3"
+                    },
+                    {
+                        "path":  "figures_blind/fake_FHW.pdf",
+                        "bytes":  2985,
+                        "sha256":  "c94817c3d379cdd2dd0d14967b681854dbde5d4dbb320b797fc62319be6f67f4"
+                    },
+                    {
+                        "path":  "figures_blind/FHW.pdf",
+                        "bytes":  2965,
+                        "sha256":  "5de535f1eb6e9c13e4a8a0a0d031f5357f5c164eb3cc9e2734effd7c3ec22b8f"
+                    },
+                    {
+                        "path":  "figures_blind/goeritz.pdf",
+                        "bytes":  6014,
+                        "sha256":  "01bf31119396ab1b2cb7b594846bb639bad0af4b57ad46159a7230a641021709"
+                    },
+                    {
+                        "path":  "figures_blind/H.pdf",
+                        "bytes":  2007,
+                        "sha256":  "29060b2ef7ac465139e6976001bfecab9e54a1c98d9b38ad2083b2818ba17f0e"
+                    },
+                    {
+                        "path":  "figures_blind/Haken.pdf",
+                        "bytes":  6876,
+                        "sha256":  "c80b766223a3de99995ef8ead1c9bb52fc9677b6cb685373ad84f4655f97d15d"
+                    },
+                    {
+                        "path":  "figures_blind/J.pdf",
+                        "bytes":  1889,
+                        "sha256":  "e846fdb91a83dae12681f1bde65a7047a9e9a9eba143b739362074d8249d06b9"
+                    },
+                    {
+                        "path":  "figures_blind/Monster.pdf",
+                        "bytes":  2015,
+                        "sha256":  "7096c7d86fe9bcc9f5d7343a4f0fa18c61580f98c4c2ea98253b9397ee758cd0"
+                    },
+                    {
+                        "path":  "figures_blind/Ochiai_I.pdf",
+                        "bytes":  2153,
+                        "sha256":  "45d1e4fa0a845df862486e26bd045c647750737a8500bb339978801950e87c90"
+                    },
+                    {
+                        "path":  "figures_blind/Ochiai_II.pdf",
+                        "bytes":  3511,
+                        "sha256":  "3e69e6122d687f3e4e1ff76fbb6f0e82694931938be851382981596133b80020"
+                    },
+                    {
+                        "path":  "figures_blind/Ochiai_II_reduced.pdf",
+                        "bytes":  3038,
+                        "sha256":  "8acac40813747fbedd1626e12716e8d9f24dc199199ee0ff3c743e6cfaaf1c43"
+                    },
+                    {
+                        "path":  "figures_blind/Ochiai_III.pdf",
+                        "bytes":  4106,
+                        "sha256":  "6a5bebc51a474b6c97985bf319b4812ae0554c628922f9fcc21d59a7a5dcfff8"
+                    },
+                    {
+                        "path":  "figures_blind/Ochiai_IV.pdf",
+                        "bytes":  4072,
+                        "sha256":  "f99d35d5fd650dbaef058ca487739cd6a0a0ca1c3b94612d959d28ead38fc715"
+                    },
+                    {
+                        "path":  "figures_blind/PZ120.pdf",
+                        "bytes":  6224,
+                        "sha256":  "955db82540c6a21067d2ed10fe4c9a91a8697442c173889fd737d77de5f520b9"
+                    },
+                    {
+                        "path":  "figures_blind/PZ138.pdf",
+                        "bytes":  5447,
+                        "sha256":  "9636afac6969921bf736a5aab10612f9d17f529b237969a66283c77d1fea6d46"
+                    },
+                    {
+                        "path":  "figures_blind/PZ31.pdf",
+                        "bytes":  2938,
+                        "sha256":  "60f8e85702f0e6e59f909500432aa2d09dbc803f4a13d642785cde833b88bdea"
+                    },
+                    {
+                        "path":  "figures_blind/PZ78.pdf",
+                        "bytes":  4297,
+                        "sha256":  "32c664a7912a8477f24e757b32339a4c4908eaa8678c790378e205c23ebd0875"
+                    },
+                    {
+                        "path":  "figures_blind/Thistlethwaite.pdf",
+                        "bytes":  2232,
+                        "sha256":  "ae3d18ed6743c87968986bbcbed9e03fa45dd8090f9e2ca2cefaa1c507a2291c"
+                    },
+                    {
+                        "path":  "figures_blind/TuzunSikora.pdf",
+                        "bytes":  2367,
+                        "sha256":  "a3ae4c012c758f34b929bb0e78ff3a7627227de6cebfca9e9030cf8527d9d03a"
+                    },
+                    {
+                        "path":  "README_PHASE4.md",
+                        "bytes":  2840,
+                        "sha256":  "d65c83015b5b012c11977d85e126e2b6d09591da6aac21d0f9be681ba4e92bd9"
+                    }
+                ]
+}
