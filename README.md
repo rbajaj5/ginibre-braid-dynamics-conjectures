@@ -167,6 +167,10 @@ promoted to asymptotic theorems.
 - [C50_GPU_ADAPTIVE_RESOLUTION_STUDY.md](C50_GPU_ADAPTIVE_RESOLUTION_STUDY.md):
   checkpointed CUDA continuation through `q=49`, with adaptive resolution
   audits that separate stable upper candidates from grid artifacts.
+- [DAUBECHIES_BERTOZZI_BRAID_QUANTUM_FRAMEWORK.md](DAUBECHIES_BERTOZZI_BRAID_QUANTUM_FRAMEWORK.md):
+  compactly supported D4 braid descriptors, a cycle-spun
+  wavelet-Ginzburg-Landau control energy, and Fibonacci-anyon compilation
+  gates with an explicit non-invariance fixture.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -251,9 +255,14 @@ promoted to asymptotic theorems.
 - [results/c50_gpu_resolution_study/c50_gpu_resolution_study.csv](results/c50_gpu_resolution_study/c50_gpu_resolution_study.csv):
   adaptively selected machine-readable CUDA results through `q=49`, retaining
   each candidate's optimization and validation resolution.
+- [results/braid_wavelet_quantum_pilot/DAUBECHIES_BERTOZZI_BRAID_PILOT_REPORT.md](results/braid_wavelet_quantum_pilot/DAUBECHIES_BERTOZZI_BRAID_PILOT_REPORT.md):
+  exhaustive CUDA wavelet census and fixed-length Fibonacci-anyon gate
+  compilation probe.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
+- `src/braid_wavelets.py`: exact periodic D4 transforms, cycle-spun braid
+  descriptors, wavelet multiwell energies, and Fibonacci B3 matrices.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.

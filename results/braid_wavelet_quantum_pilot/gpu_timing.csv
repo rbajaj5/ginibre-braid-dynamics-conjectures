@@ -1,0 +1,3 @@
+corpus,word_count,elapsed_seconds,words_per_second,peak_cuda_memory_allocated_bytes
+signed_exhaustive,65536.0,0.5545693000021856,118174.59062328498,157941760
+positive_exhaustive,65536.0,0.13006830000085756,503858.35749039473,157941760
