@@ -37,4 +37,6 @@ exact polynomial Burau arithmetic, not the proof itself.
 - Every checked coefficient positive: `true`
 - Minimum checked coefficient: `1`
 - Theorem status: `proved_exact`
-- Novelty status: `not_assessed_not_claimed`
+- Novelty status:
+  `apparently_unrecorded_specialization_pending_specialist_confirmation`
+- Novelty audit: `POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`

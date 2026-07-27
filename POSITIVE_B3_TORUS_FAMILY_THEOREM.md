@@ -68,6 +68,13 @@ This proves Conjecture 7.10 for the torus family only. It does not prove the
 full conjecture for arbitrary positive three-braid words.
 
 The argument is an elementary consequence of standard torus-knot and
-Chebyshev formulas. Its literature novelty has not been assessed, and the
-repository does not claim it as a new theorem.
+Chebyshev formulas. Alexander and Chebyshev formulas for `T(n,3)` were
+published before Conjecture 7.10; the contribution here is the short
+translation into the conjecture's `h` coordinates and a reproducible exact
+base case.
 
+**Novelty classification:**
+`standard_torus_formula_in_new_conjecture_coordinates`.
+
+The repository does not claim this as a substantively new knot-theory
+theorem. See `POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`.

@@ -102,6 +102,14 @@ This proves Conjecture 7.10 for the two-block family only. It does not prove
 the full conjecture for arbitrary positive three-braid words.
 
 The argument is elementary once the torus-knot Alexander formula and
-connected-sum factorization are supplied. Its literature novelty has not been
-assessed, and the repository does not claim it as a new theorem.
+connected-sum factorization are supplied. Morton's 1979 split-braid result and
+Murasugi's closed-three-braid classification make that topological
+decomposition classical. A targeted search did not find the displayed
+`h_(a,b)` formula in the coordinates of the 2025 conjecture.
 
+**Novelty classification:**
+`apparently_unrecorded_specialization_pending_specialist_confirmation`.
+
+This is not a claim of publication-level novelty. The exact boundary,
+sources, citation-graph check, and search limitations are recorded in
+`POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`.

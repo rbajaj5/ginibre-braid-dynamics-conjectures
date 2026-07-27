@@ -89,7 +89,9 @@ def render_report(rows: list[dict[str, object]], max_parameter: int) -> str:
             f"- Every checked coefficient positive: `{str(all_positive).lower()}`",
             f"- Minimum checked coefficient: `{minimum}`",
             "- Theorem status: `proved_exact`",
-            "- Novelty status: `not_assessed_not_claimed`",
+            "- Novelty status:",
+            "  `apparently_unrecorded_specialization_pending_specialist_confirmation`",
+            "- Novelty audit: `POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`",
             "",
         ]
     )
@@ -120,4 +122,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

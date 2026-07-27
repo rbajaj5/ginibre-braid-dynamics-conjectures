@@ -88,7 +88,8 @@ def render_report(rows: list[dict[str, object]], max_power: int) -> str:
             f"- Every checked coefficient positive: `{str(all(row['all_h_coefficients_positive'] for row in rows)).lower()}`",
             f"- Minimum checked coefficient: `{min(int(row['minimum_h_coefficient']) for row in rows)}`",
             "- Theorem status: `proved_exact`",
-            "- Novelty status: `not_assessed_not_claimed`",
+            "- Novelty status: `standard_torus_formula_in_new_conjecture_coordinates`",
+            "- Novelty audit: `POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`",
             "",
         ]
     )
@@ -119,4 +120,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

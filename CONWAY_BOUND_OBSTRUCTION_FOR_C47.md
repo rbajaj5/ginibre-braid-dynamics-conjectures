@@ -86,3 +86,16 @@ The proof search should now focus on:
 
 The exact generated table is in
 `results/conway_bound_obstruction/CONWAY_BOUND_OBSTRUCTION_REPORT.md`.
+
+## Novelty Boundary
+
+The calculation is exact. Because C47 was published only recently, a targeted
+search did not find this particular trefoil-sum no-go observation. Its inputs
+are nevertheless elementary consequences of standard Conway
+multiplicativity and braid-index additivity.
+
+**Novelty classification:**
+`apparently_unrecorded_proof_strategy_observation`.
+
+This is useful evidence about how not to prove C47, not a claim of a new
+topological theorem. See `POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`.

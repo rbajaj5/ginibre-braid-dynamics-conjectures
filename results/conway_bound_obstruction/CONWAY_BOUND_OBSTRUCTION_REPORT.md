@@ -60,3 +60,11 @@ coefficient sequences realizable by positive B3 knot closures. The
 existing positive-Burau definiteness theorem is a more promising
 source of such constraints than positivity of the Conway polynomial
 alone.
+
+## Novelty Boundary
+
+- Novelty status:
+  `apparently_unrecorded_proof_strategy_observation`
+- Interpretation: exact no-go result for one proof strategy, not a
+  claim of a new topological theorem.
+- Novelty audit: `POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`

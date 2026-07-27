@@ -30,4 +30,5 @@ checks the formula against direct exact Burau arithmetic.
 - Every checked coefficient positive: `true`
 - Minimum checked coefficient: `1`
 - Theorem status: `proved_exact`
-- Novelty status: `not_assessed_not_claimed`
+- Novelty status: `standard_torus_formula_in_new_conjecture_coordinates`
+- Novelty audit: `POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`

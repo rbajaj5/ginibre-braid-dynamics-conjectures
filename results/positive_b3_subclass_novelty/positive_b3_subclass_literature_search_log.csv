@@ -1,0 +1,11 @@
+source,year,scope,relevance,exact_match_found,url
+Dunfield--Tiozzo,2025,Conjecture 7.10 source,"Defines h and conjectures strict coefficient positivity; no two-block or torus special-case proof found.",false,https://doi.org/10.1016/j.aim.2025.110254
+Morton,1979,split and composite closed braids,"Classical source for the connected-sum decomposition of split braids including sigma_1^p sigma_2^q.",false,https://doi.org/10.1017/S0305004100056267
+Murasugi,1974,classification of closed 3-braids,"Classical product-link and Alexander-polynomial framework; complete searchable text was unavailable.",false,https://bookstore.ams.org/memo-1-151/
+Morton,1984,Alexander polynomials of closed 3-braids,"General closed-three-braid Alexander formulas and historical context.",false,https://doi.org/10.1017/S0305004100062186
+Gavrilik--Pavlyuk,2009,"T(2,n) Alexander and Chebyshev formulas","Establishes classical Chebyshev machinery used in T58.",false,https://arxiv.org/abs/0912.4674
+Gavrilik--Pavlyuk,2011,"T(n,3) Alexander and Chebyshev formulas","Makes T59's underlying torus-family calculation standard prior art.",false,https://doi.org/10.15407/ujpe56.7.680
+Stoimenow,2006,closed 3-braid structure and Alexander constraints,"Broader structural and coefficient restrictions for closed three-braids; no C7.10 transform.",false,https://arxiv.org/abs/math/0606435
+Lee--Vafaee,2019,Alexander constraints for closed 3-braid L-space knots,"Uses Burau/Jones formulas for three-braid Alexander coefficients; no C7.10 transform.",false,https://arxiv.org/abs/1911.01289
+Cohen et al.,2026,citing paper,"Cites Dunfield--Tiozzo for a signature central limit theorem; no C7.10 subclass result.",false,https://arxiv.org/abs/2604.21107
+Elzenaar--Gong--Martin--Schillewaert,2024,citing paper,"Compares Alexander-root plots with Farey-polynomial plots; no C7.10 subclass result.",false,https://arxiv.org/abs/2405.15970

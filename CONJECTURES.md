@@ -1616,12 +1616,15 @@ coefficient is strictly positive.
 
 **Proof status:** `proved_exact`.
 
-**Novelty status:** `not_assessed_not_claimed`.
+**Novelty status:**
+`apparently_unrecorded_specialization_pending_specialist_confirmation`.
 
 The proof uses the Chebyshev formula for the Alexander polynomial of a
 two-strand torus knot, connected-sum multiplicativity, and the positive
 Fibonacci-polynomial recurrence. See
-`POSITIVE_B3_TWO_BLOCK_THEOREM.md`.
+`POSITIVE_B3_TWO_BLOCK_THEOREM.md`. The classical ingredients, targeted
+search, citation graph, and conservative novelty boundary are documented in
+`POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`.
 
 ## T59. Positive-B3 Torus-Family Coefficient Positivity
 
@@ -1644,6 +1647,7 @@ strictly positive.
 
 **Proof status:** `proved_exact`.
 
-**Novelty status:** `not_assessed_not_claimed`.
+**Novelty status:** `standard_torus_formula_in_new_conjecture_coordinates`.
 
-See `POSITIVE_B3_TORUS_FAMILY_THEOREM.md`.
+See `POSITIVE_B3_TORUS_FAMILY_THEOREM.md` and
+`POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`.

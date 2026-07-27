@@ -140,6 +140,10 @@ promoted to asymptotic theorems.
 - [POSITIVE_B3_TORUS_FAMILY_THEOREM.md](POSITIVE_B3_TORUS_FAMILY_THEOREM.md):
   exact Lucas-polynomial proof for every knot in the positive
   `(sigma_1 sigma_2)^n` torus family.
+- [POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md](POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md):
+  source, citation-graph, formula-equivalence, and independent-algebra audit
+  separating exact correctness from literature novelty for T58, T59, and the
+  Conway-bound obstruction.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -205,6 +209,10 @@ promoted to asymptotic theorems.
 - [results/positive_b3_torus_family/POSITIVE_B3_TORUS_FAMILY_THEOREM_CHECK.md](results/positive_b3_torus_family/POSITIVE_B3_TORUS_FAMILY_THEOREM_CHECK.md):
   exact regression table for the positive B3 torus-family determinant and
   Lucas formulas.
+- [results/positive_b3_subclass_novelty/positive_b3_subclass_novelty_classifications.csv](results/positive_b3_subclass_novelty/positive_b3_subclass_novelty_classifications.csv):
+  machine-readable conservative novelty labels.
+- [results/positive_b3_subclass_novelty/positive_b3_subclass_literature_search_log.csv](results/positive_b3_subclass_novelty/positive_b3_subclass_literature_search_log.csv):
+  primary-source and citation-follow-up search record.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
