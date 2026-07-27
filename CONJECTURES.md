@@ -1846,3 +1846,52 @@ direction is in `ARNOLD_GEOMETRIC_READING_OF_PARDON.md`.
 The topology-preserving GPU pilot and adaptive-resolution continuation are
 in `C50_GPU_AMBIENT_ISOTOPY_PILOT.md` and
 `C50_GPU_ADAPTIVE_RESOLUTION_STUDY.md`.
+
+## T64. Clearance-Certified Pair-Winding Stability
+
+Let `z,z_tilde:[0,T]->C\{0}` be continuous relative paths, and set
+
+```text
+rho   = inf_t |z(t)|,
+delta = sup_t |z_tilde(t)-z(t)|.
+```
+
+If `delta<rho`, the straight-line homotopy avoids the origin.  Closed
+relative paths therefore have equal integer winding.  For open paths with
+compatible continuous argument lifts,
+
+```text
+|Delta arg(z_tilde)-Delta arg(z)|/(2pi)
+    <= asin(delta/rho)/pi.
+```
+
+**Proof status:** `proved_exact_elementary`.
+
+**Novelty status:** `standard_homotopy_fact_formulated_as_multiscale_gate`.
+
+The result supplies an exact certificate for comparing braid or winding
+proxies across numerical scales.  It does not establish convergence of a
+discrete visualization to an imaginary-geometry flow line.
+
+## C51. Continuum-Calibrated Winding Observable
+
+Can one start from a discrete GFF interface or local-set construction with a
+proved SLE/imaginary-geometry scaling limit and prove convergence of a
+declared pairwise winding or braid-shadow observable on a
+clearance-separated subset of curve space?
+
+**Provenance:** `repository_research_question_from_imaginary_geometry_boundary`.
+
+**Status:** `research_question_novelty_uncertain`.
+
+**Evidence:** T64 identifies a sufficient continuity domain for winding.  A
+bounded CUDA audit of mollified periodic-GFF ODE trajectories found stable
+aggregate winding but only `14/192` exact adjacent-scale clearance
+certificates.  The ODE trajectories are negative controls, not
+Miller--Sheffield flow lines.
+
+**Falsifier:** the proposed observable is not tight under a calibrated
+discrete-to-SLE refinement, or all nontrivial winding mass is forced into
+vanishing-clearance configurations outside any uniform continuity gate.
+
+See `IMAGINARY_GEOMETRY_MULTISCALE_BRAID_FRAMEWORK.md`.

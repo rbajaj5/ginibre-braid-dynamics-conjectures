@@ -171,6 +171,10 @@ promoted to asymptotic theorems.
   compactly supported D4 braid descriptors, a cycle-spun
   wavelet-Ginzburg-Landau control energy, and Fibonacci-anyon compilation
   gates with an explicit non-invariance fixture.
+- [IMAGINARY_GEOMETRY_MULTISCALE_BRAID_FRAMEWORK.md](IMAGINARY_GEOMETRY_MULTISCALE_BRAID_FRAMEWORK.md):
+  the discrete/continuum boundary for GFF flow visualizations, an exact
+  clearance certificate for multiscale pair winding, and a CUDA refinement
+  audit that never promotes mollified ODE paths to SLE.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -258,11 +262,17 @@ promoted to asymptotic theorems.
 - [results/braid_wavelet_quantum_pilot/DAUBECHIES_BERTOZZI_BRAID_PILOT_REPORT.md](results/braid_wavelet_quantum_pilot/DAUBECHIES_BERTOZZI_BRAID_PILOT_REPORT.md):
   exhaustive CUDA wavelet census and fixed-length Fibonacci-anyon gate
   compilation probe.
+- [results/imaginary_geometry_multiscale_audit/IMAGINARY_GEOMETRY_MULTISCALE_AUDIT.md](results/imaginary_geometry_multiscale_audit/IMAGINARY_GEOMETRY_MULTISCALE_AUDIT.md):
+  nested-cutoff CUDA audit of mollified periodic-GFF ODE trajectories,
+  including exact clearance certificates and explicit non-SLE labels.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
 - `src/braid_wavelets.py`: exact periodic D4 transforms, cycle-spun braid
   descriptors, wavelet multiwell energies, and Fibonacci B3 matrices.
+- `src/imaginary_geometry_multiscale.py`: shared-realization spectral GFF
+  proxies, batched mollified-flow integration, pair winding, and exact
+  adjacent-scale clearance certificates.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
