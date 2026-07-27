@@ -144,6 +144,10 @@ promoted to asymptotic theorems.
   source, citation-graph, formula-equivalence, and independent-algebra audit
   separating exact correctness from literature novelty for T58, T59, and the
   Conway-bound obstruction.
+- [PARDON_LEE_TROPICAL_COMPLEXITY.md](PARDON_LEE_TROPICAL_COMPLEXITY.md):
+  exact Lee/Alexander profiles for the proved positive-B3 families, the
+  canonical cable Newton/Minkowski formula, Pardon's distortion boundary, and
+  a topology-cell sequential-convexification roadmap.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -213,6 +217,9 @@ promoted to asymptotic theorems.
   machine-readable conservative novelty labels.
 - [results/positive_b3_subclass_novelty/positive_b3_subclass_literature_search_log.csv](results/positive_b3_subclass_novelty/positive_b3_subclass_literature_search_log.csv):
   primary-source and citation-follow-up search record.
+- [results/pardon_tropical_complexity/PARDON_TROPICAL_COMPLEXITY_REPORT.md](results/pardon_tropical_complexity/PARDON_TROPICAL_COMPLEXITY_REPORT.md):
+  exact bounded regression tables for the T60 positive-B3 profile and T61
+  canonical cable Newton identity.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -247,6 +254,7 @@ python scripts/check_overlap_angular_clock_claims.py
 python scripts/check_discriminant_angular_clock_claims.py
 python scripts/check_ising_boltzmann_claims.py
 python scripts/check_twist_projection_fingerprints.py
+python scripts/check_pardon_tropical_profiles.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,

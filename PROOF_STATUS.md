@@ -62,6 +62,8 @@
 | T57 | A capped discriminant clock bounds angular excursions and the braid tail on a closed-loop event | `proved_exact_from_standard_results` | Classical discriminant abelianization plus continuous-martingale maximal inequality |
 | T58 | Positive two-block B3 knot closures satisfy Dunfield--Tiozzo coefficient positivity | `proved_exact` | Classical connected-sum/Chebyshev inputs; exact `h` formula apparently unrecorded, pending specialist confirmation |
 | T59 | Positive torus words `(sigma_1 sigma_2)^n` satisfy Dunfield--Tiozzo coefficient positivity when their closures are knots | `proved_exact` | Standard torus/Chebyshev formula rewritten in the conjecture's coordinates |
+| T60 | The proved positive-B3 families satisfy `span Delta = s = word_length-2` | `proved_exact_from_standard_results` | Torus-knot formulas, connected-sum multiplicativity/additivity, and Pardon's Lee filtration |
+| T61 | Canonical cable Alexander Newton intervals obey dilation plus Minkowski addition | `proved_exact_from_standard_results` | Standard satellite Alexander formula and noncancellation of extreme coefficients |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -115,6 +117,9 @@
 | C45 | Non-tree encounter molecules have negligible twisted weight | `open` | No Ginibre recollision or cutting estimate exists |
 | C46 | Ising pair-winding characters close under the limiting kinetic equation | `open` | Depends on C44-C45 and loss of encounter-history memory |
 | C47 | Dunfield--Tiozzo positive-B3 transformed coefficients are all positive | `open_with_bounded_exact_no_counterexample` | Published Conjecture 7.10; exact exhaustive check through word length 20 found no counterexample |
+| C48 | `delta(T(2,q))` diverges through odd `q` | `published_open_question` | Pardon (2011); Studer's sublinear upper construction does not settle divergence |
+| C49 | Polygonal and rectifiable knot distortion infima agree | `published_open_question` | Pardon (2011) |
+| C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `candidate_open_extension_pending_specialist_confirmation` | Linear T60 algebraic/Lee growth but no growing Pardon lower bound |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

@@ -1651,3 +1651,97 @@ strictly positive.
 
 See `POSITIVE_B3_TORUS_FAMILY_THEOREM.md` and
 `POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md`.
+
+## Geometric and Tropical Complexity
+
+## T60. Positive-B3 Lee-Alexander Profile
+
+For the two knot families in T58 and T59, the Alexander span, Rasmussen
+invariant, and displayed positive braid length satisfy
+
+```text
+span Delta = s = word_length - 2.
+```
+
+For T58 the common value is `2(a+b)`. For T59 it is `2(n-1)`.
+Pardon's Lee filtration for each knot is supported in levels `s-1` and
+`s+1`.
+
+For the T59 family, Pardon's published torus-parameter lower bound is
+`min(3,n)/160`, which is constant at `3/160` for `n>=3`. Thus that bound
+does not detect the linear Alexander/Lee growth. This does not assert that
+the actual distortion is bounded.
+
+**Proof status:** `proved_exact_from_standard_results`.
+
+**Novelty status:** `standard_results_combined_as_complexity_profile`.
+
+## T61. Canonical Cable Newton Profile
+
+For the canonical `(p,q)` cable of a nontrivial knot `K`, with `p` the
+winding or longitudinal coefficient and `gcd(p,q)=1`,
+
+```text
+Newt(Delta_(K_(p,q)))
+  = Newt(Delta_(T(p,q))) + p Newt(Delta_K),
+
+span Delta_(K_(p,q))
+  = (p-1)(q-1) + p span Delta_K.
+```
+
+Here `+` denotes Minkowski addition of intervals. Pardon's independent
+geometric theorem gives
+
+```text
+distortion(K_(p,q)) >= p/160.
+```
+
+**Proof status:** `proved_exact_from_standard_results`.
+
+**Novelty status:** `standard_theorem_repackaged_as_newton_profile`.
+
+## C48. Fixed-Index Torus Distortion
+
+Does `distortion(T(2,q))` tend to infinity through odd `q`?
+
+**Provenance:** published question in Pardon (2011), not a repository
+conjecture.
+
+**Status:** `published_open_question`.
+
+Studer's later `O(q/log q)` upper construction rules out linear lower growth
+but does not settle divergence.
+
+## C49. Polygonal Approximation of Knot Distortion
+
+Is
+
+```text
+delta_PL(K) = delta(K)
+```
+
+for every tame knot `K`?
+
+**Provenance:** published question in Pardon (2011), not a repository
+conjecture.
+
+**Status:** `published_open_question`.
+
+This is the gate between increasingly fine polygonal convex-optimization
+models and the original rectifiable-curve invariant.
+
+## C50. Positive-B3 Fixed-Index Distortion Analogue
+
+Does `distortion(T(3,n))` tend to infinity through `gcd(3,n)=1`?
+
+**Status:** `candidate_open_extension_pending_specialist_confirmation`.
+
+**Evidence:** T60 gives linear Alexander-span and Rasmussen-`s` growth, but
+Pardon's torus lower bound remains constant.
+
+**Falsifier:** a uniformly bounded-distortion sequence of embeddings for
+`T(3,n)` along an unbounded coprime sequence.
+
+The proofs, literature boundary, Newton arithmetic, and local
+sequential-convexification formulation are in
+`PARDON_LEE_TROPICAL_COMPLEXITY.md`.

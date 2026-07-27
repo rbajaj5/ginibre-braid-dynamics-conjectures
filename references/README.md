@@ -35,6 +35,31 @@ repository-derived targets distinct.
   Braids IV: Composite Links and Split Links" (2004).
   https://arxiv.org/abs/math/0407403
 
+## Knot Distortion, Lee Homology, and Convex Optimization
+
+- John Pardon, "On the distortion of knots on embedded surfaces," *Annals of
+  Mathematics* 174 (2011), 637-646.
+  https://arxiv.org/abs/1010.1972
+- John Pardon, "The link concordance invariant from Lee homology," *Algebraic
+  & Geometric Topology* 12 (2012), 1081-1098.
+  https://www.math.stonybrook.edu/~jpardon/manuscripts/07_leeconcordance.pdf
+- Lukas Studer, "Note on the distortion of (2,q)-torus knots," *Archiv der
+  Mathematik* 108 (2017), 109-114.
+  https://doi.org/10.1007/s00013-016-0988-z
+- Jacob Rasmussen, "Khovanov homology and the slice genus," *Inventiones
+  Mathematicae* 182 (2010), 419-447.
+  https://arxiv.org/abs/math/0402131
+- Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, Cambridge
+  University Press (2004).
+  https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf
+
+Pardon's distortion bounds, Lee filtration, and random-polygon methods are
+distinct inputs. T60 uses the first two only as exact complexity coordinates.
+T61 uses the standard satellite Alexander formula and elementary Newton
+interval arithmetic. Boyd--Vandenberghe supplies the convex/KKT boundary:
+KKT conditions certify the convex local subproblems, not the global
+nonconvex knot-distortion problem.
+
 ## Ginibre Ensembles and Matrix Dynamics
 
 - Jean Ginibre, "Statistical ensembles of complex, quaternion, and real
