@@ -306,6 +306,13 @@ fixed-`p` divergence as likely and proves an `O(n/log n)` upper construction,
 so C50 is a literature specialization rather than an original repository
 conjecture. See `STANDARD_TORUS_B3_DISTORTION_BOUND.md`.
 
+T63 rewrites the linear part of T62 as an axis-action estimate and extends
+the restricted statement to every standard `T(p,q)` torus-of-revolution
+curve. This suggests an integral-geometric route: seek an optimized action
+or sweepout observable stable under arbitrary embeddings. It does not close
+the all-embeddings quantifier. See
+`ARNOLD_GEOMETRIC_READING_OF_PARDON.md`.
+
 ## Reproducible Checks
 
 Run:
@@ -313,8 +320,10 @@ Run:
 ```bash
 python scripts/check_pardon_tropical_profiles.py
 python scripts/check_standard_torus_b3_distortion.py
+python scripts/check_arnold_action_distortion.py
 python -m unittest tests.test_pardon_tropical_profiles -v
 python -m unittest tests.test_standard_torus_distortion -v
+python -m unittest tests.test_arnold_action_distortion -v
 ```
 
 The generated tables verify T60 over bounded parameter boxes and verify T61
@@ -327,6 +336,7 @@ above are symbolic.
 - T60: `proved_exact_from_standard_results`
 - T61: `standard_theorem_repackaged_as_newton_profile`
 - T62: `proved_exact_restricted_embedding_family`
+- T63: `proved_exact_restricted_embedding_family`
 - C48: `published_open_question`
 - C49: `published_open_question`
 - C50: `open_after_restricted_standard_embedding_progress`

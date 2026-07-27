@@ -1731,6 +1731,48 @@ This is not a lower bound on the knot invariant, whose definition takes an
 infimum over all embeddings. See
 `STANDARD_TORUS_B3_DISTORTION_BOUND.md`.
 
+## T63. Axis-Action Distortion Bound
+
+For a rectifiable closed curve `gamma` disjoint from the `z` axis, define
+
+```text
+A_z(gamma)
+  = integral_gamma rho dtheta
+  = integral_gamma (-y dx+x dy)/sqrt(x^2+y^2).
+```
+
+If `D=diameter(gamma)`, then
+
+```text
+distortion(gamma) >= |A_z(gamma)|/(2D).
+```
+
+For every standard two-radius torus-of-revolution curve
+
+```text
+gamma_(p,q)(t)=((R+r cos(pt))cos(qt),
+                (R+r cos(pt))sin(qt),
+                r sin(pt)),
+```
+
+with `R>r>0` and coprime nonzero `p,q`, the action is `2pi qR` and the
+diameter is at most `2(R+r)`. Therefore
+
+```text
+distortion(gamma_(p,q))
+  >= pi |q| R/(2(R+r))
+  >  pi |q|/4.
+```
+
+**Proof status:** `proved_exact_restricted_embedding_family`.
+
+**Novelty status:** `standard_linear_order_known_action_formulation_unreviewed`.
+
+The action depends on the selected axis and radial geometry; it is not an
+isotopy invariant. The result therefore does not lower-bound the infimal
+distortion of `T(p,q)`. See
+`ARNOLD_GEOMETRIC_READING_OF_PARDON.md`.
+
 ## C48. Fixed-Index Torus Distortion
 
 Does `distortion(T(2,q))` tend to infinity through odd `q`?
@@ -1781,8 +1823,9 @@ for sufficiently large coprime `q`.
 **Evidence:** T60 gives linear Alexander-span and Rasmussen-`s` growth.
 T62 proves that every embedding in the displayed two-radius
 torus-of-revolution family has distortion at least `pi n/4`, uniformly
-over its aspect ratio. Pardon's all-embeddings torus lower bound remains
-constant in this fixed-index regime.
+over its aspect ratio. T63 identifies this term as an axis-action bound and
+extends the restricted statement to standard `T(p,q)` curves. Pardon's
+all-embeddings torus lower bound remains constant in this fixed-index regime.
 
 **Falsifier:** a uniformly bounded-distortion sequence of embeddings for
 `T(3,n)` along an unbounded coprime sequence.
@@ -1790,4 +1833,5 @@ constant in this fixed-index regime.
 The proofs, literature boundary, Newton arithmetic, and local
 sequential-convexification formulation are in
 `PARDON_LEE_TROPICAL_COMPLEXITY.md` and
-`STANDARD_TORUS_B3_DISTORTION_BOUND.md`.
+`STANDARD_TORUS_B3_DISTORTION_BOUND.md`. The action/sweepout research
+direction is in `ARNOLD_GEOMETRIC_READING_OF_PARDON.md`.

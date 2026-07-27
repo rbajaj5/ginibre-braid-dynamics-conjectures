@@ -65,6 +65,7 @@
 | T60 | The proved positive-B3 families satisfy `span Delta = s = word_length-2` | `proved_exact_from_standard_results` | Torus-knot formulas, connected-sum multiplicativity/additivity, and Pardon's Lee filtration |
 | T61 | Canonical cable Alexander Newton intervals obey dilation plus Minkowski addition | `proved_exact_from_standard_results` | Standard satellite Alexander formula and noncancellation of extreme coefficients |
 | T62 | Every displayed torus-of-revolution embedding of `T(3,n)` has distortion at least `pi n/4` | `proved_exact_restricted_embedding_family` | Total length, an arclength-antipodal pair, and the containing-ball diameter |
+| T63 | Axis action divided by twice the diameter bounds distortion; every standard torus-of-revolution `T(p,q)` has distortion greater than `pi abs(q)/4` | `proved_exact_restricted_embedding_family` | Unit-comass angular one-form, exact period integral, and arclength antipodes |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -134,5 +135,7 @@ algebra behind T54-T55, and the normalization fixtures behind T56-T57. They
 do not replace Yor's theorem, Girsanov integrability hypotheses, the
 published eigenvalue-overlap covariance, or a proof of C42-C46. The T62
 checker evaluates its closed-form bounds but does not replace the symbolic
-shortest-arc proof or extend it to arbitrary embeddings. They do not
+shortest-arc proof or extend it to arbitrary embeddings. The T63 checker
+evaluates the action and diameter formulas but does not make the axis action
+isotopy invariant. They do not
 prove a new Ginibre asymptotic theorem or establish literature novelty.

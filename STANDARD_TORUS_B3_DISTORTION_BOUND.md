@@ -80,6 +80,11 @@ This proves the linear theorem. The next two witness pairs provide an
 independent bound that is sometimes stronger for the smallest admissible
 `n`.
 
+The same length estimate can be written as the period of the unit-comass
+angular one-form `rho dtheta`. That action formulation extends verbatim to
+every standard `T(p,q)` torus-of-revolution curve and is recorded as T63 in
+`ARNOLD_GEOMETRIC_READING_OF_PARDON.md`.
+
 ### Major-angle sectors
 
 Partition the parameter circle into the `n` intervals
@@ -255,7 +260,9 @@ Run:
 
 ```bash
 python scripts/check_standard_torus_b3_distortion.py
+python scripts/check_arnold_action_distortion.py
 python -m unittest tests.test_standard_torus_distortion -v
+python -m unittest tests.test_arnold_action_distortion -v
 ```
 
 The generated table evaluates the closed-form identities over a bounded

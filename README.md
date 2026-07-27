@@ -158,6 +158,9 @@ promoted to asymptotic theorems.
 - [C50_STANDARD_TORUS_NOVELTY_AUDIT.md](C50_STANDARD_TORUS_NOVELTY_AUDIT.md):
   source-by-source separation of Hill's fixed-`p` expectation, Pardon's known
   standard-embedding order, and T62's explicit radii-uniform formulas.
+- [ARNOLD_GEOMETRIC_READING_OF_PARDON.md](ARNOLD_GEOMETRIC_READING_OF_PARDON.md):
+  action/sweepout reinterpretation of Pardon's integral geometry, including
+  T63's exact axis-action bound and standard `T(p,q)` corollary.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -233,6 +236,9 @@ promoted to asymptotic theorems.
 - [results/standard_torus_b3_distortion/STANDARD_TORUS_B3_DISTORTION_CHECK.md](results/standard_torus_b3_distortion/STANDARD_TORUS_B3_DISTORTION_CHECK.md):
   closed-form regression table for the restricted T62 standard-embedding
   bound.
+- [results/arnold_action_distortion/ARNOLD_ACTION_DISTORTION_CHECK.md](results/arnold_action_distortion/ARNOLD_ACTION_DISTORTION_CHECK.md):
+  110-row regression table for T63's action, diameter, and uniform
+  standard-torus formulas.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.

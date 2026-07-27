@@ -11,6 +11,7 @@ Two different novelty questions must be separated.
 | Standard-embedding linear distortion order | `known` |
 | T62's radii-uniform constant `pi/4` | `elementary_repository_derivation` |
 | T62's auxiliary two-witness inequality | `apparently_unrecorded_in_targeted_search` |
+| T63's axis-action formulation and standard `T(p,q)` extension | `repository_derivation_novelty_unreviewed` |
 | T62 as a theorem about the knot invariant `delta(T(3,n))` | `false_scope_expansion_not_claimed` |
 
 The explicit radii-uniform T62 formulas are new results in this repository.
@@ -120,3 +121,6 @@ open_after_restricted_standard_embedding_progress.
 
 Before presenting T62 externally as novel, obtain a specialist literature
 check focused on standard torus embeddings and geometric-knot distortion.
+The same requirement applies to T63's axis-action packaging. It clarifies
+the geometry and generalizes the displayed formula, but Pardon's text
+already records the linear order of standard `T(p,q)` embeddings.

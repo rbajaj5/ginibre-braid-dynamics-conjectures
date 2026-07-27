@@ -43,6 +43,21 @@ Pardon's expository slides already record linear order for standard
 embeddings. The explicit radii-uniform constant is a repository derivation,
 not an established literature-novelty claim.
 
+T63 now repackages the length term as the period of the unit-comass angular
+one-form `rho dtheta` and extends it to every standard `T(p,q)` curve:
+
+```text
+distortion(gamma_(p,q))
+  >= pi |q| R/(2(R+r))
+  >  pi |q|/4.
+```
+
+This changes the preferred method, not the ranking. The next lower-bound
+question is whether an optimized axis action or a Pardon-style sweepout
+observable can survive arbitrary ambient isotopy. That is an Arnold-style
+integral-geometric and variational problem; complement decomposition is not
+the current bottleneck.
+
 ## Why C50 Enters At Rank 4
 
 C50 asks whether
