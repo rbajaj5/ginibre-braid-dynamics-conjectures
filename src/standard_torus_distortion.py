@@ -49,12 +49,23 @@ def inner_equator_bound(
 def combined_standard_embedding_bound(
     n: int, major_radius: float, minor_radius: float
 ) -> float:
-    """Return the stronger of the two explicit witness-pair bounds."""
+    """Return the strongest of the explicit geometric lower bounds."""
 
     return max(
+        length_diameter_bound(n, major_radius, minor_radius),
         longitudinal_sector_bound(n, major_radius, minor_radius),
         inner_equator_bound(n, major_radius, minor_radius),
     )
+
+
+def length_diameter_bound(
+    n: int, major_radius: float, minor_radius: float
+) -> float:
+    """Lower bound from total length and an arclength-antipodal pair."""
+
+    _validate_n(n)
+    _validate_radii(major_radius, minor_radius)
+    return pi * n * major_radius / (2 * (major_radius + minor_radius))
 
 
 def balanced_aspect_ratio(n: int) -> float:
@@ -64,11 +75,24 @@ def balanced_aspect_ratio(n: int) -> float:
     return sqrt(2 * sin(3 * pi / n) / sqrt(3))
 
 
-def uniform_standard_embedding_bound(n: int) -> float:
-    """Uniform lower bound over every R>r>0 in the standard family."""
+def two_witness_uniform_bound(n: int) -> float:
+    """Uniform bound obtained from the sector and inner-equator witnesses."""
 
     _validate_n(n)
     return pi * sqrt(2 / (sqrt(3) * sin(3 * pi / n)))
+
+
+def linear_uniform_bound(n: int) -> float:
+    """Uniform linear consequence of R/(R+r)>1/2."""
+
+    _validate_n(n)
+    return pi * n / 4
+
+
+def uniform_standard_embedding_bound(n: int) -> float:
+    """Best declared uniform bound over every R>r>0."""
+
+    return max(linear_uniform_bound(n), two_witness_uniform_bound(n))
 
 
 def square_root_corollary_bound(n: int) -> float:

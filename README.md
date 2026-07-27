@@ -152,12 +152,12 @@ promoted to asymptotic theorems.
   canonical cable Newton/Minkowski formula, Pardon's distortion boundary, and
   a topology-cell sequential-convexification roadmap.
 - [STANDARD_TORUS_B3_DISTORTION_BOUND.md](STANDARD_TORUS_B3_DISTORTION_BOUND.md):
-  a two-witness proof that every displayed standard torus-of-revolution
-  embedding of `T(3,n)` has distortion `Omega(sqrt(n))`, with the
+  a radii-uniform proof that every displayed standard torus-of-revolution
+  embedding of `T(3,n)` has distortion at least `pi n/4`, with the
   arbitrary-embedding boundary kept explicit.
 - [C50_STANDARD_TORUS_NOVELTY_AUDIT.md](C50_STANDARD_TORUS_NOVELTY_AUDIT.md):
-  source-by-source separation of Hill's fixed-`p` expectation from T62's
-  apparently unrecorded restricted inequality.
+  source-by-source separation of Hill's fixed-`p` expectation, Pardon's known
+  standard-embedding order, and T62's explicit radii-uniform formulas.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.

@@ -1715,17 +1715,17 @@ satisfies
 
 ```text
 distortion(gamma)
-  >= pi sqrt(2/(sqrt(3) sin(3pi/n)))
-  >= sqrt(2pi n/(3sqrt(3))).
+  >= pi n/4.
 ```
 
-The proof combines a shortest major-angle sector with a shortest arc between
-adjacent inner-equator points. Their lower bounds scale oppositely in
-`x=(R-r)/r`, so eliminating `x` gives the uniform square-root bound.
+The proof uses an arclength-antipodal pair, the lower bound
+`length(gamma)>=2pi nR`, and the diameter bound `diameter(gamma)<=2(R+r)`.
+Shortest major-angle and inner-equator arcs give an additional
+aspect-ratio-dependent estimate.
 
 **Proof status:** `proved_exact_restricted_embedding_family`.
 
-**Novelty status:** `literature_novelty_not_established`.
+**Novelty status:** `standard_linear_order_known_explicit_uniform_constant`.
 
 This is not a lower bound on the knot invariant, whose definition takes an
 infimum over all embeddings. See
@@ -1780,7 +1780,7 @@ for sufficiently large coprime `q`.
 
 **Evidence:** T60 gives linear Alexander-span and Rasmussen-`s` growth.
 T62 proves that every embedding in the displayed two-radius
-torus-of-revolution family has distortion at least `Omega(sqrt(n))`, uniformly
+torus-of-revolution family has distortion at least `pi n/4`, uniformly
 over its aspect ratio. Pardon's all-embeddings torus lower bound remains
 constant in this fixed-index regime.
 

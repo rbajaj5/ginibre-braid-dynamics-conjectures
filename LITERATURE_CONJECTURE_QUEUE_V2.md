@@ -26,7 +26,7 @@ the bounded exhaustive evidence.
 
 The top three remain LQ1-LQ3. C50 enters at rank 4 because it is
 native to the proved `T(3,n)` family. T62 now supplies a uniform
-`Omega(sqrt(n))` lower bound for the standard two-radius torus family, but
+linear lower bound for the standard two-radius torus family, but
 C50 still lacks a global lower-bound mechanism over arbitrary embeddings.
 C48-C49 enter at ranks 14-15. The full delta and the decision not to issue a
 ranking-change alert are in
@@ -91,7 +91,7 @@ ranking-change alert are in
   `span Delta = Rasmussen s = 2(n-1)`.
 - **Restricted progress:** T62 proves that every displayed
   torus-of-revolution embedding, for every aspect ratio, has distortion at
-  least `sqrt(2pi n/(3sqrt(3)))`.
+  least `pi n/4`.
 - **Remaining protocol:** seek a lower-bound mechanism stable under arbitrary
   ambient isotopy. Sequential convexification may construct upper bounds but
   cannot establish divergence.

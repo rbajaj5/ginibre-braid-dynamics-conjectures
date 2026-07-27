@@ -297,7 +297,7 @@ Does
 delta(T(3,n)) -> infinity
 ```
 
-through `gcd(3,n)=1`? T62 now proves an `Omega(sqrt(n))` lower bound uniformly
+through `gcd(3,n)=1`? T62 now proves a `pi n/4` lower bound uniformly
 over every aspect ratio in the standard two-radius torus-of-revolution
 family. This is genuine restricted progress, but it does not control the
 infimum over arbitrary embeddings. The targeted search did not find a
@@ -330,4 +330,5 @@ above are symbolic.
 - C48: `published_open_question`
 - C49: `published_open_question`
 - C50: `open_after_restricted_standard_embedding_progress`
-- T62 literature novelty: not established
+- T62 linear order: known for standard embeddings; explicit uniform constant
+  is a repository derivation

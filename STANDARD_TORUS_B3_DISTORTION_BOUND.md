@@ -25,12 +25,11 @@ Every displayed embedding satisfies
 
 ```text
 distortion(gamma)
-  >= pi sqrt(2/(sqrt(3) sin(3pi/n)))
-  >= sqrt(2pi n/(3sqrt(3))).
+  >= pi n/4.
 ```
 
 In particular, the distortion of this entire torus-of-revolution family
-tends to infinity at least as `sqrt(n)`, uniformly over `R/r`.
+tends to infinity linearly, uniformly over `R/r`.
 
 ## Proof
 
@@ -46,6 +45,40 @@ Set
 ```text
 x=(R-r)/r > 0.
 ```
+
+### Arclength antipodes and diameter
+
+Because `R+r cos(3t)>0`,
+
+```text
+|gamma'(t)| >= n(R+r cos(3t)).
+```
+
+If `L` is the total length, integration gives
+
+```text
+L >= 2pi nR.
+```
+
+Choose two points that are separated by `L/2` in arclength. Their intrinsic
+distance is `L/2`. The curve lies in the closed ball of radius `R+r`, because
+
+```text
+|gamma(t)|^2 = R^2+2Rr cos(3t)+r^2 <= (R+r)^2.
+```
+
+Their Euclidean distance is therefore at most `2(R+r)`, and
+
+```text
+distortion(gamma)
+  >= L/(4(R+r))
+  >= pi nR/(2(R+r))
+  > pi n/4.
+```
+
+This proves the linear theorem. The next two witness pairs provide an
+independent bound that is sometimes stronger for the smallest admissible
+`n`.
 
 ### Major-angle sectors
 
@@ -135,22 +168,34 @@ sin(3pi/n) <= 3pi/n
 
 proves the square-root corollary.
 
+Combining all three bounds gives the more detailed estimate
+
+```text
+distortion(gamma) >= max(
+  pi nR/(2(R+r)),
+  pi x/sin(3pi/n),
+  2pi/(sqrt(3)x)
+).
+```
+
 ## What This Does To C50
 
-T62 rules out bounded distortion inside the complete two-parameter
-torus-of-revolution family above. It also identifies the competing geometric
-mechanisms:
+T62 rules out sublinear distortion inside the complete two-parameter
+torus-of-revolution family above. The main obstruction is global: total
+length grows at least linearly while the curve remains inside a ball whose
+diameter is controlled by the torus radii. The auxiliary witnesses identify
+two additional competing mechanisms:
 
 - a thick inner radius makes the repeated major-angle sectors expensive;
 - a thin inner radius makes the three inner-equator bottlenecks expensive.
 
-The balance occurs at
+The auxiliary balance occurs at
 
 ```text
 x=sqrt(2 sin(3pi/n)/sqrt(3)).
 ```
 
-This does not control embeddings that leave the standard torus, which is the
+This still does not control embeddings that leave the standard torus, which is the
 essential quantifier in C50. A hypothetical bounded-distortion sequence for
 `T(3,n)` would now have to use genuinely nonstandard geometry rather than
 only retuning `R/r`.
@@ -178,14 +223,19 @@ distortion problem still describes the fixed-index `T(2,q)` divergence
 question as open and explains why standard algebraic knot invariants do not
 supply distortion lower bounds.
 
-The targeted search found no source stating the exact two-witness,
-uniform-in-`R/r` inequality above. In particular, Hill's logarithmic-spiral
-construction leaves the torus-of-revolution family. Absence from this search
-is not a proof of literature novelty. The correct label is:
+Pardon's expository slides already state that a standard embedding of
+`T(p,q)` has distortion comparable to `max(p,q)`. The length-diameter proof
+above is therefore best treated as an explicit, radii-uniform elementary
+version of a known standard-embedding estimate, not as a new literature
+theorem. The targeted search found no source stating the exact auxiliary
+two-witness inequality. In particular, Hill's logarithmic-spiral construction
+leaves the torus-of-revolution family. Absence from this search is not a proof
+of literature novelty. The correct label is:
 
 ```text
 proved_restricted_repository_result;
-literature_novelty_not_established
+standard_linear_order_known;
+auxiliary_formula_novelty_not_established
 ```
 
 Primary sources:

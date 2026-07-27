@@ -15,11 +15,18 @@ argument in `STANDARD_TORUS_B3_DISTORTION_BOUND.md` proves
 
 ```text
 distortion(gamma)
+  >= pi n/4.
+```
+
+The length-diameter proof is uniform over the aspect ratio
+`R/r`. The earlier sector/inner-equator argument independently
+gives
+
+```text
+distortion(gamma)
   >= pi sqrt(2/(sqrt(3) sin(3pi/n)))
   >= sqrt(2pi n/(3sqrt(3))).
 ```
-
-The first bound is uniform over the aspect ratio `R/r`.
 Hill's separate nonstandard construction gives
 `delta(T(3,n)) < 7n/log(n)` for sufficiently large coprime
 `n`; this checker records the expression but does not infer the
@@ -29,7 +36,9 @@ unspecified threshold.
 
 - Knot parameters checked: `4 <= n <= 120`, `gcd(3,n)=1`
 - Rows: `78`
-- Closed-form balancing identities passed: `true`
+- Closed-form two-witness evaluations passed: `true`
+- Combined evaluations passed: `true`
+- Linear corollaries passed: `true`
 - Square-root corollaries passed: `true`
 
 ## Scope Boundary

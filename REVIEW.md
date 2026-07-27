@@ -131,11 +131,11 @@ privately supplied email address. The address is intentionally not stored here.
     or explicitly posed in literature not found by the targeted search.
 65. Keep KKT claims limited to convex local subproblems; no local optimizer
     certifies global minimal distortion or knot equivalence.
-66. Check T62's two intrinsic-distance choices: the shortest of the `n`
-    major-angle sectors and the shortest of the three inner-equator arcs.
-67. Check the exact endpoint chords and the elimination of
-    `x=(R-r)/r`; confirm that the result is stated only for the displayed
-    torus-of-revolution family.
+66. Check T62's length integral, arclength-antipodal pair, and containing-ball
+    diameter, including the factor `pi n/4`.
+67. Check the auxiliary intrinsic-distance choices, endpoint chords, and
+    elimination of `x=(R-r)/r`; confirm that every result is stated only for
+    the displayed torus-of-revolution family.
 68. Search independently for the exact uniform-in-aspect-ratio T62 inequality
     before assigning any literature-novelty label stronger than
     `not_established`.

@@ -64,7 +64,7 @@
 | T59 | Positive torus words `(sigma_1 sigma_2)^n` satisfy Dunfield--Tiozzo coefficient positivity when their closures are knots | `proved_exact` | Standard torus/Chebyshev formula rewritten in the conjecture's coordinates |
 | T60 | The proved positive-B3 families satisfy `span Delta = s = word_length-2` | `proved_exact_from_standard_results` | Torus-knot formulas, connected-sum multiplicativity/additivity, and Pardon's Lee filtration |
 | T61 | Canonical cable Alexander Newton intervals obey dilation plus Minkowski addition | `proved_exact_from_standard_results` | Standard satellite Alexander formula and noncancellation of extreme coefficients |
-| T62 | Every displayed torus-of-revolution embedding of `T(3,n)` has distortion at least `pi sqrt(2/(sqrt(3)sin(3pi/n)))` | `proved_exact_restricted_embedding_family` | Two explicit shortest-arc witness pairs and elimination of the aspect ratio |
+| T62 | Every displayed torus-of-revolution embedding of `T(3,n)` has distortion at least `pi n/4` | `proved_exact_restricted_embedding_family` | Total length, an arclength-antipodal pair, and the containing-ball diameter |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -120,7 +120,7 @@
 | C47 | Dunfield--Tiozzo positive-B3 transformed coefficients are all positive | `open_with_bounded_exact_no_counterexample` | Published Conjecture 7.10; exact exhaustive check through word length 20 found no counterexample |
 | C48 | `delta(T(2,q))` diverges through odd `q` | `published_open_question` | Pardon (2011); Studer's sublinear upper construction does not settle divergence |
 | C49 | Polygonal and rectifiable knot distortion infima agree | `published_open_question` | Pardon (2011) |
-| C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `open_after_restricted_standard_embedding_progress` | Hill's fixed-`p` expectation and `O(n/log n)` upper construction; T62 proves `Omega(sqrt(n))` only inside the standard two-radius family |
+| C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `open_after_restricted_standard_embedding_progress` | Hill's fixed-`p` expectation and `O(n/log n)` upper construction; T62 proves linear growth only inside the standard two-radius family |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

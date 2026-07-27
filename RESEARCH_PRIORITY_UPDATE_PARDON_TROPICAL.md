@@ -34,13 +34,14 @@ claim.
 T62 is a new restricted result in the repository:
 
 - every displayed torus-of-revolution embedding of `T(3,n)`, uniformly over
-  its two radii, has distortion at least `Omega(sqrt(n))`;
-- the proof uses two explicit shortest-arc witness pairs with opposite
-  aspect-ratio scaling; and
+  its two radii, has distortion at least `pi n/4`;
+- the proof uses total length, an arclength-antipodal pair, and a containing
+  ball, with two shortest-arc witnesses retained as secondary bounds; and
 - it does not prove the all-embeddings statement C50.
 
-The targeted search did not locate this exact uniform aspect-ratio inequality,
-but literature novelty is not established.
+Pardon's expository slides already record linear order for standard
+embeddings. The explicit radii-uniform constant is a repository derivation,
+not an established literature-novelty claim.
 
 ## Why C50 Enters At Rank 4
 

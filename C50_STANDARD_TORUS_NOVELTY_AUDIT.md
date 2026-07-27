@@ -8,11 +8,14 @@ Two different novelty questions must be separated.
 | --- | --- |
 | Fixed-`p` torus-knot distortion should diverge | `explicit_literature_expectation` |
 | C50, the `p=3` specialization | `not_novel_as_a_question` |
-| T62's exact two-witness inequality, uniform over `R/r` | `apparently_unrecorded_in_targeted_search` |
+| Standard-embedding linear distortion order | `known` |
+| T62's radii-uniform constant `pi/4` | `elementary_repository_derivation` |
+| T62's auxiliary two-witness inequality | `apparently_unrecorded_in_targeted_search` |
 | T62 as a theorem about the knot invariant `delta(T(3,n))` | `false_scope_expansion_not_claimed` |
 
-The exact T62 formula is a new result in this repository. Its literature
-novelty is not established.
+The explicit radii-uniform T62 formulas are new results in this repository.
+Their literature novelty is not established, and the linear order of growth
+for standard embeddings was already stated by Pardon.
 
 ## Sources Checked
 
@@ -73,10 +76,11 @@ torus of revolution distortion torus knot
 fixed braid index knot distortion
 ```
 
-The search located standard parameterizations, Pardon's general bounds,
-Studer's construction, Hill's fixed-`p` extension, and Vasudevan's later
-survey and theorem. It did not locate T62's exact formula or its
-uniform-in-aspect-ratio two-witness proof.
+The search located standard parameterizations, Pardon's general bounds and
+standard-embedding order statement, Studer's construction, Hill's fixed-`p`
+extension, and Vasudevan's later survey and theorem. It did not locate T62's
+explicit `pi/4` constant uniform over all `R>r` or its auxiliary
+two-witness formula.
 
 This was not an exhaustive MathSciNet or zbMATH review. A specialist could
 recognize T62 as implicit in an existing standard-embedding estimate.
@@ -87,6 +91,12 @@ T62 proves
 
 ```text
 distortion(gamma_(R,r,n)) >= Omega(sqrt(n))
+```
+
+is superseded by the stronger repository bound
+
+```text
+distortion(gamma_(R,r,n)) >= pi n/4
 ```
 
 for every `R>r>0` in one explicit embedding family. C50 asks for
