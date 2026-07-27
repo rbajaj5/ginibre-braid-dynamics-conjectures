@@ -113,6 +113,43 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         writer.writerows(rows)
 
 
+def read_csv(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as handle:
+        return [dict(row) for row in csv.DictReader(handle)]
+
+
+def restore_csv_types(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Restore scalar CSV values needed by resumed reporting."""
+
+    restored: list[dict[str, Any]] = []
+    for row in rows:
+        typed: dict[str, Any] = {}
+        for key, value in row.items():
+            if key.endswith("_json"):
+                typed[key] = value
+                continue
+            if value == "True":
+                typed[key] = True
+                continue
+            if value == "False":
+                typed[key] = False
+                continue
+            try:
+                typed[key] = int(value)
+                continue
+            except ValueError:
+                pass
+            try:
+                typed[key] = float(value)
+                continue
+            except ValueError:
+                typed[key] = value
+        restored.append(typed)
+    return restored
+
+
 def mode_defaults(args: argparse.Namespace) -> dict[str, Any]:
     if args.smoke:
         return {
@@ -124,6 +161,17 @@ def mode_defaults(args: argparse.Namespace) -> dict[str, Any]:
             "layers": 2,
             "learning_rate": 0.035,
             "output_dir": ROOT / "results" / "c50_gpu_isotopy_smoke",
+        }
+    if args.extended_q:
+        return {
+            "mode": "extended_q",
+            "q_values": [16, 19, 25, 31, 37, 43, 49],
+            "restarts": 128,
+            "samples": 1024,
+            "iterations": 300,
+            "layers": 6,
+            "learning_rate": 0.02,
+            "output_dir": ROOT / "results" / "c50_gpu_isotopy_extended_q",
         }
     return {
         "mode": "pilot",
@@ -708,6 +756,7 @@ def parse_args() -> argparse.Namespace:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--smoke", action="store_true")
     mode.add_argument("--pilot", action="store_true")
+    mode.add_argument("--extended-q", action="store_true")
     parser.add_argument("--q", type=int, action="append")
     parser.add_argument("--restarts", type=int)
     parser.add_argument("--samples", type=int)
@@ -719,6 +768,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=20260727)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--resume", action="store_true")
     return parser.parse_args()
 
 
@@ -726,9 +776,16 @@ def main() -> None:
     args = parse_args()
     config = resolve_config(args)
     output_dir = Path(config["output_dir"])
-    if output_dir.exists() and any(output_dir.iterdir()) and not args.overwrite:
+    if args.overwrite and args.resume:
+        raise ValueError("--overwrite and --resume are mutually exclusive")
+    if (
+        output_dir.exists()
+        and any(output_dir.iterdir())
+        and not args.overwrite
+        and not args.resume
+    ):
         raise FileExistsError(
-            f"{output_dir} is nonempty; pass --overwrite to replace artifacts"
+            f"{output_dir} is nonempty; pass --overwrite or --resume"
         )
     output_dir.mkdir(parents=True, exist_ok=True)
     device, report = device_audit(output_dir)
@@ -740,9 +797,32 @@ def main() -> None:
     summaries: list[dict[str, Any]] = []
     timings: list[dict[str, Any]] = []
     progress_rows: list[dict[str, Any]] = []
+    if args.resume:
+        run_rows = restore_csv_types(
+            read_csv(output_dir / "c50_gpu_isotopy_runs.csv")
+        )
+        summaries = restore_csv_types(
+            read_csv(output_dir / "c50_gpu_isotopy_summary.csv")
+        )
+        timings = restore_csv_types(
+            read_csv(output_dir / "c50_gpu_isotopy_timing.csv")
+        )
+        progress_rows = restore_csv_types(
+            read_csv(output_dir / "c50_gpu_isotopy_progress.csv")
+        )
+    completed_q = {int(row["q"]) for row in summaries}
     print(f"configuration={json.dumps(config, default=str)}", flush=True)
+    if completed_q:
+        print(
+            f"resume completed_q={sorted(completed_q)} "
+            f"preserved_rows={len(run_rows)}",
+            flush=True,
+        )
 
     for q in config["q_values"]:
+        if int(q) in completed_q:
+            print(f"skip completed q={q}", flush=True)
+            continue
         torch.cuda.reset_peak_memory_stats(device)
         q_rows, summary, timing = optimize_one_q(
             q=int(q),

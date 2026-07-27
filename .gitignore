@@ -5,3 +5,6 @@ __pycache__/
 results/literature_diagram_automation/generated/
 results/literature_diagram_benchmark/generated/
 results/phase4_improved_reconstruction_smoke/
+results/c50_gpu_isotopy_*_smoke/
+results/c50_gpu_isotopy_*.stdout.log
+results/c50_gpu_isotopy_*.stderr.log

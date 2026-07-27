@@ -17,6 +17,7 @@ from src.c50_gpu_isotopy import (  # noqa: E402
     standard_torus_points,
     standard_torus_points_from_gap,
 )
+from gpu_c50_arnold_action_search import restore_csv_types  # noqa: E402
 
 
 class C50GpuIsotopyTests(unittest.TestCase):
@@ -100,6 +101,26 @@ class C50GpuIsotopyTests(unittest.TestCase):
             standard_torus_points(
                 3, 6, 2, 1, 128, device=self.device, dtype=self.dtype
             )
+
+    def test_resume_csv_type_restoration_preserves_parameter_json(self) -> None:
+        rows = restore_csv_types(
+            [
+                {
+                    "q": "19",
+                    "best_sampled_distortion": "42.5",
+                    "analytic_isotopy_family": "True",
+                    "mode": "extended_q",
+                    "shear_parameters_json": "[[0.1, -0.2]]",
+                }
+            ]
+        )
+        self.assertEqual(rows[0]["q"], 19)
+        self.assertEqual(rows[0]["best_sampled_distortion"], 42.5)
+        self.assertIs(rows[0]["analytic_isotopy_family"], True)
+        self.assertEqual(rows[0]["mode"], "extended_q")
+        self.assertEqual(
+            rows[0]["shear_parameters_json"], "[[0.1, -0.2]]"
+        )
 
 
 if __name__ == "__main__":

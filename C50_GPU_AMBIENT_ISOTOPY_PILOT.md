@@ -134,6 +134,10 @@ family would be more valuable than a larger blind GPU sweep. Certifying the
 continuous distortion of one such family would require bounding all
 point-pair ratios, not only sampled vertices.
 
+The subsequent bounded continuation is recorded in
+`C50_GPU_ADAPTIVE_RESOLUTION_STUDY.md`. It extends the search through `q=49`
+and supersedes any extrapolation of this four-point descriptive slope.
+
 ## Reproduction
 
 ```bash

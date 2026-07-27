@@ -164,6 +164,9 @@ promoted to asymptotic theorems.
 - [C50_GPU_AMBIENT_ISOTOPY_PILOT.md](C50_GPU_AMBIENT_ISOTOPY_PILOT.md):
   bounded CUDA search over explicit topology-preserving ambient shears,
   aspect-ratio controls, and four-times-denser winner reevaluation.
+- [C50_GPU_ADAPTIVE_RESOLUTION_STUDY.md](C50_GPU_ADAPTIVE_RESOLUTION_STUDY.md):
+  checkpointed CUDA continuation through `q=49`, with adaptive resolution
+  audits that separate stable upper candidates from grid artifacts.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -245,6 +248,9 @@ promoted to asymptotic theorems.
 - [results/c50_gpu_isotopy_pilot/C50_GPU_ISOTOPY_SEARCH_REPORT.md](results/c50_gpu_isotopy_pilot/C50_GPU_ISOTOPY_SEARCH_REPORT.md):
   CUDA pilot results for `T(3,q)` at `q=4,7,10,13`, with analytic isotopy
   control and 2048-point reevaluation.
+- [results/c50_gpu_resolution_study/c50_gpu_resolution_study.csv](results/c50_gpu_resolution_study/c50_gpu_resolution_study.csv):
+  adaptively selected machine-readable CUDA results through `q=49`, retaining
+  each candidate's optimization and validation resolution.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.

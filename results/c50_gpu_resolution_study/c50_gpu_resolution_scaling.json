@@ -1,0 +1,27 @@
+{
+  "q_values": [
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    25,
+    31,
+    37,
+    43,
+    49
+  ],
+  "selected_candidate_count": 11,
+  "total_optimized_candidates_across_source_runs": 1296,
+  "combined_standard_log_log_slope": 1.743138796388423,
+  "combined_candidate_log_log_slope": 1.6595434910654412,
+  "q_ge_16_standard_log_log_slope": 1.8154390834638008,
+  "q_ge_16_candidate_log_log_slope": 2.038076790075446,
+  "maximum_improvement_ratio": 1.7604104417733486,
+  "maximum_improvement_q": 25,
+  "resolution_sensitive_q": [
+    49
+  ],
+  "interpretation": "adaptive sampled upper-construction evidence; no certified continuous distortion and no proof or disproof of C50"
+}
