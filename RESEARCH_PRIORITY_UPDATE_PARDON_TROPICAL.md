@@ -58,6 +58,14 @@ observable can survive arbitrary ambient isotopy. That is an Arnold-style
 integral-geometric and variational problem; complement decomposition is not
 the current bottleneck.
 
+A bounded topology-preserving CUDA pilot now searches four values
+`q=4,7,10,13`. Learned ambient shears lower 2048-point sampled distortion
+relative to aspect-ratio-scanned standard controls, but the best sampled
+values still increase from `11.83` to `58.47`. The pilot therefore changes
+neither C50's open status nor its rank. Its useful output is a family of
+upper-construction candidates and direct evidence that fixed-axis action is
+not rigid under ambient isotopy.
+
 ## Why C50 Enters At Rank 4
 
 C50 asks whether

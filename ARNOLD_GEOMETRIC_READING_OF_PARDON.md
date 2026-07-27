@@ -197,6 +197,20 @@ C50:
 
 No knot count, validation status, or empirical corpus result changes.
 
+## GPU Counterexample Search
+
+The bounded CUDA pilot in `C50_GPU_AMBIENT_ISOTOPY_PILOT.md` complements
+the symbolic program. It composes explicit ambient diffeomorphisms and
+searches for lower sampled distortion without risking a change of knot type.
+The pilot lowers sampled distortion and the fixed-axis action, but its best
+distortion still grows across `q=4,7,10,13`.
+
+This supports two methodological conclusions:
+
+1. the fixed-axis action is deformable and cannot by itself settle C50; and
+2. GPU optimization is useful for discovering analytic upper constructions,
+   not for certifying the all-embeddings lower bound.
+
 ## Primary Sources
 
 - John Pardon, *On the distortion of knots on embedded surfaces*,

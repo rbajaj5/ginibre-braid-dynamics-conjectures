@@ -121,7 +121,7 @@
 | C47 | Dunfield--Tiozzo positive-B3 transformed coefficients are all positive | `open_with_bounded_exact_no_counterexample` | Published Conjecture 7.10; exact exhaustive check through word length 20 found no counterexample |
 | C48 | `delta(T(2,q))` diverges through odd `q` | `published_open_question` | Pardon (2011); Studer's sublinear upper construction does not settle divergence |
 | C49 | Polygonal and rectifiable knot distortion infima agree | `published_open_question` | Pardon (2011) |
-| C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `open_after_restricted_standard_embedding_progress` | Hill's fixed-`p` expectation and `O(n/log n)` upper construction; T62 proves linear growth only inside the standard two-radius family |
+| C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `open_after_restricted_standard_embedding_progress` | Hill's fixed-`p` expectation and `O(n/log n)` upper construction; T62 proves restricted linear growth; a bounded topology-preserving GPU pilot found improved sampled upper candidates but no bounded sequence |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

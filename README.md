@@ -161,6 +161,9 @@ promoted to asymptotic theorems.
 - [ARNOLD_GEOMETRIC_READING_OF_PARDON.md](ARNOLD_GEOMETRIC_READING_OF_PARDON.md):
   action/sweepout reinterpretation of Pardon's integral geometry, including
   T63's exact axis-action bound and standard `T(p,q)` corollary.
+- [C50_GPU_AMBIENT_ISOTOPY_PILOT.md](C50_GPU_AMBIENT_ISOTOPY_PILOT.md):
+  bounded CUDA search over explicit topology-preserving ambient shears,
+  aspect-ratio controls, and four-times-denser winner reevaluation.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -239,6 +242,9 @@ promoted to asymptotic theorems.
 - [results/arnold_action_distortion/ARNOLD_ACTION_DISTORTION_CHECK.md](results/arnold_action_distortion/ARNOLD_ACTION_DISTORTION_CHECK.md):
   110-row regression table for T63's action, diameter, and uniform
   standard-torus formulas.
+- [results/c50_gpu_isotopy_pilot/C50_GPU_ISOTOPY_SEARCH_REPORT.md](results/c50_gpu_isotopy_pilot/C50_GPU_ISOTOPY_SEARCH_REPORT.md):
+  CUDA pilot results for `T(3,q)` at `q=4,7,10,13`, with analytic isotopy
+  control and 2048-point reevaluation.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.

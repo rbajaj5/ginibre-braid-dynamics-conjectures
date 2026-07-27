@@ -1,0 +1,2 @@
+mode,q,restarts,samples,iterations,optimization_seconds,candidate_iterations_per_second,peak_cuda_memory_allocated_bytes
+smoke,4,6,256,25,0.44361029998981394,338.13461951502086,80200192

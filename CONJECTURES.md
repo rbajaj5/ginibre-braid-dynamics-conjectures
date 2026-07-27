@@ -1826,6 +1826,11 @@ torus-of-revolution family has distortion at least `pi n/4`, uniformly
 over its aspect ratio. T63 identifies this term as an axis-action bound and
 extends the restricted statement to standard `T(p,q)` curves. Pardon's
 all-embeddings torus lower bound remains constant in this fixed-index regime.
+A bounded CUDA pilot over `q=4,7,10,13` used explicit ambient
+diffeomorphisms to lower dense sampled distortion relative to
+aspect-ratio-scanned standard controls, but every best value still increased
+with `q`. This supplies candidate upper constructions, not a lower bound or
+an asymptotic law.
 
 **Falsifier:** a uniformly bounded-distortion sequence of embeddings for
 `T(3,n)` along an unbounded coprime sequence.
@@ -1835,3 +1840,5 @@ sequential-convexification formulation are in
 `PARDON_LEE_TROPICAL_COMPLEXITY.md` and
 `STANDARD_TORUS_B3_DISTORTION_BOUND.md`. The action/sweepout research
 direction is in `ARNOLD_GEOMETRIC_READING_OF_PARDON.md`.
+The topology-preserving GPU pilot is in
+`C50_GPU_AMBIENT_ISOTOPY_PILOT.md`.
