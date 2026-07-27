@@ -131,6 +131,9 @@ promoted to asymptotic theorems.
 - [LITERATURE_CONJECTURE_QUEUE_V2.md](LITERATURE_CONJECTURE_QUEUE_V2.md):
   source-backed open conjectures and questions ranked by exact symbolic,
   controlled computational, and GPU-geometry readiness.
+- [RESEARCH_PRIORITY_UPDATE_PARDON_TROPICAL.md](RESEARCH_PRIORITY_UPDATE_PARDON_TROPICAL.md):
+  post-T60/T61 ranking delta, rationale for placing C50 at rank 4, and the
+  explicit threshold decision that no new ranking-change alert is required.
 - [CONWAY_BOUND_OBSTRUCTION_FOR_C47.md](CONWAY_BOUND_OBSTRUCTION_FOR_C47.md):
   exact demonstration that general positive-braid Conway positivity and
   coefficient bounds cannot by themselves prove the positive-B3 conjecture.
@@ -148,6 +151,13 @@ promoted to asymptotic theorems.
   exact Lee/Alexander profiles for the proved positive-B3 families, the
   canonical cable Newton/Minkowski formula, Pardon's distortion boundary, and
   a topology-cell sequential-convexification roadmap.
+- [STANDARD_TORUS_B3_DISTORTION_BOUND.md](STANDARD_TORUS_B3_DISTORTION_BOUND.md):
+  a two-witness proof that every displayed standard torus-of-revolution
+  embedding of `T(3,n)` has distortion `Omega(sqrt(n))`, with the
+  arbitrary-embedding boundary kept explicit.
+- [C50_STANDARD_TORUS_NOVELTY_AUDIT.md](C50_STANDARD_TORUS_NOVELTY_AUDIT.md):
+  source-by-source separation of Hill's fixed-`p` expectation from T62's
+  apparently unrecorded restricted inequality.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -220,6 +230,9 @@ promoted to asymptotic theorems.
 - [results/pardon_tropical_complexity/PARDON_TROPICAL_COMPLEXITY_REPORT.md](results/pardon_tropical_complexity/PARDON_TROPICAL_COMPLEXITY_REPORT.md):
   exact bounded regression tables for the T60 positive-B3 profile and T61
   canonical cable Newton identity.
+- [results/standard_torus_b3_distortion/STANDARD_TORUS_B3_DISTORTION_CHECK.md](results/standard_torus_b3_distortion/STANDARD_TORUS_B3_DISTORTION_CHECK.md):
+  closed-form regression table for the restricted T62 standard-embedding
+  bound.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.

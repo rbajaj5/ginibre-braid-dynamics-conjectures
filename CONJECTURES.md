@@ -1700,6 +1700,37 @@ distortion(K_(p,q)) >= p/160.
 
 **Novelty status:** `standard_theorem_repackaged_as_newton_profile`.
 
+## T62. Standard-Torus `T(3,n)` Distortion Bound
+
+For every `R>r>0`, `n>=4`, and `gcd(3,n)=1`, the torus-of-revolution
+embedding
+
+```text
+gamma(t)=((R+r cos(3t))cos(nt),
+          (R+r cos(3t))sin(nt),
+          r sin(3t))
+```
+
+satisfies
+
+```text
+distortion(gamma)
+  >= pi sqrt(2/(sqrt(3) sin(3pi/n)))
+  >= sqrt(2pi n/(3sqrt(3))).
+```
+
+The proof combines a shortest major-angle sector with a shortest arc between
+adjacent inner-equator points. Their lower bounds scale oppositely in
+`x=(R-r)/r`, so eliminating `x` gives the uniform square-root bound.
+
+**Proof status:** `proved_exact_restricted_embedding_family`.
+
+**Novelty status:** `literature_novelty_not_established`.
+
+This is not a lower bound on the knot invariant, whose definition takes an
+infimum over all embeddings. See
+`STANDARD_TORUS_B3_DISTORTION_BOUND.md`.
+
 ## C48. Fixed-Index Torus Distortion
 
 Does `distortion(T(2,q))` tend to infinity through odd `q`?
@@ -1734,14 +1765,29 @@ models and the original rectifiable-curve invariant.
 
 Does `distortion(T(3,n))` tend to infinity through `gcd(3,n)=1`?
 
-**Status:** `candidate_open_extension_pending_specialist_confirmation`.
+**Provenance:** `explicit_literature_expectation_specialized_to_p=3`.
 
-**Evidence:** T60 gives linear Alexander-span and Rasmussen-`s` growth, but
-Pardon's torus lower bound remains constant.
+Hill (2019) writes that fixed-`p` divergence appears likely and proves, for
+each fixed `p`, the complementary upper bound
+
+```text
+distortion(T(p,q)) < 7q/log(q)
+```
+
+for sufficiently large coprime `q`.
+
+**Status:** `open_after_restricted_standard_embedding_progress`.
+
+**Evidence:** T60 gives linear Alexander-span and Rasmussen-`s` growth.
+T62 proves that every embedding in the displayed two-radius
+torus-of-revolution family has distortion at least `Omega(sqrt(n))`, uniformly
+over its aspect ratio. Pardon's all-embeddings torus lower bound remains
+constant in this fixed-index regime.
 
 **Falsifier:** a uniformly bounded-distortion sequence of embeddings for
 `T(3,n)` along an unbounded coprime sequence.
 
 The proofs, literature boundary, Newton arithmetic, and local
 sequential-convexification formulation are in
-`PARDON_LEE_TROPICAL_COMPLEXITY.md`.
+`PARDON_LEE_TROPICAL_COMPLEXITY.md` and
+`STANDARD_TORUS_B3_DISTORTION_BOUND.md`.

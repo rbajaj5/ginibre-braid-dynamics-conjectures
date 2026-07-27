@@ -17,6 +17,21 @@ no-counterexample evidence to a proof.
 The machine-readable source index is
 `references/conjecture_source_index_v2.csv`.
 
+## Ranking Update After T60-T61
+
+T60-T61 are exact calibration results, not open targets. They establish the
+positive-`B3` Lee/Alexander profile and the canonical cable Newton/Minkowski
+law. LQ1 remains rank 1, now with two infinite-family proofs in addition to
+the bounded exhaustive evidence.
+
+The top three remain LQ1-LQ3. C50 enters at rank 4 because it is
+native to the proved `T(3,n)` family. T62 now supplies a uniform
+`Omega(sqrt(n))` lower bound for the standard two-radius torus family, but
+C50 still lacks a global lower-bound mechanism over arbitrary embeddings.
+C48-C49 enter at ranks 14-15. The full delta and the decision not to issue a
+ranking-change alert are in
+`RESEARCH_PRIORITY_UPDATE_PARDON_TROPICAL.md`.
+
 ## Tier 1: Exact Or Symbolic Work Now
 
 ### LQ1. Positive-B3 coefficient positivity
@@ -31,7 +46,10 @@ The machine-readable source index is
   needed.
 - **Current evidence:** exhaustive enumeration through word length 20 tested
   932,060 one-component words and 5,343,830 coefficients. No counterexample
-  was found; the minimum observed coefficient was 1.
+  was found; the minimum observed coefficient was 1. T58 proves the
+  conjecture for every positive two-block word
+  `sigma_1^(2a+1)sigma_2^(2b+1)`. T59 proves it for every knot in the
+  `(sigma_1 sigma_2)^n` torus family.
 - **Proof-strategy obstruction:** general Conway positivity and its standard
   positive-braid coefficient bounds are insufficient. The exact family
   `(1+z^2)^q` yields a nonpositive transformed coefficient for `q>=3`.
@@ -59,6 +77,24 @@ The machine-readable source index is
 - **First protocol:** derive exact expectations of low-order arrow-diagram
   statistics under a uniform random petal permutation. Use symbolic
   permutation sums before Monte Carlo.
+
+### C50. Fixed-index `T(3,n)` distortion growth
+
+- **Provenance:** `explicit_literature_expectation_specialized_to_p=3`.
+- **Source:** Hill (2019) says fixed-`p` divergence appears likely and proves
+  the complementary `O(q/log q)` upper construction.
+- **Lower-bound boundary:** Pardon's torus-distortion theorem gives
+  `min(3,n)/160`, which does not grow in this family.
+- **Target:** determine whether `delta(T(3,n))` tends to infinity through
+  `gcd(3,n)=1`.
+- **Exact baseline:** T60 gives
+  `span Delta = Rasmussen s = 2(n-1)`.
+- **Restricted progress:** T62 proves that every displayed
+  torus-of-revolution embedding, for every aspect ratio, has distortion at
+  least `sqrt(2pi n/(3sqrt(3)))`.
+- **Remaining protocol:** seek a lower-bound mechanism stable under arbitrary
+  ambient isotopy. Sequential convexification may construct upper bounds but
+  cannot establish divergence.
 
 ## Tier 2: Controlled Computational Tests
 
@@ -154,6 +190,25 @@ The machine-readable source index is
 - **Protocol:** first fix the subarc-closure convention and random-curve model.
   Without those, the statement is not falsifiable.
 
+## Tier 4: Foundational Distortion Questions
+
+### C48. Fixed-index `T(2,q)` distortion growth
+
+- **Provenance:** `published_open_question`.
+- **Source:** Pardon (2011).
+- **Target:** determine whether `delta(T(2,q))` tends to infinity through odd
+  `q`.
+- **Boundary:** Studer's `O(q/log q)` embedding rules out linear lower growth
+  but does not settle divergence.
+
+### C49. Polygonal approximation of distortion
+
+- **Provenance:** `published_open_question`.
+- **Source:** Pardon (2011).
+- **Target:** determine whether `delta_PL(K)=delta(K)` for every tame knot.
+- **Boundary:** polygonal KKT or SOCP calculations concern `delta_PL` and
+  cannot assume this equality.
+
 ## Relation To Ginibre And Braid Dynamics
 
 Only LQ1, LQ4, and LQ5 are immediately native to the existing B3/Burau
@@ -169,5 +224,8 @@ published conjecture.
 ## Current Decision
 
 Continue LQ1 symbolically. Implement LQ2 or LQ3 next because both admit exact
-finite combinatorics. Use GPU work only for LQ7 or LQ8 after their geometric
-models and classification policies are frozen.
+finite combinatorics. C50's first literature gate and restricted standard
+family proof are complete; do not launch a broad optimization sweep until a
+lower-bound mechanism stable under arbitrary isotopy is defined. Use GPU work
+only for LQ7 or LQ8 after their geometric models and classification policies
+are frozen.

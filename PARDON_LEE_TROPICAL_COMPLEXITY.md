@@ -297,10 +297,14 @@ Does
 delta(T(3,n)) -> infinity
 ```
 
-through `gcd(3,n)=1`? The targeted search did not find a resolution, but its
-status and novelty require specialist confirmation. T60 shows that Alexander
-span and Rasmussen `s` grow linearly; Pardon's theorem shows that these facts
-alone do not make his lower bound grow.
+through `gcd(3,n)=1`? T62 now proves an `Omega(sqrt(n))` lower bound uniformly
+over every aspect ratio in the standard two-radius torus-of-revolution
+family. This is genuine restricted progress, but it does not control the
+infimum over arbitrary embeddings. The targeted search did not find a
+resolution of that global question. Hill (2019) explicitly describes
+fixed-`p` divergence as likely and proves an `O(n/log n)` upper construction,
+so C50 is a literature specialization rather than an original repository
+conjecture. See `STANDARD_TORUS_B3_DISTORTION_BOUND.md`.
 
 ## Reproducible Checks
 
@@ -308,7 +312,9 @@ Run:
 
 ```bash
 python scripts/check_pardon_tropical_profiles.py
+python scripts/check_standard_torus_b3_distortion.py
 python -m unittest tests.test_pardon_tropical_profiles -v
+python -m unittest tests.test_standard_torus_distortion -v
 ```
 
 The generated tables verify T60 over bounded parameter boxes and verify T61
@@ -320,7 +326,8 @@ above are symbolic.
 
 - T60: `proved_exact_from_standard_results`
 - T61: `standard_theorem_repackaged_as_newton_profile`
+- T62: `proved_exact_restricted_embedding_family`
 - C48: `published_open_question`
 - C49: `published_open_question`
-- C50: `candidate_open_extension_pending_specialist_confirmation`
-- Novelty claim: none
+- C50: `open_after_restricted_standard_embedding_progress`
+- T62 literature novelty: not established
