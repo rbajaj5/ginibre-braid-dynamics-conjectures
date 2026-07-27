@@ -33,6 +33,47 @@ for an invariant-cone proof.
 Detailed output:
 `results/positive_b3_coefficient_positivity/`.
 
+## Proof-Strategy Obstruction
+
+The general theorem that positive-braid Conway polynomials have positive
+coefficients does not imply Conjecture 7.10. For the exact positive-braid
+family with Conway polynomial `(1+z^2)^q`, the transformed coefficient is
+
+```text
+b_1 = -q(q-3)/2.
+```
+
+It vanishes at `q=3` and is negative for all `q>=4`. This family does not
+contradict the positive-three-braid conjecture. Instead, it proves that a
+successful argument must use additional constraints particular to braid index
+three. The derivation and generated table are in
+`CONWAY_BOUND_OBSTRUCTION_FOR_C47.md` and
+`results/conway_bound_obstruction/`.
+
+## Proved Subclass
+
+The same analysis proves Conjecture 7.10 for every positive two-block word
+
+```text
+sigma_1^(2a+1) sigma_2^(2b+1).
+```
+
+The transformed polynomial has the exact positive Fibonacci-polynomial
+factorization recorded in T58. The proof is unbounded in `a,b`; a 169-row
+regression table checks the formula against direct Burau arithmetic through
+word length 50.
+
+This is a genuine exact subclass result. Its literature novelty has not been
+assessed, and no novelty claim is made.
+
+A second exact subclass consists of the torus words
+`(sigma_1 sigma_2)^n`, with `3` not dividing `n`. Their determinant is
+`1+t^n+t^(2n)`, and the transformed polynomial is a positive Lucas polynomial
+with a controlled constant correction. This proves C47 for every torus knot
+`T(3,n)`. The proof and regression table are in
+`POSITIVE_B3_TORUS_FAMILY_THEOREM.md` and
+`results/positive_b3_torus_family/`.
+
 ## What The Search Changed
 
 The repository previously contained many internally generated conjectures
@@ -61,4 +102,3 @@ The new queue adds:
 The queue deliberately avoids claiming that random-knot asymptotics transfer
 to Ginibre eigenvalue braids. Any such bridge is a new derived target and must
 be tested model by model.
-

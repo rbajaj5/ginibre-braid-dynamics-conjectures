@@ -32,9 +32,12 @@ The machine-readable source index is
 - **Current evidence:** exhaustive enumeration through word length 20 tested
   932,060 one-component words and 5,343,830 coefficients. No counterexample
   was found; the minimum observed coefficient was 1.
-- **Next mathematical step:** exploit the positive-word recursion on Burau
-  matrix entries and search for an invariant cone that is preserved by both
-  generators after the `t + t^-1` transform.
+- **Proof-strategy obstruction:** general Conway positivity and its standard
+  positive-braid coefficient bounds are insufficient. The exact family
+  `(1+z^2)^q` yields a nonpositive transformed coefficient for `q>=3`.
+- **Next mathematical step:** exploit B3-specific Garside/Burau structure and
+  search for an invariant cone that is preserved after the
+  `t + t^-1` transform.
 
 ### LQ2. Meander crossing-number upper bound
 
@@ -168,4 +171,3 @@ published conjecture.
 Continue LQ1 symbolically. Implement LQ2 or LQ3 next because both admit exact
 finite combinatorics. Use GPU work only for LQ7 or LQ8 after their geometric
 models and classification policies are frozen.
-

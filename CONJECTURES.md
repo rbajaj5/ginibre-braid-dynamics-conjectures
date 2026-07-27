@@ -1590,3 +1590,60 @@ coefficient was 1.
 
 **Falsifier:** any positive word satisfying the knot-closure condition with
 some `b_k <= 0`.
+
+## T58. Positive-B3 Two-Block Coefficient Positivity
+
+For all nonnegative integers `a,b`, the positive three-braid
+
+```text
+w(a,b) = sigma_1^(2a+1) sigma_2^(2b+1)
+```
+
+has a knot closure and satisfies the conclusion of C47. More precisely, for
+
+```text
+V_n(y) = sum_k C(n-k,k)y^(n-2k),
+```
+
+the transformed polynomial is, when `b>=1`,
+
+```text
+h_(a,b)(y) = V_a V_(b+1) + V_(a-1) V_(b-2),
+```
+
+with negative-index terms zero; for `b=0`, it is `V_(a+1)`. Every allowed
+coefficient is strictly positive.
+
+**Proof status:** `proved_exact`.
+
+**Novelty status:** `not_assessed_not_claimed`.
+
+The proof uses the Chebyshev formula for the Alexander polynomial of a
+two-strand torus knot, connected-sum multiplicativity, and the positive
+Fibonacci-polynomial recurrence. See
+`POSITIVE_B3_TWO_BLOCK_THEOREM.md`.
+
+## T59. Positive-B3 Torus-Family Coefficient Positivity
+
+For every positive integer `n` not divisible by three, the closure of
+
+```text
+(sigma_1 sigma_2)^n
+```
+
+is the torus knot `T(3,n)` and satisfies C47. In fact,
+
+```text
+det(B_t((sigma_1 sigma_2)^n)-I) = 1+t^n+t^(2n),
+```
+
+and its transformed polynomial is the positive Lucas polynomial `L_n(y)`,
+with the constant correction `(-1)^(n/2)` when `n` is even. The resulting
+constant coefficient is then either 1 or 3, so all coefficients remain
+strictly positive.
+
+**Proof status:** `proved_exact`.
+
+**Novelty status:** `not_assessed_not_claimed`.
+
+See `POSITIVE_B3_TORUS_FAMILY_THEOREM.md`.

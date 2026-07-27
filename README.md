@@ -131,6 +131,15 @@ promoted to asymptotic theorems.
 - [LITERATURE_CONJECTURE_QUEUE_V2.md](LITERATURE_CONJECTURE_QUEUE_V2.md):
   source-backed open conjectures and questions ranked by exact symbolic,
   controlled computational, and GPU-geometry readiness.
+- [CONWAY_BOUND_OBSTRUCTION_FOR_C47.md](CONWAY_BOUND_OBSTRUCTION_FOR_C47.md):
+  exact demonstration that general positive-braid Conway positivity and
+  coefficient bounds cannot by themselves prove the positive-B3 conjecture.
+- [POSITIVE_B3_TWO_BLOCK_THEOREM.md](POSITIVE_B3_TWO_BLOCK_THEOREM.md):
+  exact proof of the Dunfield--Tiozzo coefficient conjecture for every
+  positive two-block word `sigma_1^(2a+1) sigma_2^(2b+1)`.
+- [POSITIVE_B3_TORUS_FAMILY_THEOREM.md](POSITIVE_B3_TORUS_FAMILY_THEOREM.md):
+  exact Lucas-polynomial proof for every knot in the positive
+  `(sigma_1 sigma_2)^n` torus family.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -187,6 +196,15 @@ promoted to asymptotic theorems.
 - [results/positive_b3_coefficient_positivity/POSITIVE_B3_COEFFICIENT_POSITIVITY_REPORT.md](results/positive_b3_coefficient_positivity/POSITIVE_B3_COEFFICIENT_POSITIVITY_REPORT.md):
   exhaustive exact check of Dunfield--Tiozzo Conjecture 7.10 through positive
   word length 20.
+- [results/conway_bound_obstruction/CONWAY_BOUND_OBSTRUCTION_REPORT.md](results/conway_bound_obstruction/CONWAY_BOUND_OBSTRUCTION_REPORT.md):
+  exact trefoil-sum family showing why a proof of C47 must use
+  three-strand-specific structure.
+- [results/positive_b3_two_block/POSITIVE_B3_TWO_BLOCK_THEOREM_CHECK.md](results/positive_b3_two_block/POSITIVE_B3_TWO_BLOCK_THEOREM_CHECK.md):
+  exact regression table comparing the two-block closed formula with direct
+  polynomial Burau calculations.
+- [results/positive_b3_torus_family/POSITIVE_B3_TORUS_FAMILY_THEOREM_CHECK.md](results/positive_b3_torus_family/POSITIVE_B3_TORUS_FAMILY_THEOREM_CHECK.md):
+  exact regression table for the positive B3 torus-family determinant and
+  Lucas formulas.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.

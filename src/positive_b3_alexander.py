@@ -12,6 +12,7 @@ Polynomials are tuples of integer coefficients in ascending degree order.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from math import comb
 
 Polynomial = tuple[int, ...]
 PolynomialMatrix2 = tuple[
@@ -193,4 +194,137 @@ def dunfield_tiozzo_h_coefficients(
             else 0
         )
         for index in range(m // 2 + 1)
+    )
+
+
+def conway_u_polynomial_to_trace_coordinate(
+    conway_coefficients: Sequence[int],
+) -> Polynomial:
+    """Convert Conway coefficients in ``u=z^2`` to the polynomial ``f``.
+
+    For the transform relevant to a three-braid knot,
+
+        f(x) = (x + 1) * Conway_K(z),  where z^2 = x - 2.
+
+    The input lists coefficients in ascending powers of ``u=z^2``.
+    """
+    if not conway_coefficients:
+        raise ValueError("the Conway coefficient sequence must be nonempty")
+    result = ZERO
+    power = ONE
+    x_minus_two: Polynomial = (-2, 1)
+    for coefficient in conway_coefficients:
+        result = polynomial_add(
+            result,
+            polynomial_scale(power, int(coefficient)),
+        )
+        power = polynomial_multiply(power, x_minus_two)
+    return polynomial_multiply((1, 1), result)
+
+
+def h_coefficients_from_conway_u(
+    conway_coefficients: Sequence[int],
+) -> tuple[int, ...]:
+    """Apply the Conjecture 7.10 transform to Conway coefficients."""
+    trace_polynomial = conway_u_polynomial_to_trace_coordinate(
+        conway_coefficients
+    )
+    m = len(conway_coefficients)
+    return tuple(
+        ((-1) ** index) * trace_polynomial[m - 2 * index]
+        for index in range(m // 2 + 1)
+    )
+
+
+def trefoil_sum_h_coefficients(number_of_summands: int) -> tuple[int, ...]:
+    """Return the transformed coefficients for ``(1+z^2)^q`` exactly."""
+    if number_of_summands < 1:
+        raise ValueError("number_of_summands must be positive")
+    q = number_of_summands
+    return tuple(
+        ((-1) ** index)
+        * (
+            (comb(q, 2 * index) if 2 * index <= q else 0)
+            - (comb(q, 2 * index - 1) if 2 * index - 1 >= 0 else 0)
+        )
+        for index in range((q + 1) // 2 + 1)
+    )
+
+
+def positive_fibonacci_polynomial(index: int) -> Polynomial:
+    """Return ``V_n(y)=sum_k C(n-k,k)y^(n-2k)`` in ascending degree."""
+    if index < 0:
+        raise ValueError("index must be nonnegative")
+    coefficients = [0] * (index + 1)
+    for k in range(index // 2 + 1):
+        coefficients[index - 2 * k] = comb(index - k, k)
+    return polynomial_trim(coefficients)
+
+
+def two_block_positive_b3_h_polynomial(a: int, b: int) -> Polynomial:
+    """Return ``h`` for ``sigma_1^(2a+1) sigma_2^(2b+1)``.
+
+    For ``b>=1`` the exact closed form is
+
+        V_a V_(b+1) + V_(a-1) V_(b-2),
+
+    where a term with a negative index is zero. For ``b=0`` it is
+    ``V_(a+1)``.
+    """
+    if a < 0 or b < 0:
+        raise ValueError("block parameters must be nonnegative")
+    if b == 0:
+        return positive_fibonacci_polynomial(a + 1)
+    leading = polynomial_multiply(
+        positive_fibonacci_polynomial(a),
+        positive_fibonacci_polynomial(b + 1),
+    )
+    if a == 0 or b == 1:
+        return leading
+    correction = polynomial_multiply(
+        positive_fibonacci_polynomial(a - 1),
+        positive_fibonacci_polynomial(b - 2),
+    )
+    return polynomial_add(leading, correction)
+
+
+def two_block_positive_b3_h_coefficients(a: int, b: int) -> tuple[int, ...]:
+    """Return the ordered ``b_k`` coefficients for the two-block family."""
+    polynomial = two_block_positive_b3_h_polynomial(a, b)
+    m = a + b + 1
+    return tuple(polynomial[m - 2 * k] for k in range(m // 2 + 1))
+
+
+def positive_lucas_polynomial(index: int) -> Polynomial:
+    """Return ``L_n(y)`` with ``L_0=2``, ``L_1=y``, ``L_n=yL_(n-1)+L_(n-2)``."""
+    if index < 0:
+        raise ValueError("index must be nonnegative")
+    if index == 0:
+        return (2,)
+    previous_previous: Polynomial = (2,)
+    previous: Polynomial = (0, 1)
+    for _ in range(2, index + 1):
+        previous_previous, previous = (
+            previous,
+            polynomial_add(polynomial_shift(previous), previous_previous),
+        )
+    return previous
+
+
+def torus_three_braid_h_polynomial(power: int) -> Polynomial:
+    """Return ``h`` for the positive word ``(sigma_1 sigma_2)^power``."""
+    if power < 1:
+        raise ValueError("power must be positive")
+    result = list(positive_lucas_polynomial(power))
+    if power % 2 == 0:
+        result[0] += (-1) ** (power // 2)
+    return polynomial_trim(result)
+
+
+def torus_three_braid_h_coefficients(power: int) -> tuple[int, ...]:
+    """Return the ordered ``b_k`` coefficients for ``(sigma_1 sigma_2)^n``."""
+    polynomial = torus_three_braid_h_polynomial(power)
+    return tuple(
+        polynomial[power - 2 * k]
+        for k in range(power // 2 + 1)
     )

@@ -60,6 +60,8 @@
 | T55 | Independent marked encounters obey the compound-Poisson master equation | `standard_theorem` | Poisson forward equation and character diagonalization |
 | T56 | The spectral-discriminant angle has an exact full-overlap clock | `proved_exact_from_standard_results` | Published circular eigenvalue covariance, holomorphic Ito formula, and Vandermonde scaling identity |
 | T57 | A capped discriminant clock bounds angular excursions and the braid tail on a closed-loop event | `proved_exact_from_standard_results` | Classical discriminant abelianization plus continuous-martingale maximal inequality |
+| T58 | Positive two-block B3 knot closures satisfy Dunfield--Tiozzo coefficient positivity | `proved_exact` | Chebyshev torus-knot formula, connected-sum multiplicativity, and a positive Fibonacci-polynomial identity |
+| T59 | Positive torus words `(sigma_1 sigma_2)^n` satisfy Dunfield--Tiozzo coefficient positivity when their closures are knots | `proved_exact` | Exact Burau determinant and positive Lucas-polynomial identity |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |

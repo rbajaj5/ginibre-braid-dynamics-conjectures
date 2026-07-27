@@ -31,6 +31,9 @@ repository-derived targets distinct.
   https://arxiv.org/abs/1512.05749
 - Harrison Chapman, "Slipknotting in Random Diagrams" (2018).
   https://arxiv.org/abs/1803.07114
+- Joan S. Birman and William W. Menasco, "Erratum: Studying Links via Closed
+  Braids IV: Composite Links and Split Links" (2004).
+  https://arxiv.org/abs/math/0407403
 
 ## Ginibre Ensembles and Matrix Dynamics
 
