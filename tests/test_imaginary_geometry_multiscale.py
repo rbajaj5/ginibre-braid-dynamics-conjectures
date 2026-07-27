@@ -8,6 +8,7 @@ import torch
 
 from src.imaginary_geometry_multiscale import (
     adjacent_scale_diagnostics,
+    frozen_path_increment_sensitivity,
     integrate_mollified_flow,
     nested_periodic_gff,
     pairwise_winding_diagnostics,
@@ -104,6 +105,44 @@ class ImaginaryGeometryMultiscaleTests(unittest.TestCase):
             float(diagnostics["maximum_pair_winding_delta"][0]),
             float(diagnostics["certified_open_winding_bound_turns"][0])
             + 1e-12,
+        )
+
+    def test_identical_fields_have_zero_increment_sensitivity(self) -> None:
+        field = torch.zeros((2, 16, 16), dtype=torch.float64)
+        starts = torch.tensor(
+            ((0.4, 0.4), (0.5, 0.4), (0.6, 0.4)),
+            dtype=torch.float64,
+        )
+        offsets = torch.tensor((-0.2, 0.0, 0.2), dtype=torch.float64)
+        paths = integrate_mollified_flow(
+            field,
+            starts,
+            offsets,
+            chi=1.0,
+            steps=10,
+            step_size=0.01,
+        )
+        diagnostics = frozen_path_increment_sensitivity(
+            field,
+            field.clone(),
+            paths,
+            offsets,
+            chi=1.0,
+            step_size=0.01,
+        )
+        zero_keys = (
+            "mean_absolute_phase_increment",
+            "maximum_absolute_phase_increment",
+            "mean_phase_increment_energy",
+            "integrated_frozen_path_angular_rate_bound",
+            "maximum_frozen_path_angular_rate_bound",
+        )
+        for key in zero_keys:
+            self.assertTrue(
+                torch.equal(diagnostics[key], torch.zeros(2, dtype=torch.float64))
+            )
+        self.assertTrue(
+            bool((diagnostics["mean_inverse_pair_clearance"] > 0).all())
         )
 
 

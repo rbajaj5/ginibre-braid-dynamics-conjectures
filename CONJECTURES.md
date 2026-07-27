@@ -1887,8 +1887,10 @@ clearance-separated subset of curve space?
 **Evidence:** T64 identifies a sufficient continuity domain for winding.  A
 bounded CUDA audit of mollified periodic-GFF ODE trajectories found stable
 aggregate winding but only `14/192` exact adjacent-scale clearance
-certificates.  The ODE trajectories are negative controls, not
-Miller--Sheffield flow lines.
+certificates.  A paired 13,824-row CUDA follow-up found that a
+clearance-weighted fine-scale velocity score had pooled instability AUC
+`0.7125` but only `0.5428` after stratifying by configuration and refinement.
+The ODE trajectories are negative controls, not Miller--Sheffield flow lines.
 
 **Falsifier:** the proposed observable is not tight under a calibrated
 discrete-to-SLE refinement, or all nontrivial winding mass is forced into

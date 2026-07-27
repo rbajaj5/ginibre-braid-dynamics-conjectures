@@ -147,6 +147,32 @@ where the weight diverges as clearance approaches zero.  This would combine
 Daubechies localization with the exact topological gate above.  It remains a
 descriptor until a convergence theorem identifies its continuum meaning.
 
+## CUDA Clearance-Sensitivity Follow-Up
+
+A paired CUDA sweep evaluated whether the fine-scale velocity increment along
+each coarse trajectory predicts adjacent-cutoff winding instability.  It used
+512 shared Gaussian realizations across nine `chi`/angle-spread
+configurations, producing 13,824 adjacent-scale comparisons.
+
+The frozen-path score was
+
+```text
+S = integral max_(i<j)
+      |Delta v_i(t)-Delta v_j(t)| / |x_i(t)-x_j(t)| dt.
+```
+
+When all parameter regimes were pooled, `S` had AUC `0.7125` for the
+descriptive instability label.  That number is confounded: low `chi` raises
+both `S` and the instability rate.  Restricting comparisons within each
+`chi`/angle configuration lowers AUC to `0.5769`; restricting within both
+configuration and refinement lowers it to `0.5428`.
+
+Thus the scalar score mainly distinguishes rough regimes.  It is a weak
+sample-level predictor after proper stratification and should not be promoted
+to an adaptive-refinement rule.  A stronger design should preserve the time
+location of fine-scale wavelet energy and combine it with the exact T64
+clearance tube instead of collapsing the path to one number.
+
 ## C51. Continuum-Calibrated Winding Observable
 
 Construct a discrete GFF interface or local-set observable with an established
@@ -159,6 +185,12 @@ singularities.
 **Necessary calibration:** begin with a discrete GFF contour-line setting
 whose convergence is already proved.  A naive mollified-field ODE is not an
 acceptable calibration target.
+
+**Current evidence:** T64 identifies a sufficient continuity domain.  The
+first CUDA audit found only `14/192` exact adjacent-scale certificates.  The
+13,824-row follow-up found pooled sensitivity AUC `0.7125` but only `0.5428`
+after conditioning on configuration and refinement.  Both ODE experiments
+are negative controls rather than Miller--Sheffield flow lines.
 
 **Falsifier:** the observable is not tight under refinement, or every
 nontrivial winding event is supported on vanishing-clearance configurations

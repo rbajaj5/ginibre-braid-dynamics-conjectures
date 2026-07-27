@@ -265,6 +265,10 @@ promoted to asymptotic theorems.
 - [results/imaginary_geometry_multiscale_audit/IMAGINARY_GEOMETRY_MULTISCALE_AUDIT.md](results/imaginary_geometry_multiscale_audit/IMAGINARY_GEOMETRY_MULTISCALE_AUDIT.md):
   nested-cutoff CUDA audit of mollified periodic-GFF ODE trajectories,
   including exact clearance certificates and explicit non-SLE labels.
+- [results/imaginary_geometry_clearance_sensitivity/CUDA_CLEARANCE_SENSITIVITY_REPORT.md](results/imaginary_geometry_clearance_sensitivity/CUDA_CLEARANCE_SENSITIVITY_REPORT.md):
+  13,824-row paired CUDA test showing that a pooled fine-scale susceptibility
+  score is largely parameter-confounded after within-refinement
+  stratification.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -272,7 +276,8 @@ promoted to asymptotic theorems.
   descriptors, wavelet multiwell energies, and Fibonacci B3 matrices.
 - `src/imaginary_geometry_multiscale.py`: shared-realization spectral GFF
   proxies, batched mollified-flow integration, pair winding, and exact
-  adjacent-scale clearance certificates.
+  adjacent-scale clearance certificates, plus frozen-path increment
+  sensitivity diagnostics.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.

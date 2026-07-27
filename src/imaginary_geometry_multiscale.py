@@ -262,3 +262,94 @@ def adjacent_scale_diagnostics(
         "clearance_homotopy_certificate": clearance_certificate,
         "certified_open_winding_bound_turns": certified_open_winding_bound,
     }
+
+
+def frozen_path_increment_sensitivity(
+    coarse_field: torch.Tensor,
+    fine_field: torch.Tensor,
+    coarse_paths: torch.Tensor,
+    angle_offsets: torch.Tensor,
+    *,
+    chi: float,
+    step_size: float,
+    clearance_floor: float = 1e-6,
+) -> dict[str, torch.Tensor]:
+    """Measure fine-scale velocity perturbations along the coarse paths.
+
+    This is a local sensitivity diagnostic.  It bounds the change in
+    pair-angle velocity when both vector fields are evaluated on the same
+    coarse path; it does not account for the subsequent divergence between
+    coarse and fine trajectories and is not a topological certificate.
+    """
+
+    if coarse_field.shape != fine_field.shape:
+        raise ValueError("coarse_field and fine_field must have equal shapes")
+    if coarse_paths.ndim != 4 or coarse_paths.shape[-2:] != (3, 2):
+        raise ValueError("coarse_paths must have shape [batch,time,3,2]")
+    if coarse_field.shape[0] != coarse_paths.shape[0]:
+        raise ValueError("field and path batch sizes must agree")
+    if angle_offsets.shape != (3,):
+        raise ValueError("angle_offsets must have shape [3]")
+    if chi <= 0 or step_size <= 0 or clearance_floor <= 0:
+        raise ValueError("chi, step_size, and clearance_floor must be positive")
+
+    batch, time_count, _, _ = coarse_paths.shape
+    flattened = coarse_paths.reshape(batch, time_count * 3, 2)
+    coarse_values = sample_periodic_bilinear(
+        coarse_field, flattened
+    ).reshape(batch, time_count, 3)
+    fine_values = sample_periodic_bilinear(
+        fine_field, flattened
+    ).reshape(batch, time_count, 3)
+    offsets = angle_offsets.reshape(1, 1, 3)
+    coarse_phase = coarse_values / chi + offsets
+    fine_phase = fine_values / chi + offsets
+    coarse_velocity = torch.stack(
+        (torch.cos(coarse_phase), torch.sin(coarse_phase)), dim=-1
+    )
+    fine_velocity = torch.stack(
+        (torch.cos(fine_phase), torch.sin(fine_phase)), dim=-1
+    )
+    velocity_increment = fine_velocity - coarse_velocity
+    phase_increment = (fine_values - coarse_values) / chi
+
+    angular_rate_bounds = []
+    pair_clearances = []
+    for first, second in PAIR_INDICES:
+        relative_position = (
+            coarse_paths[:, :, first] - coarse_paths[:, :, second]
+        )
+        clearance = torch.linalg.vector_norm(relative_position, dim=-1)
+        relative_velocity_increment = (
+            velocity_increment[:, :, first]
+            - velocity_increment[:, :, second]
+        )
+        increment_norm = torch.linalg.vector_norm(
+            relative_velocity_increment, dim=-1
+        )
+        angular_rate_bounds.append(
+            increment_norm / clearance.clamp_min(clearance_floor)
+        )
+        pair_clearances.append(clearance)
+
+    rate_bound = torch.stack(angular_rate_bounds, dim=-1)
+    clearance = torch.stack(pair_clearances, dim=-1)
+    maximum_rate = rate_bound.amax(dim=-1)
+    return {
+        "mean_absolute_phase_increment": phase_increment.abs().mean(
+            dim=(1, 2)
+        ),
+        "maximum_absolute_phase_increment": phase_increment.abs().amax(
+            dim=(1, 2)
+        ),
+        "mean_phase_increment_energy": phase_increment.square().mean(
+            dim=(1, 2)
+        ),
+        "integrated_frozen_path_angular_rate_bound": (
+            step_size * maximum_rate[:, :-1].sum(dim=1)
+        ),
+        "maximum_frozen_path_angular_rate_bound": maximum_rate.amax(dim=1),
+        "mean_inverse_pair_clearance": clearance.clamp_min(
+            clearance_floor
+        ).reciprocal().mean(dim=(1, 2)),
+    }
