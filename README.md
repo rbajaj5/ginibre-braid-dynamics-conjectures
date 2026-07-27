@@ -128,6 +128,9 @@ promoted to asymptotic theorems.
 - [NOVEL_COROLLARY_REVIEW_BRIEF.md](NOVEL_COROLLARY_REVIEW_BRIEF.md):
   accessible statement of the candidate novel corollary, its
   Bourgade-Dubach lineage, and review/software questions.
+- [LITERATURE_CONJECTURE_QUEUE_V2.md](LITERATURE_CONJECTURE_QUEUE_V2.md):
+  source-backed open conjectures and questions ranked by exact symbolic,
+  controlled computational, and GPU-geometry readiness.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -178,6 +181,12 @@ promoted to asymptotic theorems.
 - [results/TWIST_PROJECTION_FINGERPRINT_RESULTS.md](results/TWIST_PROJECTION_FINGERPRINT_RESULTS.md):
   exact obstruction showing that naive independent winding-product scores are
   diagram scores rather than rational-tangle invariants.
+- [results/LITERATURE_CONJECTURE_MINING_V2_REPORT.md](results/LITERATURE_CONJECTURE_MINING_V2_REPORT.md):
+  primary-source conjecture audit and the exact bounded positive-B3
+  coefficient-positivity result.
+- [results/positive_b3_coefficient_positivity/POSITIVE_B3_COEFFICIENT_POSITIVITY_REPORT.md](results/positive_b3_coefficient_positivity/POSITIVE_B3_COEFFICIENT_POSITIVITY_REPORT.md):
+  exhaustive exact check of Dunfield--Tiozzo Conjecture 7.10 through positive
+  word length 20.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.

@@ -1559,3 +1559,34 @@ circular discriminant-angle/braid chain. The derivation and literature audit
 are in `DISCRIMINANT_ANGULAR_CLOCK_NOVELTY_AUDIT.md`. Exact endpoint
 conditioning changes the law and requires a separate angular-drift analysis;
 T57 is not asserted as a matrix-bridge theorem.
+
+## Published Positive-B3 Target
+
+## C47. Dunfield--Tiozzo Coefficient Positivity
+
+For a positive 3-braid word `w` of length `2m` whose standard closure is a
+knot, write
+
+```text
+det(B_t(w)-I) = t^m f(t+t^-1)
+```
+
+and
+
+```text
+h(y) = Re(i^-m f(iy)) = sum_k b_k y^(m-2k).
+```
+
+Then every `b_k` is positive.
+
+**Provenance:** published Conjecture 7.10 of Dunfield--Tiozzo (2025); the
+repository does not claim authorship.
+
+**Evidence:** exact exhaustive enumeration found no counterexample among
+932,060 one-component positive words through length 20. The smallest observed
+coefficient was 1.
+
+**Status:** `open_with_bounded_exact_no_counterexample`.
+
+**Falsifier:** any positive word satisfying the knot-closure condition with
+some `b_k <= 0`.

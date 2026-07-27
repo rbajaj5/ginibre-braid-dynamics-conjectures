@@ -112,6 +112,7 @@
 | C44 | Overlap-marked near-discriminant encounters have a Ginibre Boltzmann limit | `open` | Scaling, augmented state, and kinetic kernel remain unspecified |
 | C45 | Non-tree encounter molecules have negligible twisted weight | `open` | No Ginibre recollision or cutting estimate exists |
 | C46 | Ising pair-winding characters close under the limiting kinetic equation | `open` | Depends on C44-C45 and loss of encounter-history memory |
+| C47 | Dunfield--Tiozzo positive-B3 transformed coefficients are all positive | `open_with_bounded_exact_no_counterexample` | Published Conjecture 7.10; exact exhaustive check through word length 20 found no counterexample |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

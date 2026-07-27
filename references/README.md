@@ -1,5 +1,37 @@
 # Primary References
 
+The machine-readable literature-open-problem index is
+[`conjecture_source_index_v2.csv`](conjecture_source_index_v2.csv). It keeps
+published conjectures, published questions, empirical ansatzes, and
+repository-derived targets distinct.
+
+## Random Knots And Positive Three-Braids
+
+- Nathan M. Dunfield and Giulio Tiozzo, "Roots of Alexander polynomials of
+  random positive 3-braids," *Advances in Mathematics* 471 (2025), 110254.
+  https://arxiv.org/abs/2402.06771
+- Chaim Even-Zohar, "Models of Random Knots," *Journal of Applied and
+  Computational Topology* 1 (2017), 263-296.
+  https://arxiv.org/abs/1711.10470
+- Nicholas Owad and Anastasiia Tsvietkova, "Random meander model for links"
+  (2022).
+  https://arxiv.org/abs/2205.03451
+- Marthe de Crouy-Chanel and Damien Simon, "Random knots in three-dimensional
+  three-colour percolation: numerical results and conjectures" (2018).
+  https://arxiv.org/abs/1811.09066
+- A. Xiong, A. J. Taylor, M. R. Dennis, and S. G. Whittington, "Knot
+  probabilities in equilateral random polygons" (2021).
+  https://arxiv.org/abs/2108.07197
+- Jason Cantarella, Tetsuo Deguchi, Henrik Schumacher, Clayton Shonkwiler, and
+  Erica Uehara, "Random knotting in very long off-lattice self-avoiding
+  polygons" (2026).
+  https://arxiv.org/abs/2601.04102
+- Jason Cantarella, Harrison Chapman, and Matt Mastin, "Knot Probabilities in
+  Random Diagrams" (2015).
+  https://arxiv.org/abs/1512.05749
+- Harrison Chapman, "Slipknotting in Random Diagrams" (2018).
+  https://arxiv.org/abs/1803.07114
+
 ## Ginibre Ensembles and Matrix Dynamics
 
 - Jean Ginibre, "Statistical ensembles of complex, quaternion, and real
