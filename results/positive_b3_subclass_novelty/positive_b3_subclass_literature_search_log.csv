@@ -9,3 +9,6 @@ Stoimenow,2006,closed 3-braid structure and Alexander constraints,"Broader struc
 Lee--Vafaee,2019,Alexander constraints for closed 3-braid L-space knots,"Uses Burau/Jones formulas for three-braid Alexander coefficients; no C7.10 transform.",false,https://arxiv.org/abs/1911.01289
 Cohen et al.,2026,citing paper,"Cites Dunfield--Tiozzo for a signature central limit theorem; no C7.10 subclass result.",false,https://arxiv.org/abs/2604.21107
 Elzenaar--Gong--Martin--Schillewaert,2024,citing paper,"Compares Alexander-root plots with Farey-polynomial plots; no C7.10 subclass result.",false,https://arxiv.org/abs/2405.15970
+Pardon,2011,knot distortion and cabling,"Geometric lower bounds for torus knots and cables; no positive-three-braid Alexander coefficient or C7.10 transform result.",false,https://arxiv.org/abs/1010.1972
+Pardon,2012,Lee-homology link concordance invariant,"Link concordance filtration and cobordism bounds; mathematically distinct from the transformed Alexander-coefficient problem.",false,https://www.math.stonybrook.edu/~jpardon/manuscripts/07_leeconcordance.pdf
+Pardon,2011-2012,random polygon central limit theorems,"Studies planar convex-hull area and vertex counts rather than random polygonal knots or braid closures.",false,https://www.math.stonybrook.edu/~jpardon/manuscripts.html
