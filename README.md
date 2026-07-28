@@ -182,6 +182,12 @@ promoted to asymptotic theorems.
 - [DEHN_TWIST_DWELL_BLOCK_THEOREM.md](DEHN_TWIST_DWELL_BLOCK_THEOREM.md):
   the exact `trace=2-ab` two-block phase diagram, repository motif
   classifications, and the balanced opposite-sign dwell optimum.
+- [DEHN_TWIST_ITERATE_GROWTH_THEOREM.md](DEHN_TWIST_ITERATE_GROWTH_THEOREM.md):
+  exact linear-versus-exponential homology growth for the parabolic `1122`
+  and hyperbolic `11 -2 -2` fixtures.
+- [VISUAL_EVIDENCE_POLICY.md](VISUAL_EVIDENCE_POLICY.md):
+  the generation, threshold, provenance, analysis, and limitation gate for
+  every 2D or 3D figure used as supporting evidence.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -282,6 +288,9 @@ promoted to asymptotic theorems.
 - [results/dehn_twist_dwell_blocks/DEHN_TWIST_DWELL_BLOCK_REPORT.md](results/dehn_twist_dwell_blocks/DEHN_TWIST_DWELL_BLOCK_REPORT.md):
   exact two-block motif table, 1,024-row exponent regression, and
   fixed-dwell-budget stretch optima.
+- [results/dehn_twist_visual_evidence/DEHN_TWIST_VISUAL_EVIDENCE_REPORT.md](results/dehn_twist_visual_evidence/DEHN_TWIST_VISUAL_EVIDENCE_REPORT.md):
+  an exact 2D trace phase diagram and provenance-gated 3D torus illustration
+  of parabolic versus hyperbolic Dehn-twist iterate growth.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -296,6 +305,8 @@ promoted to asymptotic theorems.
   arbitrary-precision oracle.
 - `src/dehn_twist_dwell.py`: exact two-block matrices, modular trace type,
   stretch factor, entropy, and fixed-budget optimizer.
+- `src/dehn_twist_visual_evidence.py`: exact homology iterates, closed growth
+  fixtures, and sampled standard-torus curves for reproducible figures.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -330,6 +341,7 @@ python scripts/check_twist_projection_fingerprints.py
 python scripts/check_pardon_tropical_profiles.py
 py -3.12 gpu_dehn_twist_actor_pilot.py
 python scripts/check_dehn_twist_dwell_blocks.py
+python scripts/generate_dehn_twist_visual_evidence.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,

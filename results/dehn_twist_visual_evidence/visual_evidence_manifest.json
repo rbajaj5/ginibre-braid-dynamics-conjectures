@@ -1,0 +1,55 @@
+{
+  "generated_utc": "2026-07-28T01:07:19.271950+00:00",
+  "python_version": "3.12.10",
+  "numpy_version": "2.4.2",
+  "matplotlib_version": "3.10.8",
+  "generator": "scripts\\generate_dehn_twist_visual_evidence.py",
+  "generator_sha256": "527b468801377ce3446b32f4647c1573e39ba04f9252ca1a6ecc65c526a72bd7",
+  "parameters": {
+    "max_abs_exponent": 12,
+    "max_iteration": 8,
+    "torus_samples": 4096,
+    "major_radius": 2.2,
+    "minor_radius": 0.7,
+    "random_seed": null
+  },
+  "thresholds": {
+    "elliptic": "abs(trace) < 2",
+    "parabolic": "abs(trace) == 2",
+    "hyperbolic": "abs(trace) > 2"
+  },
+  "hypothesis": "two-block trace type predicts linear versus exponential homology growth for the selected parabolic and hyperbolic motifs",
+  "figure_claims": {
+    "dehn_twist_phase_diagram_2d.png": "visualizes the exact trace classification on a bounded grid",
+    "dehn_twist_torus_iterates_3d.png": "illustrates exact primitive homology iterates on a chosen torus"
+  },
+  "limitations": [
+    "mapping-class homology shadows do not classify braid closures",
+    "the 3D torus embedding is illustrative rather than variational",
+    "sampled turn angles are not smooth-curvature certificates",
+    "no knot count or final validation status is changed"
+  ],
+  "all_exact_iterate_checks_pass": true,
+  "artifacts": {
+    "dehn_twist_phase_diagram_data.csv": {
+      "bytes": 98062,
+      "sha256": "bb766ebe2e128ed907097675acc3143ec88a624205fa9394d66284a4ecc64758"
+    },
+    "dehn_twist_iterate_growth.csv": {
+      "bytes": 3100,
+      "sha256": "55c81fa9ef2f501c05273924e8acf1a6216fe3690d9011bc50ed6bca63bb1231"
+    },
+    "dehn_twist_phase_diagram_2d.png": {
+      "bytes": 86533,
+      "sha256": "72fb68402ea2fa57d1bf637cb8787a74015d4d7047334e76a514fd768b6c11cc"
+    },
+    "dehn_twist_torus_iterates_3d.png": {
+      "bytes": 424588,
+      "sha256": "4301ad7bc04c2d05efc930c681fd5d40afc2d41c8306fe649f4c2b351fb11e61"
+    },
+    "DEHN_TWIST_VISUAL_EVIDENCE_REPORT.md": {
+      "bytes": 3164,
+      "sha256": "c444801edcdcbfbaa579c5deb4ce6a513e2c53658543f785acd76aa61d02b934"
+    }
+  }
+}
