@@ -114,6 +114,9 @@ promoted to asymptotic theorems.
 - [FINITE_QUOTIENT_RANDOMNESS.md](FINITE_QUOTIENT_RANDOMNESS.md):
   finite arithmetic projections, IID expander baselines, entropy boundaries,
   and source-dependent randomness conjectures.
+- [GQ2_STYLE_BRAID_VERIFICATION_GATE.md](GQ2_STYLE_BRAID_VERIFICATION_GATE.md):
+  finite-shadow falsification, exact B3 equality, closure-scope warnings, and
+  a formalization/axiom ledger modeled on the Q2 presentation workflow.
 - [CONTROLLED_BRAID_SANDBOX.md](CONTROLLED_BRAID_SANDBOX.md):
   target-braid synthesis, clearance-tube assurance, Brownian-bridge fidelity,
   and the classical-versus-anyonic computation boundary.
