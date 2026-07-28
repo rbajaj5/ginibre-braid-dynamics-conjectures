@@ -1,0 +1,16 @@
+rank,target_id,provenance,current_status,has_cardinal_priority_score,boltzmann_allocation_permitted
+1,LQ1,published_open_conjecture,partial_exact_proofs_T58_T59_and_bounded_search,False,False
+2,LQ2,published_open_question,not_started,False,False
+3,LQ3,published_open_conjecture,not_started,False,False
+4,C50,explicit_literature_expectation_specialized_to_p_3,restricted_standard_family_linear_bound_proved_global_question_open,False,False
+5,LQ4,published_open_conjecture,not_started,False,False
+6,LQ5,published_open_conjecture,not_started,False,False
+7,LQ6,published_open_conjecture,not_started,False,False
+8,LQ7,published_open_conjecture_with_large_scale_evidence,not_started,False,False
+9,LQ8,published_open_conjecture,not_started,False,False
+10,LQ9,published_open_question,not_started,False,False
+11,LQ10,published_empirical_ansatz,not_started,False,False
+12,LQ11,published_empirical_observation,not_started,False,False
+13,LQ12,published_open_conjecture_in_another_model,not_started,False,False
+14,C48,published_open_question,Studer_sublinear_upper_bound_only,False,False
+15,C49,published_open_question,restricted_regular_regime_proved_T73_low_regularity_gap_open,False,False

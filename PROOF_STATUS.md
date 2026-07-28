@@ -168,6 +168,10 @@
 | C66 | Local discriminant-complement driver loops have a noncentral braid-monodromy image | `open` | T91 removes the global frame channel; no local-block monodromy image has been computed |
 | T92 | Bounded finite-shadow braid languages admit exact word-uniform generation with an NP oracle | `proved_exact_from_published_result` | Bellare-Goldreich-Petrank uniform NP-witness generation |
 | C67 | Canonical witnesses enable quotient-uniform braid or closure generation | `open` | Word-uniform laws retain presentation and closure multiplicity bias |
+| T93 | Unrestricted ordinal research-priority aggregation obeys Arrow's impossibility boundary | `proved_exact_from_published_result` | Direct specialization of Arrow's theorem plus a Condorcet-cycle fixture |
+| T94 | Entropy-regularized cardinal research allocation is the Boltzmann softmax law | `proved_exact_from_standard_results` | Strict concavity, KKT stationarity, and exponential-family derivatives |
+| T95 | Fixed-score SPMA allocation gains expected score by `eta` times score variance | `proved_exact_from_published_update` | Exact simplex preservation and one-step expectation expansion |
+| T96 | Boltzmann selection at `beta=epsilon/(2 Delta_u)` is differentially private | `proved_exact_from_published_result` | Dwork-Roth exponential mechanism and finite-range utility bound |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

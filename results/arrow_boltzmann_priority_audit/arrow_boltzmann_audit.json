@@ -1,0 +1,83 @@
+{
+  "theorem_boundary": {
+    "arrow_applies_to_unrestricted_complete_ordinal_aggregation": true,
+    "arrow_directly_applies_to_current_editorial_queue": false,
+    "reasons_current_queue_leaves_arrow_domain": [
+      "hard evidence and provenance gates",
+      "cardinal evidence dimensions",
+      "abstention and unranked items",
+      "no independence-of-irrelevant-alternatives claim",
+      "no unrestricted-domain neutrality claim"
+    ]
+  },
+  "condorcet_fixture": {
+    "cycles": [
+      [
+        "A",
+        "B",
+        "C"
+      ]
+    ],
+    "pairwise_counts": {
+      "A>B": 2,
+      "A>C": 1,
+      "B>A": 1,
+      "B>C": 2,
+      "C>A": 2,
+      "C>B": 1
+    },
+    "passed": true
+  },
+  "borda_spoiler_fixture": {
+    "full_scores": {
+      "A": 7,
+      "C": 2,
+      "B": 6
+    },
+    "full_order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "reduced_scores": {
+      "A": 2,
+      "B": 3
+    },
+    "reduced_order": [
+      "B",
+      "A"
+    ],
+    "winner_reversal": true
+  },
+  "boltzmann_fixture": {
+    "scores_are_synthetic_cardinal_values_not_queue_ranks": true,
+    "beta_sweep_expected_score_nondecreasing": true,
+    "beta_sweep_entropy_nonincreasing": true,
+    "score_shift_invariance_max_error": 0.0,
+    "softmax_is_fairness_proof": false
+  },
+  "spma_fixed_score_fixture": {
+    "scores_are_synthetic_cardinal_values_not_queue_ranks": true,
+    "eta": 0.25,
+    "iterations": 8,
+    "expected_score_gain_identity_max_error": 7.494005416219807e-16,
+    "simplex_sum_error": 1.1102230246251565e-16,
+    "published_convergence_claim_transferred_to_research_queue": false
+  },
+  "exponential_mechanism_fixture": {
+    "epsilon": 1.0,
+    "utility_sensitivity": 1.0,
+    "beta": 0.5,
+    "max_absolute_output_log_ratio": 0.45981810515584826,
+    "epsilon_dp_bound_verified": true,
+    "privacy_implies_fairness": false
+  },
+  "current_queue": {
+    "path": "references\\conjecture_source_index_v2.csv",
+    "target_count": 15,
+    "ranks_unique": true,
+    "ranks_contiguous": true,
+    "cardinal_priority_scores_available": false,
+    "boltzmann_allocation_status": "blocked_pending_declared_cardinal_scores"
+  }
+}

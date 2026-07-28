@@ -2947,3 +2947,93 @@ remove conjugacy, Markov, or closure multiplicities.
 **Falsifier:** unavoidable superpolynomial witness size or verification cost,
 or a declared canonical relation that still assigns unequal witness
 multiplicities to target objects.
+
+## T93. Arrow Obstruction for Unrestricted Research-Priority Rankings
+
+For at least three research targets, no unrestricted aggregation of complete
+transitive reviewer rankings can itself always be complete and transitive
+while satisfying weak Pareto, independence of irrelevant alternatives, and
+non-dictatorship.
+
+**Provenance:** `direct_specialization_of_Arrow_impossibility_theorem`.
+
+**Status:** `proved_exact_from_published_result`.
+
+**Evidence:** `ARROW_BOLTZMANN_RESEARCH_PRIORITY_BOUNDARY.md`,
+`scripts/check_arrow_boltzmann_priority.py`, and
+`tests/test_arrow_boltzmann_priority.py`.
+
+**Scope:** The result concerns ordinal social-welfare aggregation. It does not
+invalidate evidence gates, partial orders, declared cardinal scores, or an
+explicit editorial research schedule.
+
+## T94. Entropy-Regularized Cardinal Research Allocation
+
+For finite declared scores `s_i` and `beta > 0`, the unique maximizer over the
+probability simplex of
+
+```text
+sum_i p_i s_i + H(p)/beta
+```
+
+is `p_i = exp(beta s_i)/sum_j exp(beta s_j)`. Its expected score has derivative
+`Var_beta(s)`, while its entropy has derivative `-beta Var_beta(s)`.
+
+**Provenance:** `standard_KKT_and_exponential_family_identity`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `ARROW_BOLTZMANN_RESEARCH_PRIORITY_BOUNDARY.md`,
+`scripts/check_arrow_boltzmann_priority.py`, and
+`tests/test_arrow_boltzmann_priority.py`.
+
+**Scope:** This is a cardinal divisible-budget allocation rule. It neither
+turns ordinal ranks into justified utilities nor proves distributive fairness.
+
+## T95. Fixed-Score SPMA Research-Allocation Identity
+
+For a probability allocation `p`, fixed scores `s`, mean score `mu`, and an
+admissible nonnegative step,
+
+```text
+p_i^+ = p_i (1 + eta (s_i-mu))
+```
+
+stays in the probability simplex and increases expected score by exactly
+`eta Var_p(s)`.
+
+**Provenance:** `elementary_corollary_of_the_SPMA_bandit_update`.
+
+**Status:** `proved_exact_from_published_update`.
+
+**Evidence:** `ARROW_BOLTZMANN_RESEARCH_PRIORITY_BOUNDARY.md`,
+`scripts/check_arrow_boltzmann_priority.py`, and
+`tests/test_arrow_boltzmann_priority.py`.
+
+**Scope:** Scores are fixed and exact. The identity is not a fairness result,
+an exploration guarantee, or a convergence theorem for the current
+nonstationary research queue.
+
+## T96. Private Boltzmann Selection from Sensitive Utilities
+
+For a finite target range and a utility of global sensitivity `Delta_u > 0`,
+the Boltzmann selection rule with
+
+```text
+beta = epsilon/(2 Delta_u)
+```
+
+is `epsilon`-differentially private and obeys the standard exponential
+mechanism utility tail.
+
+**Provenance:** `direct_specialization_of_the_exponential_mechanism`.
+
+**Status:** `proved_exact_from_published_result`.
+
+**Evidence:** `ARROW_BOLTZMANN_RESEARCH_PRIORITY_BOUNDARY.md`,
+`scripts/check_arrow_boltzmann_priority.py`, and
+`tests/test_arrow_boltzmann_priority.py`.
+
+**Scope:** The result requires an explicit database adjacency relation,
+sensitivity bound, and privacy budget. Privacy does not establish fairness,
+truthfulness, or a canonical ordinal consensus.

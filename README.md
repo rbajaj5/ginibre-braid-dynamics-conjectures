@@ -710,6 +710,19 @@ conditioned on success from generator failure and shows explicitly why
 word-uniform sampling remains multiplicity-biased after projection to braid
 or closure quotients. See `NP_WITNESS_BRAID_GENERATION_BOUNDARY.md`.
 
+The research-priority aggregation note separates Arrow's ordinal impossibility
+boundary from entropy-regularized cardinal allocation. A Condorcet fixture and
+a Borda spoiler fixture show why reviewer rankings should not be silently
+collapsed into one neutral order. A KKT calculation gives the Boltzmann
+softmax rule for declared cardinal research scores, but the repository blocks
+that allocation on the current queue because no cardinal priority scores have
+been declared. The same note derives the exact one-step score improvement for
+the fixed-score bandit SPMA update, while declining to transfer its published
+convergence guarantees to nonstationary research assessment. It also records
+the Dwork-Roth exponential mechanism as a private Boltzmann selector when
+utility sensitivity and a privacy budget are declared. See
+`ARROW_BOLTZMANN_RESEARCH_PRIORITY_BOUNDARY.md`.
+
 The liquid-neural-control note evaluates a third-party LTC/CfC implementation
 without adopting it as a dependency. A continuous-time network may be useful
 as an adaptive proposal policy for dwell, drift, or well parameters, but it
