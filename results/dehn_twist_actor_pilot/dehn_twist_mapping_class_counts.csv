@@ -1,0 +1,6 @@
+word_length,mapping_class_shadow,word_count,fraction
+10,central_minus_identity,7560,0.00720977783203125
+10,elliptic_periodic_shadow,255684,0.24383926391601562
+10,hyperbolic_pseudo_anosov_shadow,568524,0.5421867370605469
+10,identity_homology_shadow,25804,0.024608612060546875
+10,parabolic_reducible_shadow,191004,0.18215560913085938

@@ -1890,6 +1890,52 @@ aggregate winding but only `14/192` exact adjacent-scale clearance
 certificates.  A paired 13,824-row CUDA follow-up found that a
 clearance-weighted fine-scale velocity score had pooled instability AUC
 `0.7125` but only `0.5428` after stratifying by configuration and refinement.
+
+## T65. Ordered Dehn-Twist Ledger
+
+For a primitive torus curve `v=(p,q)`, symplectic form
+`J=[[0,1],[-1,0]]`, and integer `k`, define
+
+```text
+T_v^k = I + k v(v^T J).
+```
+
+Then `det(T_v^k)=1`, twists on the same curve add their powers, and the
+standard curves `a=(1,0)` and `b=(0,1)` give matrices `A,B` satisfying
+`ABA=BAB`. Consequently an ordered B3 word defines an exact `SL(2,Z)`
+mapping-class ledger. This ledger retains order information lost by separate
+generator exponent sums: `A^2 B^2 != ABAB`.
+
+The ledger is not complete. Direct multiplication gives `(AB)^3=-I` and
+`(AB)^6=I`, so the nonempty central word `(sigma1 sigma2)^6` collides with the
+empty word in this representation.
+
+**Provenance:** `standard_genus_one_dehn_twist_action_plus_exact_repository_fixtures`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** The matrix identities follow from the rank-one nilpotent
+formula. `tests/test_dehn_twist_actors.py` checks the braid relation, power
+addition, naturality, order sensitivity, and kernel fixture. The bounded
+actor pilot exhaustively evaluated all `4^10` signed B3 words, with 128
+arbitrary-precision oracle checks and no failures.
+
+## C52. Clearance-Gated Mapping-Class Cocycle Limit
+
+Can a time-refined, clearance-certified local spectral B3 path be packetized
+into an ordered Dehn-twist ledger whose distribution converges in every fixed
+finite quotient `SL(2,Z/mZ)`? If so, can its limiting generator be expressed
+through local eigenvalue gaps and eigenvector-overlap clocks rather than an
+IID word surrogate?
+
+**Provenance:** `repository_configuration_space_mapping_class_question`.
+
+**Status:** `open`.
+
+**Evidence:** T22 and T64 supply path-stability gates, while T65 supplies the
+exact ordered cocycle and T15 supplies surjectivity of its modular image. No
+packetization convergence, Markov property, or overlap-driven generator has
+been proved.
 The ODE trajectories are negative controls, not Miller--Sheffield flow lines.
 
 **Falsifier:** the proposed observable is not tight under a calibrated

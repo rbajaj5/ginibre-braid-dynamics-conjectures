@@ -1,0 +1,2 @@
+word_length,actor_count,reaction_rounds_per_actor,messages_processed,unique_sl2z_matrices,matrix_collision_count,exponent_classes,exponent_classes_with_order_splitting,largest_absolute_trace,largest_absolute_matrix_entry,cpu_oracle_checks,cpu_oracle_failures,elapsed_seconds,actors_per_second,messages_per_second
+10,1048576,10,10485760,6134,1042442,121,117,123,89,128,0,4.638624199986225,226053.2336297288,2260532.336297288

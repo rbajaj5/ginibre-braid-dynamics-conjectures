@@ -67,6 +67,7 @@
 | T62 | Every displayed torus-of-revolution embedding of `T(3,n)` has distortion at least `pi n/4` | `proved_exact_restricted_embedding_family` | Total length, an arclength-antipodal pair, and the containing-ball diameter |
 | T63 | Axis action divided by twice the diameter bounds distortion; every standard torus-of-revolution `T(p,q)` has distortion greater than `pi abs(q)/4` | `proved_exact_restricted_embedding_family` | Unit-comass angular one-form, exact period integral, and arclength antipodes |
 | T64 | A perturbation smaller than relative-path clearance preserves closed pair winding and bounds open pair-angle change | `proved_exact_elementary` | Straight-line puncture-avoiding homotopy and endpoint angle geometry |
+| T65 | Ordered primitive-curve Dehn twists give an exact B3 mapping-class ledger that retains some packet order but kills `(sigma1 sigma2)^6` | `proved_exact_from_standard_results` | Symplectic transvection formula, braid relation, kernel fixture, and exact actor regression |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -124,6 +125,7 @@
 | C49 | Polygonal and rectifiable knot distortion infima agree | `published_open_question` | Pardon (2011) |
 | C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `open_after_restricted_standard_embedding_progress` | Hill's fixed-`p` expectation and `O(n/log n)` upper construction; T62 proves restricted linear growth; a 1,296-candidate topology-preserving CUDA study through `q=49` found improved sampled upper candidates but no bounded sequence, and the advantage narrowed after `q=25` |
 | C51 | A clearance-separated winding or braid-shadow observable converges along a calibrated discrete-GFF-to-SLE approximation | `research_question_novelty_uncertain` | T64 gives continuity only after a valid curve-level scaling limit is supplied |
+| C52 | Clearance-certified local spectral paths have convergent ordered Dehn-twist cocycles in fixed modular quotients | `open` | Exact cocycle and stability gates exist; packetization and overlap-driven limiting generator do not |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

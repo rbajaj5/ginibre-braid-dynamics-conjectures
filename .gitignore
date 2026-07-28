@@ -11,3 +11,4 @@ results/c50_gpu_isotopy_*.stderr.log
 results/braid_wavelet_quantum_smoke/
 results/imaginary_geometry_multiscale_smoke/
 results/imaginary_geometry_clearance_sensitivity_smoke/
+results/dehn_twist_actor_smoke/

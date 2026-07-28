@@ -221,6 +221,13 @@ with root measures from endpoint-conditioned spectral braids after matching
 word length and positivity. That is a repository-generated comparison, not a
 published conjecture.
 
+C52 adds a second repository-generated target: a clearance-gated ordered
+Dehn-twist cocycle in fixed `SL(2,Z/mZ)` quotients. It is native to the
+configuration-space/Ginibre program, but it is not inserted into the ranked
+literature queue because no source located in this branch states that
+conjecture. T65 supplies the exact observable, not the proposed stochastic
+limit.
+
 ## Current Decision
 
 Continue LQ1 symbolically. Implement LQ2 or LQ3 next because both admit exact

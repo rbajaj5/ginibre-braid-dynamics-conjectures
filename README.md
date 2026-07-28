@@ -175,6 +175,10 @@ promoted to asymptotic theorems.
   the discrete/continuum boundary for GFF flow visualizations, an exact
   clearance certificate for multiscale pair winding, and a CUDA refinement
   audit that never promotes mollified ODE paths to SLE.
+- [DEHN_TWIST_ACTOR_MAPPING_CLASS_FRAMEWORK.md](DEHN_TWIST_ACTOR_MAPPING_CLASS_FRAMEWORK.md):
+  ordered Dehn-twist mailboxes, the exact genus-one mapping-class action, a
+  goroutine/CUDA control-data-plane split, and the representation's central
+  kernel boundary.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -269,6 +273,9 @@ promoted to asymptotic theorems.
   13,824-row paired CUDA test showing that a pooled fine-scale susceptibility
   score is largely parameter-confounded after within-refinement
   stratification.
+- [results/dehn_twist_actor_pilot/DEHN_TWIST_ACTOR_PILOT_REPORT.md](results/dehn_twist_actor_pilot/DEHN_TWIST_ACTOR_PILOT_REPORT.md):
+  exact relation fixtures and a bounded actor census of all signed B3 words
+  of length 10 in the genus-one mapping-class shadow.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -278,6 +285,9 @@ promoted to asymptotic theorems.
   proxies, batched mollified-flow integration, pair winding, and exact
   adjacent-scale clearance certificates, plus frozen-path increment
   sensitivity diagnostics.
+- `src/dehn_twist_actors.py`: primitive-curve symplectic transvections,
+  ordered actor mailboxes, exact 2x2 batch arithmetic, and a Python
+  arbitrary-precision oracle.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -310,6 +320,7 @@ python scripts/check_discriminant_angular_clock_claims.py
 python scripts/check_ising_boltzmann_claims.py
 python scripts/check_twist_projection_fingerprints.py
 python scripts/check_pardon_tropical_profiles.py
+py -3.12 gpu_dehn_twist_actor_pilot.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,
@@ -457,6 +468,14 @@ remains open. The exact amplitude threshold is stronger than a no-winding
 claim: below it the complete braid is trivial, forcing an identity atom in
 every quotient. Deterministic projection can expose or discard dependence but
 cannot create entropy.
+
+The Dehn-twist actor layer gives this arithmetic shadow a mapping-class and
+systems interpretation. Primitive-curve twist messages act exactly on torus
+homology, and synchronous mailbox order retains noncommutative information
+that pair-winding totals lose. The exhaustive length-10 census is bounded
+evidence about the implementation, not a group-growth theorem. The central
+kernel fixture `(sigma1 sigma2)^6 -> I` is retained prominently: equal actor
+states do not prove equal braids, mapping classes, or knot closures.
 
 ## Research Discipline
 
