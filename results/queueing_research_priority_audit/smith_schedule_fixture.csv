@@ -1,0 +1,7 @@
+order,weighted_completion_cost,is_score_descending,is_smith_order
+A>B>C,605.0,True,False
+A>C>B,608.0,False,False
+B>A>C,408.0,False,False
+B>C>A,314.0,False,True
+C>A>B,514.0,False,False
+C>B>A,317.0,False,False

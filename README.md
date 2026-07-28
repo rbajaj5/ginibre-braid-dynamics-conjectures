@@ -723,6 +723,24 @@ the Dwork-Roth exponential mechanism as a private Boltzmann selector when
 utility sensitivity and a privacy budget are declared. See
 `ARROW_BOLTZMANN_RESEARCH_PRIORITY_BOUNDARY.md`.
 
+The queueing boundary then separates budget allocation from execution order.
+For finite known jobs it records Smith's weighted-completion rule; for
+stochastic FCFS work it records the Pollaczek-Khinchine second-moment penalty
+and checks it with seeded event-driven simulations. The note distinguishes a
+measure-theoretic event from a simulation event and does not transfer
+single-server size-aware optimality to unknown-size or multiserver workloads.
+It also treats workload uncertainty as a measure on service-time measures and
+separates a frozen random environment from a jobwise mixture law.
+See `QUEUEING_RESEARCH_ALLOCATION_BOUNDARY.md`.
+
+The C50 LDA covariate branch treats each completed extended-`q` optimization
+as a bag of discretized configuration and learned-parameter tokens. Topic
+count is selected by leave-one-`q`-out perplexity. Because topic proportions
+lie on a simplex, the branch uses ILR coordinates before regularized
+Mahalanobis analysis and keeps geometric outcomes out of topic construction.
+The resulting topics and outliers are descriptive and do not alter C50. See
+`LDA_SIMPLEX_MAHALANOBIS_BOUNDARY.md`.
+
 The liquid-neural-control note evaluates a third-party LTC/CfC implementation
 without adopting it as a dependency. A continuous-time network may be useful
 as an adaptive proposal policy for dwell, drift, or well parameters, but it

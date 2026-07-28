@@ -3037,3 +3037,78 @@ mechanism utility tail.
 **Scope:** The result requires an explicit database adjacency relation,
 sensitivity bound, and privacy budget. Privacy does not establish fairness,
 truthfulness, or a canonical ordinal consensus.
+
+## T97. Smith Ordering for Finite Research Batches
+
+For positive deterministic processing times and weights, ordering a
+single-server nonpreemptive batch by nondecreasing processing-time/weight ratio
+minimizes total weighted completion time.
+
+**Provenance:** `classical_Smith_scheduling_rule`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `QUEUEING_RESEARCH_ALLOCATION_BOUNDARY.md`,
+`scripts/check_queueing_research_priority.py`, and
+`tests/test_queueing_research_priority.py`.
+
+**Scope:** This is a finite known-size scheduling theorem. It is not a policy
+for stochastic arrivals, unknown proof runtimes, multiple servers, or fairness.
+
+## T98. FCFS M/G/1 Service-Variability Penalty
+
+In a stable FCFS `M/G/1` queue,
+
+```text
+E[W] = lambda E[S^2]/(2(1-lambda E[S])).
+```
+
+At fixed arrival rate and service mean, expected waiting grows linearly with
+the service-time second moment.
+
+**Provenance:** `classical_Pollaczek_Khinchine_formula`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `QUEUEING_RESEARCH_ALLOCATION_BOUNDARY.md`,
+`scripts/check_queueing_research_priority.py`, and
+`tests/test_queueing_research_priority.py`.
+
+**Scope:** The formula assumes Poisson arrivals, one server, FCFS, independent
+service times, and stability. Simulations only regression-check the fixture.
+
+## T99. Frozen Deterministic Service Regimes Exceed Their Mixture
+
+For a stable meta-distribution over deterministic service laws `delta_s`, the
+mean FCFS `M/G/1` waiting time obtained by freezing one regime for the whole
+queue is at least the mean wait under the jobwise mixture service law, with
+strict inequality unless the service duration is constant.
+
+**Provenance:** `elementary_corollary_of_Pollaczek_Khinchine`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `QUEUEING_RESEARCH_ALLOCATION_BOUNDARY.md`,
+`scripts/check_queueing_research_priority.py`, and
+`tests/test_queueing_research_priority.py`.
+
+**Scope:** The ordering uses deterministic scalar service regimes. For a
+general measure on service measures, the covariance term can have either sign.
+
+## T100. ILR Removes the Topic-Simplex Covariance Singularity
+
+An interior `K`-topic proportion has ordinary covariance rank at most `K-1`.
+An isometric log-ratio map into an orthonormal basis of the zero-sum subspace
+preserves Aitchison distance and permits covariance analysis in `R^(K-1)`.
+
+**Provenance:** `standard_compositional_data_geometry`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `LDA_SIMPLEX_MAHALANOBIS_BOUNDARY.md`,
+`scripts/analyze_c50_lda_covariates.py`, and
+`tests/test_c50_lda_covariates.py`.
+
+**Scope:** ILR fixes the structural simplex singularity. Finite-sample
+regularization, topic selection, association analysis, and interpretation
+remain model choices.

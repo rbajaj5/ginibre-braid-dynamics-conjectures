@@ -172,6 +172,10 @@
 | T94 | Entropy-regularized cardinal research allocation is the Boltzmann softmax law | `proved_exact_from_standard_results` | Strict concavity, KKT stationarity, and exponential-family derivatives |
 | T95 | Fixed-score SPMA allocation gains expected score by `eta` times score variance | `proved_exact_from_published_update` | Exact simplex preservation and one-step expectation expansion |
 | T96 | Boltzmann selection at `beta=epsilon/(2 Delta_u)` is differentially private | `proved_exact_from_published_result` | Dwork-Roth exponential mechanism and finite-range utility bound |
+| T97 | Processing-time/weight order minimizes weighted completion time for a finite batch | `proved_exact_from_standard_results` | Smith's adjacent-interchange rule |
+| T98 | FCFS M/G/1 mean waiting is linear in the service-time second moment | `proved_exact_from_standard_results` | Pollaczek-Khinchine formula |
+| T99 | Frozen deterministic service regimes have no smaller mean wait than their jobwise mixture | `proved_exact_from_standard_results` | Pollaczek-Khinchine plus positive association and Jensen |
+| T100 | ILR coordinates remove the structural covariance singularity of LDA topic proportions | `proved_exact_from_standard_results` | Simplex closure, Helmert basis, and Aitchison isometry |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

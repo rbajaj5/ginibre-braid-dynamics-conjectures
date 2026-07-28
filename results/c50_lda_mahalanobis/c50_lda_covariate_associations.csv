@@ -1,0 +1,6 @@
+ilr_coordinate,covariate,spearman_correlation,nominal_p_value_descriptive_only
+1,final_sampled_distortion,-0.7584119133260572,2.2364456899842904e-168
+1,baseline_over_final_ratio,0.34614316592550465,1.2821674584569047e-26
+1,sampled_action_bound,-0.5306993635755237,3.0515513140124277e-66
+1,min_axis_radius,0.2868883532115138,1.9470430132669763e-18
+1,min_nonlocal_chord,0.46733830241975227,8.272390868896601e-50
