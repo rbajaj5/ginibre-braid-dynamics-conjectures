@@ -659,6 +659,16 @@ repository does not reinterpret their visible confirmation rates as
 unconditional generator probabilities. See
 `results/selection_survivorship_audit/SELECTION_SURVIVORSHIP_AUDIT.md`.
 
+The sequential-depletion audit independently checks the residual-fraction swap
+identity, extremal orders, log-majorization sandwich, nonlinear curvature
+classification, precedence counterexample, and network context reversal. It
+then applies the objective retrospectively to completed GPU timing groups.
+Small-first minimizes the declared residual-fraction surrogate, but the report
+does not reinterpret that algebraic fact as a wall-clock speedup. Heterogeneous
+accelerator/host profiles exhibit state-dependent priority reversals, and the
+focused timing set retains its 24.9x outlier. See
+`results/sequential_depletion_experiment_audit/SEQUENTIAL_DEPLETION_EXPERIMENT_AUDIT.md`.
+
 The liquid-neural-control note evaluates a third-party LTC/CfC implementation
 without adopting it as a dependency. A continuous-time network may be useful
 as an adaptive proposal policy for dwell, drift, or well parameters, but it

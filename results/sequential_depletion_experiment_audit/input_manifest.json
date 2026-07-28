@@ -1,0 +1,24 @@
+{
+  "source_pdf": "C:\\Users\\anaxe\\Downloads\\sequential_depletion_ordering.pdf",
+  "source_pdf_sha256": "b03b04bc5c4a24a4bf2aeb3002d3520b1658bf38bbfc9092ca541bffd62c5f63",
+  "timing_inputs": [
+    {
+      "dataset": "goe_gue_local_b3_gpu_comparison",
+      "path": "C:\\Users\\anaxe\\Documents\\Codex\\2026-05-16\\revise-the-brownian-braid-prototype-to\\results_goe_gue_local_b3_gpu_comparison\\goe_gue_local_b3_timing.csv",
+      "sha256": "3a92eb2167d02b4f8517f9fafc53daeb61c9289faab921372b7003450cde0e70",
+      "group_count": 6
+    },
+    {
+      "dataset": "focused_gue_moderate_t256",
+      "path": "C:\\Users\\anaxe\\Documents\\Codex\\2026-05-16\\revise-the-brownian-braid-prototype-to\\results_pocket_potential_b3_driver_gpu_focused_gue_moderate_t256\\pocket_potential_b3_timing.csv",
+      "sha256": "31918cfc79ca39eb371ae9a16690a965c1ea8f72129af9bf9dc2114987731b98",
+      "group_count": 5
+    },
+    {
+      "dataset": "brownian_bridge_gpu_smoke",
+      "path": "C:\\Users\\anaxe\\Documents\\Codex\\2026-05-16\\revise-the-brownian-braid-prototype-to\\results_goe_gue_local_b3_brownian_bridge_gpu_smoke\\goe_gue_local_b3_brownian_bridge_timing.csv",
+      "sha256": "9c386b457a99863b3bdaccc5dbcf34bb42602451b61c2b71a82fcb17d70590a5",
+      "group_count": 2
+    }
+  ]
+}
