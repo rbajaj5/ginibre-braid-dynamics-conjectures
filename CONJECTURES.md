@@ -1803,6 +1803,12 @@ conjecture.
 This is the gate between increasingly fine polygonal convex-optimization
 models and the original rectifiable-curve invariant.
 
+**Restricted progress:** T73 proves distortion convergence for inscribed
+polygonal approximations of regular embedded curves and supplies same-knot
+approximations in the `C^(1,1)` regime. The published question remains open
+because the infimum defining `delta(K)` ranges over arbitrary rectifiable
+representatives, where distortion does not provide coercive regularity.
+
 ## C50. Positive-B3 Fixed-Index Distortion Analogue
 
 Does `distortion(T(3,n))` tend to infinity through `gcd(3,n)=1`?
@@ -2246,3 +2252,80 @@ a Boltzmann closure.
 **Falsifier:** Metastable reduction destroys generator order, collision-free
 sectors cannot be maintained uniformly under discretization, or target-braid
 probability has no robust intermediate-noise regime.
+
+## T73. Regular Polygonal Distortion Convergence
+
+Let `gamma:R/LZ->R^3` be a unit-speed `C^1` embedded loop, and let `eta_h`
+be its inscribed piecewise-linear interpolation on partitions of maximum
+mesh `h`. Then
+
+```text
+distortion(eta_h) -> distortion(gamma).
+```
+
+For `C^(1,1)` knots, a sufficiently fine sequence may be chosen ambient
+isotopic to `gamma`.
+
+**Provenance:** `standard_compactness_and_finite_total_curvature_isotopy`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `PARDON_POLYGONAL_DISTORTION_REGULARITY.md` gives the two-scale
+proof. `tests/test_polygonal_distortion_stability.py` checks the explicit
+near/far quotient envelopes.
+
+**Scope:** This is restricted progress around C49. It does not compare the
+polygonal infimum with pathological rectifiable representatives and does not
+solve Pardon's published question.
+
+## T74. Projective-Character Braid-Law Certificate
+
+For probability laws `mu,nu` on `B3`, reduce the Dehn matrix modulo a prime
+`p` and let it act on `P^1(F_p)`. With normalized permutation character
+
+```text
+phi_p(beta)=#Fix(rho_p(beta))/(p+1),
+```
+
+we have
+
+```text
+TV(mu,nu)
+ >= |E_mu[phi_p]-E_nu[phi_p]|.
+```
+
+**Provenance:** `standard_bounded_character_total_variation_inequality`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `PROJECTIVE_CHARACTER_BRAID_LAW_CERTIFICATES.md` gives the
+proof and an exact pure-B3 witness. The witness laws have equal pair winding
+but character lower bounds `1`, `5/6`, and `1` at primes 3, 5, and 7.
+
+**Scope:** A positive gap proves two braid laws differ. A zero gap is
+inconclusive, and no closure or knot-type conclusion follows automatically.
+
+## T75. Yablo Bounded-Horizon Escape
+
+For the finite Boolean tail operator
+
+```text
+(F_N x)_n = AND_{n<k<=N} NOT x_k,
+```
+
+with an empty conjunction equal to true, the unique fixed point is
+`x^(N)=(0,...,0,1)`. These fixed points are not compatible under restriction.
+They converge coordinatewise to the all-zero sequence, which violates every
+equation in the corresponding infinite system. The infinite system has no
+Boolean solution.
+
+**Provenance:** `direct_finite_truncation_of_yablo_1993`.
+
+**Status:** `proved_exact_from_published_construction`.
+
+**Evidence:** `YABLO_TAIL_DEPENDENCY_BOUNDARY.md` gives the proof.
+`tests/test_yablo_tail_dependencies.py` checks finite uniqueness, restriction
+incompatibility, and failure of the coordinatewise limit.
+
+**Scope:** This is a logic and bounded-horizon assurance fixture, not a knot,
+braid, Ginibre, or probabilistic theorem. No literature novelty is claimed.

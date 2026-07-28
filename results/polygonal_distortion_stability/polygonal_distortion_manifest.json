@@ -1,0 +1,14 @@
+{
+  "generated_utc": "2026-07-28T02:33:56.548693+00:00",
+  "generator": "scripts/check_polygonal_distortion_stability.py",
+  "artifacts": {
+    "polygonal_distortion_envelopes.csv": {
+      "sha256": "92e7e74816549afcadb1f6458cce51ead688459b322ff221615380f999700336",
+      "bytes": 1655
+    },
+    "POLYGONAL_DISTORTION_STABILITY_REPORT.md": {
+      "sha256": "fe0546838104693d905122c162af12aa75d1b97fbaa5e74362493d2dd3019e1b",
+      "bytes": 1198
+    }
+  }
+}

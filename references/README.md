@@ -43,6 +43,13 @@ repository-derived targets distinct.
 - John Pardon, "The link concordance invariant from Lee homology," *Algebraic
   & Geometric Topology* 12 (2012), 1081-1098.
   https://www.math.stonybrook.edu/~jpardon/manuscripts/07_leeconcordance.pdf
+- Elizabeth Denne and John M. Sullivan, "Convergence and isotopy type for
+  graphs of finite total curvature," in *Discrete Differential Geometry*
+  (2008).
+  https://arxiv.org/abs/math/0606008
+- Eric J. Rawdon and Jonathan K. Simon, "Polygonal approximation and energy
+  of smooth knots."
+  https://arxiv.org/abs/math/0305414
 - Lukas Studer, "Note on the distortion of (2,q)-torus knots," *Archiv der
   Mathematik* 108 (2017), 109-114.
   https://doi.org/10.1007/s00013-016-0988-z
@@ -59,6 +66,11 @@ T61 uses the standard satellite Alexander formula and elementary Newton
 interval arithmetic. Boyd--Vandenberghe supplies the convex/KKT boundary:
 KKT conditions certify the convex local subproblems, not the global
 nonconvex knot-distortion problem.
+
+T73 uses elementary tangent-modulus estimates and the published isotopy
+theory for finite-total-curvature knots. Rawdon--Simon concerns convergence
+of regularized knot energies, not Pardon's distortion infimum. Neither source
+settles the low-regularity rectifiable-versus-polygonal question C49.
 
 ## Ginibre Ensembles and Matrix Dynamics
 
@@ -549,3 +561,12 @@ The text supports the foundational use of representations, characters,
 tensor products, and symmetric-group representations. It does not cover
 braid groups, braid monodromy, Hecke algebras, or anyon representations, so
 those topics require separate primary sources.
+
+## Infinite Tail Dependencies
+
+- Stephen Yablo, "Paradox without Self-Reference" (1993).
+  https://www.mit.edu/~yablo/pwsr.pdf
+
+T75 is a direct finite-truncation corollary of Yablo's construction. The
+repository uses it only to expose a bounded-horizon compatibility failure.
+It supplies no knot, braid, Ginibre, or stochastic theorem.

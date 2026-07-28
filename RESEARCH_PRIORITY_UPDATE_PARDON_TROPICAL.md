@@ -118,6 +118,12 @@ currently lack a short symbolic route:
   `delta_PL=delta`; this is precisely the compactness/approximation gap that
   an optimizer cannot assume away.
 
+T73 now removes the regular-discretization subproblem: inscribed polygons
+recover distortion for regular embedded curves, with same-knot approximants
+available in the `C^(1,1)` regime. C49 remains rank 15 because Pardon's
+noncoercive low-regularity gap is untouched. This is useful clarification,
+not a drastic ranking change, so no external ranking alert is warranted.
+
 They remain valuable long-term controls for any Boyd-style implementation.
 
 ## Ranking Delta

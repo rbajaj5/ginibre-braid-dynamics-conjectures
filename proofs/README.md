@@ -1083,6 +1083,51 @@ The left side is strictly increasing from zero to infinity, yielding exactly
 one optimum below `Delta`. This proof is conditional on the reduced
 linear-response/Kramers model.
 
+## T73. Regular Polygonal Distortion Convergence
+
+For a unit-speed `C^1` loop, the derivative of each inscribed polygon edge is
+an interval average of the source tangent. If `omega(h)` is the tangent
+modulus of continuity, polygonal position error is at most `h omega(h)` and
+intrinsic-distance error is at most `L omega(h)/2`. Far from the diagonal,
+embeddedness supplies a positive chord minimum and the distortion quotients
+converge uniformly. Near the diagonal, all tangent averages remain in one
+small unit-vector ball, so the quotient is at most
+`1/(1-omega_near)`. Taking the two scales in order proves convergence of the
+suprema. Finite-total-curvature isotopy supplies same-type `C^(1,1)`
+approximants.
+
+## T74. Projective-Character Law Certificate
+
+The action of the reduced Dehn matrix on `P^1(F_p)` is a permutation
+representation. Its normalized character lies in `[0,1]`. For any such
+function `f`, the layer-cake/indicator characterization gives
+
+```text
+|E_mu f-E_nu f| <= TV(mu,nu).
+```
+
+Taking `f=phi_p` gives T74. Exact fixed-point enumeration verifies that the
+identity-relation word `(-2,-1,-2,1,2,1)` and the nontrivial word
+`(-2,1,-2,1,-2,1)` have equal zero pair winding but distinct projective
+characters at primes 3, 5, and 7.
+
+## T75. Yablo Bounded-Horizon Escape
+
+For
+
+```text
+(F_N x)_n = AND_{n<k<=N} NOT x_k,
+```
+
+the terminal equation forces `x_N=1`, which forces every earlier coordinate
+to zero. Thus each finite truncation has the unique fixed point
+`(0,...,0,1)`. Extending the horizon moves the terminal one, so these fixed
+points are not compatible under restriction and converge coordinatewise to
+all zero. The all-zero sequence makes every infinite tail conjunction true,
+so it is not a fixed point. Yablo's two-case argument rules out every other
+infinite assignment. This is a bounded-horizon logic fixture, not a knot
+result.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

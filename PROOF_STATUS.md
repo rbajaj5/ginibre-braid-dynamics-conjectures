@@ -129,13 +129,16 @@
 | C46 | Ising pair-winding characters close under the limiting kinetic equation | `open` | Depends on C44-C45 and loss of encounter-history memory |
 | C47 | Dunfield--Tiozzo positive-B3 transformed coefficients are all positive | `open_with_bounded_exact_no_counterexample` | Published Conjecture 7.10; exact exhaustive check through word length 20 found no counterexample |
 | C48 | `delta(T(2,q))` diverges through odd `q` | `published_open_question` | Pardon (2011); Studer's sublinear upper construction does not settle divergence |
-| C49 | Polygonal and rectifiable knot distortion infima agree | `published_open_question` | Pardon (2011) |
+| C49 | Polygonal and rectifiable knot distortion infima agree | `published_open_question_with_regular_regime_progress` | Pardon (2011); T73 covers regular representatives only |
 | C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `open_after_restricted_standard_embedding_progress` | Hill's fixed-`p` expectation and `O(n/log n)` upper construction; T62 proves restricted linear growth; a 1,296-candidate topology-preserving CUDA study through `q=49` found improved sampled upper candidates but no bounded sequence, and the advantage narrowed after `q=25` |
 | C51 | A clearance-separated winding or braid-shadow observable converges along a calibrated discrete-GFF-to-SLE approximation | `research_question_novelty_uncertain` | T64 gives continuity only after a valid curve-level scaling limit is supplied |
 | C52 | Clearance-certified local spectral paths have convergent ordered Dehn-twist cocycles in fixed modular quotients | `open` | Exact cocycle and stability gates exist; packetization and overlap-driven limiting generator do not |
 | C53 | Spectral packet shadows enter a nontrivial almost-period regime | `open` | Source density, small-doubling, or energy hypotheses have not been established |
 | C54 | Congruence-sofic entropy separates additive, nonabelian, and central braid channels | `open` | No stationary B3 action, invariant measure, or entropy comparison has yet been fixed |
 | C55 | An SPDE metastable reduction retains noncommuting braid order and exhibits target-event stochastic resonance | `open` | Published SPDE resonance has two scalar branches, not braid-labelled sectors |
+| T73 | Inscribed polygons recover the distortion of a regular embedded loop | `proved_exact_from_standard_results` | Tangent-modulus near/far decomposition and finite-total-curvature isotopy |
+| T74 | Finite projective character gaps lower-bound total variation of B3 laws | `proved_exact_from_standard_results` | Bounded-test-function inequality plus exact projective fixed-point counts |
+| T75 | Finite Yablo tail systems have incompatible unique fixed points and no infinite limit solution | `proved_exact_from_published_construction` | Direct finite truncation of Yablo's argument |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

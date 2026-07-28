@@ -314,6 +314,15 @@ promoted to asymptotic theorems.
   separates random shadows, random braid words, random polygons, and
   Brownian matrix-eigenvalue braids, with a representation-character method
   for certifying that two induced braid laws differ.
+- [results/polygonal_distortion_stability/POLYGONAL_DISTORTION_STABILITY_REPORT.md](results/polygonal_distortion_stability/POLYGONAL_DISTORTION_STABILITY_REPORT.md):
+  T73 analytic near/far bounds for regular polygonal approximation around
+  Pardon's still-open rectifiable-versus-PL distortion question.
+- [results/projective_character_shadows/PROJECTIVE_CHARACTER_SHADOW_REPORT.md](results/projective_character_shadows/PROJECTIVE_CHARACTER_SHADOW_REPORT.md):
+  T74 exact finite-character lower bounds separating selected braid laws
+  that pair winding cannot distinguish.
+- [results/yablo_tail_dependencies/YABLO_TAIL_DEPENDENCY_REPORT.md](results/yablo_tail_dependencies/YABLO_TAIL_DEPENDENCY_REPORT.md):
+  T75 finite-horizon fixed points, prefix incompatibility, and the failed
+  infinite limit from Yablo's tail-dependency construction.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -361,6 +370,12 @@ promoted to asymptotic theorems.
   and entropy fixtures.
 - `scripts/check_stochastic_resonance_almost_periodic.py`: T72 analytic
   response and noise-optimum fixtures.
+- `scripts/check_polygonal_distortion_stability.py`: T73 regularity-envelope
+  fixtures for the Pardon polygonal-distortion boundary.
+- `scripts/check_projective_character_shadows.py`: T74 exact finite
+  projective-character distribution certificates.
+- `scripts/check_yablo_tail_dependencies.py`: T75 exact finite/infinite
+  tail-dependency compatibility fixtures.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce

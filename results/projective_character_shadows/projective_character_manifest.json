@@ -1,0 +1,14 @@
+{
+  "generated_utc": "2026-07-28T02:33:58.087865+00:00",
+  "generator": "scripts/check_projective_character_shadows.py",
+  "artifacts": {
+    "projective_character_certificates.csv": {
+      "sha256": "514e68e1ffe6e6a2490b0e8849208d7c5eb0254a73c9ec32b2f470e3a7250bdd",
+      "bytes": 740
+    },
+    "PROJECTIVE_CHARACTER_SHADOW_REPORT.md": {
+      "sha256": "5d732b38cfc00916ad2230dfae2208f7e4bb90b6ff252db74a8a9974f9a962de",
+      "bytes": 1066
+    }
+  }
+}

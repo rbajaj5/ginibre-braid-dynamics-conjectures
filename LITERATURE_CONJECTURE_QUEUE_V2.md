@@ -206,8 +206,12 @@ ranking-change alert are in
 - **Provenance:** `published_open_question`.
 - **Source:** Pardon (2011).
 - **Target:** determine whether `delta_PL(K)=delta(K)` for every tame knot.
+- **Restricted progress:** T73 proves that inscribed polygonal distortion
+  converges for regular embedded loops and supplies same-type approximants in
+  the `C^(1,1)` regime.
 - **Boundary:** polygonal KKT or SOCP calculations concern `delta_PL` and
-  cannot assume this equality.
+  cannot assume this equality. The remaining issue is the low-regularity
+  rectifiable infimum, not convergence of ordinary smooth discretizations.
 
 ## Relation To Ginibre And Braid Dynamics
 
