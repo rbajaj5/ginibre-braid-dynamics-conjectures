@@ -650,6 +650,22 @@ hyperbolic. At fixed absolute packet length, balanced opposite-sign dwell
 maximizes the exact stretch factor. This is a grammar/mapping-class diagnostic,
 not a knot-closure classification.
 
+The selection-survivorship audit now exposes the validation funnel instead of
+showing only the named-knot survivors. It reports the earliest available
+validator denominator, one-component and multicomponent branches, confirmed
+named rows, unresolved one-component rows, and the conditional Regina probe
+decomposition. Eigen and tuned inputs are already reliability-filtered, so the
+repository does not reinterpret their visible confirmation rates as
+unconditional generator probabilities. See
+`results/selection_survivorship_audit/SELECTION_SURVIVORSHIP_AUDIT.md`.
+
+The liquid-neural-control note evaluates a third-party LTC/CfC implementation
+without adopting it as a dependency. A continuous-time network may be useful
+as an adaptive proposal policy for dwell, drift, or well parameters, but it
+does not certify clearance, endpoint closure, or braid type. Those checks stay
+in a separate deterministic assurance layer. See
+`LIQUID_NEURAL_BRAID_CONTROL_BOUNDARY.md`.
+
 ## Research Discipline
 
 - A matrix Ginibre process is not silently replaced by Ginibre interacting

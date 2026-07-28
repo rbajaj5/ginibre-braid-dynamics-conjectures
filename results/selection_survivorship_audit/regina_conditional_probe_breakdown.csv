@@ -1,0 +1,4 @@
+source,unidentified_one_component_count,regina_probe_rows,probe_coverage_percent,unknot_like_probe_count,unknot_like_probe_percent,nontrivial_signal_probe_count,nontrivial_signal_probe_percent,other_probe_label_count
+direct_random_B3,13300,13300,100.000,4431,33.316,8869,66.684,0
+eigen_B3_original,367,367,100.000,294,80.109,73,19.891,0
+tuned_B3,78,78,100.000,59,75.641,19,24.359,0

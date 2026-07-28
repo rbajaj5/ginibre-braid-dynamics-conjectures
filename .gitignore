@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+tmp/
 results/literature_diagram_automation/generated/
 results/literature_diagram_benchmark/generated/
 results/phase4_improved_reconstruction_smoke/
