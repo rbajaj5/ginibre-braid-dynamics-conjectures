@@ -1179,6 +1179,20 @@ Var(mean_i W_i)
 This standard finite identity motivates, but does not prove, the
 surface-growth-inspired spectral conjecture C58.
 
+## T79. Berkovich Alexander Augmentation Disc
+
+Clear the negative powers of `Delta_K(t)` by multiplying by a power of `t`.
+On `|t-1|<1`, this factor has norm one. Put `u=t-1` and expand
+
+```text
+P(1+u)=P(1)+b_1 u+...+b_d u^d.
+```
+
+Every `b_j` is integral and `P(1)=Delta_K(1)=+-1`. Hence the constant term
+has `p`-adic norm one and every nonconstant term has norm strictly below one.
+The strong triangle inequality gives `|P(1+u)|=1`. This proves that the
+entire Berkovich open augmentation disc is disjoint from Alexander support.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

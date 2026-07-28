@@ -2509,3 +2509,35 @@ hypotheses have not been established for spectral pair windings.
 **Falsifier:** a valid stationary spectral scaling limit satisfying the
 declared tracking conventions in which exactly one of the two sublinear
 properties holds.
+
+## T79. Berkovich Alexander Augmentation Disc
+
+Let `K` be a knot and `Delta_K(t)` an integral Laurent normalization of its
+Alexander polynomial. For every prime `p` and every point `x` in the
+Berkovich open disc over `Q_p` satisfying
+
+```text
+|t-1|_x < 1,
+```
+
+we have
+
+```text
+|Delta_K(t)|_x = 1.
+```
+
+Thus the open augmentation disc contains no Alexander zero, and a square
+Alexander presentation is analytically invertible throughout it.
+
+**Provenance:** `standard_nonarchimedean_unit_disc_argument`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `BERKOVICH_ALEXANDER_AUGMENTATION_DISC.md` gives the proof.
+`tests/test_berkovich_alexander.py` checks exact Gauss norms on rational
+closed subdiscs for several knot-normalized Laurent polynomials.
+
+**Scope:** T79 is the Berkovich-geometric form of T76 and
+`Delta_K(1)=+-1`. It is not a prime-knot detector, does not see
+Alexander-one summands, and does not identify the full braid congruence
+tree with a Berkovich analytic space.

@@ -616,3 +616,18 @@ specified class of random surface-growth models. T78 is only the standard
 finite exchangeable covariance identity. C58 asks whether a collision-stopped
 spectral pair-angle field can ever be shown to satisfy a comparable theorem;
 none of Chatterjee's dynamical hypotheses are assumed without proof.
+
+## Berkovich Analytic Geometry
+
+- Takumi Murayama, live notes from Mattias Jonsson's course, *Topics in
+  Algebraic Geometry: Berkovich Spaces*.
+  https://www.math.purdue.edu/~murayama/Berkovich.pdf
+- Matthew Baker and Robert Rumely, *Potential Theory and Dynamics on the
+  Berkovich Projective Line* (2010).
+  https://doi.org/10.1090/surv/159
+
+The course notes supply the multiplicative-seminorm definition, the
+Berkovich closed-disc tree, residue-field examples, and spectral-radius
+background. T79 is the elementary open-disc unit consequence of
+`Delta_K(1)=+-1`; it does not claim a new Berkovich theorem or a stronger
+knot invariant.

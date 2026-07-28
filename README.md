@@ -330,6 +330,8 @@ promoted to asymptotic theorems.
   T77 finite-shadow Gold-text stabilization and finite-class PAC fixtures.
 - [results/winding_superconcentration/WINDING_SUPERCONCENTRATION_REPORT.md](results/winding_superconcentration/WINDING_SUPERCONCENTRATION_REPORT.md):
   T78 exact exchangeable winding-variance fixtures and the boundary to C58.
+- [results/berkovich_alexander/BERKOVICH_ALEXANDER_REPORT.md](results/berkovich_alexander/BERKOVICH_ALEXANDER_REPORT.md):
+  T79 exact open-augmentation-disc Gauss-norm fixtures.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -362,6 +364,8 @@ promoted to asymptotic theorems.
   fixtures.
 - `src/winding_superconcentration.py`: exact exchangeable second-moment
   identities for winding observables.
+- `src/berkovich_alexander.py`: exact Laurent expansion and Berkovich
+  augmentation-disc certificates.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -395,6 +399,8 @@ promoted to asymptotic theorems.
   fixtures.
 - `scripts/check_winding_superconcentration.py`: T78 exact exchangeable
   covariance fixtures.
+- `scripts/check_berkovich_alexander.py`: T79 exact non-Archimedean
+  augmentation-disc fixtures.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -421,6 +427,7 @@ python scripts/check_dehn_twist_geometric_learning.py
 python scripts/check_alexander_nakayama.py
 python scripts/check_braid_language_learning.py
 python scripts/check_winding_superconcentration.py
+python scripts/check_berkovich_alexander.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,

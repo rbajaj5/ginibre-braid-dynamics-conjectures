@@ -145,6 +145,7 @@
 | C57 | Compatible finite-shadow learners identify an inverse-limit braid grammar | `open` | Requires a finite characteristic level or a declared approximation criterion |
 | T78 | Exchangeable winding variance decomposes into single-site variance and pair roughness | `proved_exact_from_standard_results` | Direct covariance expansion |
 | C58 | Weakly nonnormal local pair-winding superconcentration is equivalent to subroughness | `open_inspired_by_surface_growth` | Chatterjee's hypotheses have not been transferred to spectral winding fields |
+| T79 | The Berkovich open disc about `t=1` is Alexander-zero-free | `proved_exact_from_standard_results` | `Delta_K(1)=+-1` and the strong non-Archimedean triangle inequality |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
