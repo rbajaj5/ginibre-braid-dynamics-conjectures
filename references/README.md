@@ -458,3 +458,16 @@ The stochastic objects here are non-Hermitian matrix processes, planar
 eigenvalue configurations, and their braid-valued path observables. Classical
 topology, KZ monodromy, Brownian braids, and local-dependence methods are used
 as boundaries and possible proof architectures, not claimed as new results.
+
+## Almost Periodicity for Additive Braid Shadows
+
+- Yuval Wigderson, "An exposition of almost periodicity."
+  https://ywigderson.math.ethz.ch/math/static/AlmostPeriodicity.pdf
+- Ernie Croot and Olof Sisask, "A probabilistic technique for finding almost
+  periods of convolutions."
+  https://arxiv.org/abs/1003.2978
+
+T69 is a direct specialization of Wigderson's finite-field theorem after
+pure-B3 abelianization and block concatenation. Croot--Sisask includes
+nonabelian directions, but those require small-doubling or multiplicative
+energy input that has not been proved for the spectral packet sources here.

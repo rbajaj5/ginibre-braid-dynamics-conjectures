@@ -298,6 +298,9 @@ promoted to asymptotic theorems.
 - [results/dehn_twist_geometric_learning/DEHN_TWIST_GEOMETRIC_LEARNING_REPORT.md](results/dehn_twist_geometric_learning/DEHN_TWIST_GEOMETRIC_LEARNING_REPORT.md):
   exact geometric-learning feature fixtures and the bounded
   additive-versus-nonabelian-holonomy analogy.
+- [results/almost_periodic_braid_shadows/ALMOST_PERIODIC_BRAID_SHADOW_REPORT.md](results/almost_periodic_braid_shadows/ALMOST_PERIODIC_BRAID_SHADOW_REPORT.md):
+  exact finite-field calibration and the nonabelian boundary for Wigderson
+  almost-periodicity applied to block pair-winding shadows.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.

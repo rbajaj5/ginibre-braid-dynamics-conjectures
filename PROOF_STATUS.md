@@ -71,6 +71,7 @@
 | T66 | Signed two-block dwell has trace `2-ab`; its modular phase diagram and balanced opposite-sign stretch optimum are explicit | `proved_exact_from_standard_results` | Triangular twist powers, determinant-one trace classification, and fixed-sum product bound |
 | T67 | Repeated `1122` and `11 -2 -2` Dehn-twist actions have exact linear and exponential homology-growth laws | `proved_exact_from_standard_results` | Nilpotent binomial expansion for the parabolic fixture and Cayley-Hamilton recurrence for the hyperbolic fixture |
 | T68 | Four anchored traces plus exponent sum give a faithful B3 feature signature, while standard-channel equivariant linear layers reduce to channel mixing | `proved_exact_from_standard_results` | Common-commutant calculation, exact trace inversion, and the classical B3 central-extension kernel |
+| T69 | Dense convolution events in mod-prime pure-B3 pair-winding shadows admit low-codimension almost-period subspaces | `proved_exact_from_standard_results` | Wigderson finite-field almost-periodicity applied after pure-braid abelianization |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -129,6 +130,7 @@
 | C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `open_after_restricted_standard_embedding_progress` | Hill's fixed-`p` expectation and `O(n/log n)` upper construction; T62 proves restricted linear growth; a 1,296-candidate topology-preserving CUDA study through `q=49` found improved sampled upper candidates but no bounded sequence, and the advantage narrowed after `q=25` |
 | C51 | A clearance-separated winding or braid-shadow observable converges along a calibrated discrete-GFF-to-SLE approximation | `research_question_novelty_uncertain` | T64 gives continuity only after a valid curve-level scaling limit is supplied |
 | C52 | Clearance-certified local spectral paths have convergent ordered Dehn-twist cocycles in fixed modular quotients | `open` | Exact cocycle and stability gates exist; packetization and overlap-driven limiting generator do not |
+| C53 | Spectral packet shadows enter a nontrivial almost-period regime | `open` | Source density, small-doubling, or energy hypotheses have not been established |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

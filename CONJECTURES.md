@@ -2043,3 +2043,52 @@ and the commutator fixture.
 **Scope:** This is an exact braid-element encoding, not a Markov-invariant
 closure-knot encoding. The additive-versus-holonomy comparison is only a
 structural analogy to geometric arbitrage, not a financial theorem.
+
+## T69. Mod-Prime Pair-Winding Almost Periodicity
+
+For `m` pure three-braid blocks, concatenate the three labelled pair-winding
+coordinates of each block and reduce modulo a prime:
+
+```text
+q_p : P3^m -> F_p^(3m).
+```
+
+If `A1,A2,S` are subsets of this vector space and
+`mu(A1),mu(A2)>=alpha`, Wigderson's finite-field almost-periodicity theorem
+supplies a subspace `V` such that
+
+```text
+codim(V) <= C epsilon^-2 log(2/alpha)^4
+```
+
+and averaging the convolution `mu_A1*mu_A2` over translations by `V` changes
+its correlation with `1_S` by at most `epsilon`.
+
+**Provenance:** `direct_specialization_of_Wigderson_finite_field_almost_periodicity`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `ALMOST_PERIODIC_BRAID_SHADOWS.md` records the deduction.
+`tests/test_almost_periodic_braid_shadows.py` checks an exact finite-field
+normalization fixture. The pure commutator `[sigma1^2,sigma2^2]` has zero
+pair-winding vector but hyperbolic Dehn matrix `[[13,8],[8,5]]`, so this
+theorem controls only the abelian shadow.
+
+**Scope:** For one B3 block the ambient dimension is only three and the
+guaranteed subspace can be trivial. Applying the result to an actual spectral
+source requires a density hypothesis. Nonabelian Croot--Sisask variants
+instead require source-specific small-doubling or energy hypotheses.
+
+## C53. Spectral-Packet Almost-Period Regime
+
+Do Ginibre, GOE/GUE-pocket, or controlled-bridge packet sources produce
+mod-prime block pair-winding supports whose density stays bounded below, or
+whose small-doubling or high-energy structure yields nontrivial
+almost-periods? If so, do the almost-period directions persist under time
+refinement, and how much information remains in the Dehn-holonomy residual?
+
+**Status:** `open`.
+
+**Falsifier:** Projected support densities vanish with block count, no usable
+small-doubling or energy estimate holds, or the inferred directions are
+unstable under refinement.
