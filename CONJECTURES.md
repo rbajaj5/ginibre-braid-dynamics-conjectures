@@ -1936,6 +1936,38 @@ IID word surrogate?
 exact ordered cocycle and T15 supplies surjectivity of its modular image. No
 packetization convergence, Markov property, or overlap-driven generator has
 been proved.
+
+## T66. Two-Block Dehn-Twist Phase Diagram
+
+For every pair of integers `a,b`, let `A=rho(sigma_1)` and
+`B=rho(sigma_2)` be the T65 Dehn-twist matrices. Then
+
+```text
+A^a B^b = [[1-ab,a],[-b,1]],
+trace(A^a B^b) = 2-ab.
+```
+
+For nonzero exponents, the modular homology shadow is elliptic when
+`ab` lies in `{1,2,3}`, parabolic when `ab=4`, and hyperbolic when
+`ab<0` or `ab>4`. On the hyperbolic set its stretch factor is
+
+```text
+(|2-ab| + sqrt((2-ab)^2-4))/2.
+```
+
+At fixed opposite-sign dwell budget `L=|a|+|b|`, this stretch factor is
+maximized by the balanced integer split because
+`|ab| <= floor(L^2/4)`.
+
+**Provenance:** `elementary_corollary_of_standard_torus_mapping_class_action`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `DEHN_TWIST_DWELL_BLOCK_THEOREM.md` contains the symbolic
+argument. The generated 1,024-row exponent grid matches direct
+arbitrary-precision word evaluation, and actor tests verify representative
+signed blocks. The statement concerns the modular mapping-class shadow, not
+the knot type of a braid closure.
 The ODE trajectories are negative controls, not Miller--Sheffield flow lines.
 
 **Falsifier:** the proposed observable is not tight under a calibrated

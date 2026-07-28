@@ -179,6 +179,9 @@ promoted to asymptotic theorems.
   ordered Dehn-twist mailboxes, the exact genus-one mapping-class action, a
   goroutine/CUDA control-data-plane split, and the representation's central
   kernel boundary.
+- [DEHN_TWIST_DWELL_BLOCK_THEOREM.md](DEHN_TWIST_DWELL_BLOCK_THEOREM.md):
+  the exact `trace=2-ab` two-block phase diagram, repository motif
+  classifications, and the balanced opposite-sign dwell optimum.
 - [DIAGRAMMATIC_CONJECTURE_MINING.md](DIAGRAMMATIC_CONJECTURE_MINING.md):
   image-first extraction gates for published knot projections, beginning with
   hard unknot diagrams and exact Regina fixtures.
@@ -276,6 +279,9 @@ promoted to asymptotic theorems.
 - [results/dehn_twist_actor_pilot/DEHN_TWIST_ACTOR_PILOT_REPORT.md](results/dehn_twist_actor_pilot/DEHN_TWIST_ACTOR_PILOT_REPORT.md):
   exact relation fixtures and a bounded actor census of all signed B3 words
   of length 10 in the genus-one mapping-class shadow.
+- [results/dehn_twist_dwell_blocks/DEHN_TWIST_DWELL_BLOCK_REPORT.md](results/dehn_twist_dwell_blocks/DEHN_TWIST_DWELL_BLOCK_REPORT.md):
+  exact two-block motif table, 1,024-row exponent regression, and
+  fixed-dwell-budget stretch optima.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -288,6 +294,8 @@ promoted to asymptotic theorems.
 - `src/dehn_twist_actors.py`: primitive-curve symplectic transvections,
   ordered actor mailboxes, exact 2x2 batch arithmetic, and a Python
   arbitrary-precision oracle.
+- `src/dehn_twist_dwell.py`: exact two-block matrices, modular trace type,
+  stretch factor, entropy, and fixed-budget optimizer.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -321,6 +329,7 @@ python scripts/check_ising_boltzmann_claims.py
 python scripts/check_twist_projection_fingerprints.py
 python scripts/check_pardon_tropical_profiles.py
 py -3.12 gpu_dehn_twist_actor_pilot.py
+python scripts/check_dehn_twist_dwell_blocks.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,
@@ -476,6 +485,13 @@ that pair-winding totals lose. The exhaustive length-10 census is bounded
 evidence about the implementation, not a group-growth theorem. The central
 kernel fixture `(sigma1 sigma2)^6 -> I` is retained prominently: equal actor
 states do not prove equal braids, mapping classes, or knot closures.
+
+The two-block dwell corollary makes the motif consequence explicit. In the
+modular homology shadow, `1122` is parabolic and `1222`, `-1112`, and `-1222`
+are elliptic, whereas every nonzero opposite-sign two-block packet is
+hyperbolic. At fixed absolute packet length, balanced opposite-sign dwell
+maximizes the exact stretch factor. This is a grammar/mapping-class diagnostic,
+not a knot-closure classification.
 
 ## Research Discipline
 

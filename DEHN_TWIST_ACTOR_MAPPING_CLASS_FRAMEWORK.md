@@ -185,6 +185,11 @@ knots. It cannot. The useful question is whether a local spectral path admits a
 stable, clearance-certified packetization whose induced Dehn-twist cocycle has
 a tractable stochastic generator.
 
+The first exact packet calculation is developed in
+`DEHN_TWIST_DWELL_BLOCK_THEOREM.md`. For `sigma_1^a sigma_2^b`, the trace is
+`2-ab`; this separates same-sign target motifs from mixed-sign hyperbolic
+packets and gives a closed fixed-budget stretch optimum.
+
 One concrete target is:
 
 > For a time-refined, simple-spectrum B3 window, determine conditions under

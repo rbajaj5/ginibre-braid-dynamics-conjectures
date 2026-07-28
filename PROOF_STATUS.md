@@ -68,6 +68,7 @@
 | T63 | Axis action divided by twice the diameter bounds distortion; every standard torus-of-revolution `T(p,q)` has distortion greater than `pi abs(q)/4` | `proved_exact_restricted_embedding_family` | Unit-comass angular one-form, exact period integral, and arclength antipodes |
 | T64 | A perturbation smaller than relative-path clearance preserves closed pair winding and bounds open pair-angle change | `proved_exact_elementary` | Straight-line puncture-avoiding homotopy and endpoint angle geometry |
 | T65 | Ordered primitive-curve Dehn twists give an exact B3 mapping-class ledger that retains some packet order but kills `(sigma1 sigma2)^6` | `proved_exact_from_standard_results` | Symplectic transvection formula, braid relation, kernel fixture, and exact actor regression |
+| T66 | Signed two-block dwell has trace `2-ab`; its modular phase diagram and balanced opposite-sign stretch optimum are explicit | `proved_exact_from_standard_results` | Triangular twist powers, determinant-one trace classification, and fixed-sum product bound |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
