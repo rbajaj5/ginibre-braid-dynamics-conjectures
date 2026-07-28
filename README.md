@@ -301,6 +301,9 @@ promoted to asymptotic theorems.
 - [results/almost_periodic_braid_shadows/ALMOST_PERIODIC_BRAID_SHADOW_REPORT.md](results/almost_periodic_braid_shadows/ALMOST_PERIODIC_BRAID_SHADOW_REPORT.md):
   exact finite-field calibration and the nonabelian boundary for Wigderson
   almost-periodicity applied to block pair-winding shadows.
+- [results/braid_padic_sofic/BRAID_PADIC_SOFIC_REPORT.md](results/braid_padic_sofic/BRAID_PADIC_SOFIC_REPORT.md):
+  exact prime-power congruence distances, finite-model size bounds, and the
+  standard-derived ultrametric/sofic consequence of the faithful B3 signature.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -319,6 +322,10 @@ promoted to asymptotic theorems.
   fixtures, and sampled standard-torus curves for reproducible figures.
 - `src/dehn_twist_geometric_learning.py`: exact equivariant channel maps,
   anchored trace features, exponent repair, and additive-ledger fixtures.
+- `src/almost_periodic_braid_shadows.py`: exact finite-field convolution and
+  block pair-winding shadow utilities.
+- `src/braid_padic_sofic.py`: exact prime-power signatures, congruence depth,
+  and rational B3 ultrametric distances.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -332,6 +339,10 @@ promoted to asymptotic theorems.
   overlap-clock fixtures.
 - `scripts/check_ising_boltzmann_claims.py`: finite T54-T55 character and
   marked-encounter fixtures.
+- `scripts/check_almost_periodic_braid_shadows.py`: T69 finite-field
+  calibration and nonabelian-boundary fixtures.
+- `scripts/check_braid_padic_sofic.py`: T70 congruence-distance and
+  finite-model fixtures.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce

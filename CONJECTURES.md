@@ -2092,3 +2092,57 @@ refinement, and how much information remains in the Dehn-holonomy residual?
 **Falsifier:** Projected support densities vanish with block count, no usable
 small-doubling or energy estimate holds, or the inferred directions are
 unstable under refinement.
+
+## T70. Faithful Congruence Ultrametric and Sofic Approximation
+
+Let
+
+```text
+Phi(w) = (rho(w), exp(w)) in SL(2,Z) x Z
+```
+
+be the faithful T68 signature. For a prime `p`, define
+
+```text
+K_r = ker(B3 -> SL(2,Z/p^r Z) x Z/p^r Z).
+```
+
+Set `K_0=B3`. The `K_r` form a nested separating chain of finite-index normal
+subgroups.
+Consequently
+
+```text
+d_p(x,y) = p^(-max{r>=0 : x^-1 y belongs to K_r})
+```
+
+for `x!=y`, with `d_p(x,x)=0`, is a bi-invariant ultrametric on `B3`.
+The left-regular actions on the finite quotients `B3/K_r` form a sofic
+approximation: multiplication is exact, and every nonidentity element
+eventually acts without fixed points.
+
+**Provenance:** `standard_residual_finiteness_construction_applied_to_T68`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `BRAID_PADIC_ULTRAMETRIC_AND_SOFIC.md` proves nestedness,
+separation, the strong triangle inequality, bi-invariance, and the sofic
+criterion. `tests/test_braid_padic_sofic.py` checks braid-relation invariance,
+strong triangles, left/right translations, and exact central-word depths.
+
+**Scope:** The completion is the closure of `Phi(B3)` in
+`SL(2,Z_p) x Z_p`; it is not automatically pro-p. Sofic entropy requires a
+specified action or stationary process and is not assigned to an isolated
+braid word.
+
+## C54. Congruence-Sofic Entropy Decomposition
+
+For a specified stationary spectral-packet process or braid subshift, does
+sofic entropy along the T70 quotient sequence decompose into an additive
+pair-winding contribution, a nonabelian Dehn-holonomy residual, and a central
+exponent contribution?
+
+**Status:** `open`.
+
+**Falsifier:** After fixing an action, measure, and approximation convention,
+no stable entropy rates exist along the quotient sequence, or no meaningful
+channel comparison survives refinement.

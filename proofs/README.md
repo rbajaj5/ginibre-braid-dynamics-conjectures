@@ -1040,6 +1040,19 @@ almost-periodicity argument. The commutator `[sigma1^2,sigma2^2]` maps to zero
 in this shadow while retaining hyperbolic Dehn holonomy, so no full-braid
 conclusion follows.
 
+## T70. Congruence Ultrametric and Sofic Approximation
+
+Reduce the faithful T68 signature modulo `p^r`. Its kernels `K_r` are nested,
+normal, finite-index, and have trivial intersection. Membership depth in this
+chain therefore defines a bi-invariant ultrametric. The left-regular actions
+on `B3/K_r` are exact homomorphisms, and every nonidentity braid eventually
+acts without fixed points. This is the standard residual-finiteness route to
+soficity, specialized to an explicit separating signature.
+
+The exponent coordinate is essential: `(sigma1 sigma2)^6` has identity Dehn
+matrix but exponent 12. For primes 2, 3, and 5 its depths relative to the
+identity are respectively 2, 1, and 0.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

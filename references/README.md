@@ -471,3 +471,31 @@ T69 is a direct specialization of Wigderson's finite-field theorem after
 pure-B3 abelianization and block concatenation. Croot--Sisask includes
 nonabelian directions, but those require small-doubling or multiplicative
 energy input that has not been proved for the spectral packet sources here.
+
+## Sofic Entropy and Finite Models
+
+- Lewis Bowen, "Measure conjugacy invariants for actions of countable sofic
+  groups."
+  https://arxiv.org/abs/0804.3582
+- David Kerr and Hanfeng Li, "Entropy and the variational principle for
+  actions of sofic groups."
+  https://arxiv.org/abs/1005.0399
+
+T70 uses only the classical fact that a separating chain of finite quotients
+gives a sofic approximation. C54 does not yet define a sofic entropy: that
+requires a specified action, invariant measure or topological system, and
+finite-model convention.
+
+## Braid Congruence Subgroups
+
+- Jessica Appel, Wade Bloomquist, Katie Gravel, and Annie Holden, "On
+  quotients of congruence subgroups of braid groups."
+  https://arxiv.org/abs/2011.13876
+- Wade Bloomquist, Peter Patzt, and Nancy Scherich, "Quotients of braid groups
+  by their congruence subgroups."
+  https://arxiv.org/abs/2209.09889
+
+These papers make clear that integral-Burau congruence subgroups are an
+established topic. T70 adds no competing novelty claim. It records the exact
+ultrametric and sofic consequences of the repository's faithful
+matrix-plus-exponent refinement.

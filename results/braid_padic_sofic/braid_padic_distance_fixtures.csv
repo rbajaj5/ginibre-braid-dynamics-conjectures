@@ -1,0 +1,16 @@
+fixture,left_word,right_word,prime,congruence_depth,distance,distance_numerator,distance_denominator,equal_level_1,equal_level_2,equal_level_3,equal_level_4
+braid_relation,1 2 1,2 1 2,2,infinity,0,0,1,True,True,True,True
+braid_relation,1 2 1,2 1 2,3,infinity,0,0,1,True,True,True,True
+braid_relation,1 2 1,2 1 2,5,infinity,0,0,1,True,True,True,True
+central_kernel_vs_identity,,1 2 1 2 1 2 1 2 1 2 1 2,2,2,1/4,1,4,True,True,False,False
+central_kernel_vs_identity,,1 2 1 2 1 2 1 2 1 2 1 2,3,1,1/3,1,3,True,False,False,False
+central_kernel_vs_identity,,1 2 1 2 1 2 1 2 1 2 1 2,5,0,1,1,1,False,False,False,False
+commutator_vs_identity,,1 2 -1 -2,2,0,1,1,1,False,False,False,False
+commutator_vs_identity,,1 2 -1 -2,3,0,1,1,1,False,False,False,False
+commutator_vs_identity,,1 2 -1 -2,5,0,1,1,1,False,False,False,False
+order_swap,1 2,2 1,2,0,1,1,1,False,False,False,False
+order_swap,1 2,2 1,3,0,1,1,1,False,False,False,False
+order_swap,1 2,2 1,5,0,1,1,1,False,False,False,False
+parabolic_vs_hyperbolic,1 1 2 2,1 1 -2 -2,2,2,1/4,1,4,True,True,False,False
+parabolic_vs_hyperbolic,1 1 2 2,1 1 -2 -2,3,0,1,1,1,False,False,False,False
+parabolic_vs_hyperbolic,1 1 2 2,1 1 -2 -2,5,0,1,1,1,False,False,False,False
