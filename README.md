@@ -688,6 +688,14 @@ parameterization, projection identities, fixed-effect recovery, and Gaussian
 Gibbs moments. It is a methodological fixture, not a new posterior analysis of
 the braid outputs. See `ORTHOGONAL_LATENT_REGRESSION_BOUNDARY.md`.
 
+The Kelly/depletion boundary note records why the sequential-depletion theorem
+is not a sports-betting rule. Kelly optimizes expected logarithmic wealth under
+uncertain returns; deterministic log-depletion shocks telescope to an
+order-independent endpoint even though the manuscript's raw fractional
+surrogate remains order-sensitive. A model-error fixture also shows that a
+small probability overestimate can turn an estimated full-Kelly stake into
+negative true log growth. See `KELLY_DEPLETION_BOUNDARY.md`.
+
 The liquid-neural-control note evaluates a third-party LTC/CfC implementation
 without adopting it as a dependency. A continuous-time network may be useful
 as an adaptive proposal policy for dwell, drift, or well parameters, but it

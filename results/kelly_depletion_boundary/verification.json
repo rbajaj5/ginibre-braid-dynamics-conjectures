@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "closed_form_optimum_max_grid_error": 1.6666666667330965e-06,
+  "grid_resolution": 5e-06,
+  "depletion_permutations_checked": 24,
+  "raw_depletion_min": 1.3113599044633526,
+  "raw_depletion_max": 1.829318394024276,
+  "raw_depletion_order_sensitive": true,
+  "log_depletion_min": 2.456735772821304,
+  "log_depletion_max": 2.456735772821304,
+  "log_depletion_spread": 0.0,
+  "telescoped_log_depletion": 2.456735772821304,
+  "telescoping_max_error": 0.0,
+  "estimated_p_055_fraction": 0.10000000000000009,
+  "true_p_051_growth_at_estimated_full_kelly": -0.003018460972129225,
+  "overbet_fixture_has_negative_growth": true,
+  "claim_scope": "standard Kelly formulas and deterministic boundary fixtures; no wagering recommendation"
+}
