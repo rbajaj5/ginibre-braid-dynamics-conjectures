@@ -696,6 +696,14 @@ surrogate remains order-sensitive. A model-error fixture also shows that a
 small probability overestimate can turn an estimated full-Kelly stake into
 negative true log growth. See `KELLY_DEPLETION_BOUNDARY.md`.
 
+The moving-geometry note imports one disciplined lesson from
+translation-surface dynamics: study a group action on a family of geometries,
+not only motion in one fixed geometry. For planar braid configurations it
+proves the exact boundary that a closed global `GL+(2,R)` frame loop contributes
+only a central full twist. Noncentral grammar therefore requires local
+deformation or discriminant monodromy. This is a standard-results corollary,
+not an orbit-closure theorem. See `MODULI_FRAME_BRAID_TWIST.md`.
+
 The liquid-neural-control note evaluates a third-party LTC/CfC implementation
 without adopting it as a dependency. A continuous-time network may be useful
 as an adaptive proposal policy for dwell, drift, or well parameters, but it

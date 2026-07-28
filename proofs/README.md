@@ -1284,6 +1284,15 @@ Hopf-Lax evaluation gives `V(t,x)=-|x|-t/2`. Away from zero its classical
 HJB residual is zero. The gradient jumps from 1 to -1; equal Burgers fluxes
 give Rankine-Hugoniot speed zero, and `1>0>-1` is the Lax entropy condition.
 
+## T91. Closed Linear-Frame Loops Add Central Full Twists
+
+Polar decomposition retracts `GL+(2,R)` to `SO(2)`, so a based frame loop is
+classified by an integer rotation index. The action on unordered
+configuration space sends one positive global rotation to the full twist
+`Delta^2`. The induced fundamental-group map sends the frame and
+configuration factors to commuting subgroups, so a frame loop of index `m`
+multiplies any braid by the central element `Delta^(2m)`.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

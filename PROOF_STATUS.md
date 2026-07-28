@@ -164,6 +164,8 @@
 | C64 | A braid-sensitive finite-shadow Bellman scheme converges to continuous HJB | `open` | Markov sufficiency, collision stopping, and convergence remain unspecified |
 | T90 | Classical HJB fails at a standard stationary Burgers shock while viscosity/distributional forms persist | `standard_theorem_with_exact_fixture` | Hopf-Lax solution and Rankine-Hugoniot calculation |
 | C65 | Non-isospectral KdV-type branch-point dynamics produce controlled braid modulation | `open` | Pure KdV is isospectral; perturbation and Whitham regime are unspecified |
+| T91 | Closed orientation-preserving linear-frame loops add only central full twists | `proved_exact_from_standard_results` | Polar retraction, configuration-space action, and the standard full-twist center |
+| C66 | Local discriminant-complement driver loops have a noncentral braid-monodromy image | `open` | T91 removes the global frame channel; no local-block monodromy image has been computed |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

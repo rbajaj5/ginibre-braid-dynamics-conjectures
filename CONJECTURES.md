@@ -2875,3 +2875,40 @@ condition, modulation regime, and braid observable must be declared first.
 **Falsifier:** a proposed perturbation whose branch-point motion remains
 isospectral/trivial, violates clearance, or fails the stated Whitham
 approximation.
+
+## T91. Closed Linear-Frame Loops Add Central Full Twists
+
+If a based loop in `GL+(2,R)` with rotation index `m` is applied
+simultaneously to every strand of a braid `beta`, the resulting braid is
+
+```text
+Delta^(2m) beta = beta Delta^(2m).
+```
+
+**Provenance:** `standard_configuration_space_and_polar_decomposition`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `MODULI_FRAME_BRAID_TWIST.md`,
+`scripts/check_moduli_frame_braid_twist.py`, and
+`tests/test_moduli_frame_braid_twist.py`.
+
+**Scope:** This is a global planar-frame theorem. It neither classifies
+`SL(2,R)` orbit closures of translation surfaces nor addresses local
+strand-dependent deformations.
+
+## C66. Noncentral Monodromy from Local Driver Moduli
+
+For a declared finite-dimensional nonnormal local-block family
+`H(lambda)`, does the eigenvalue continuation map on the complement of its
+discriminant have a noncentral image in `B_n`, after the T91 global-frame
+channel is quotiented out?
+
+**Status:** `open`.
+
+**Evidence boundary:** The parameter family, discriminant, basepoint,
+continuation convention, and collision-free domain must be explicit. Global
+`GL+(2,R)` modulation alone cannot establish the claim.
+
+**Falsifier:** a computed monodromy image contained in the center, or a family
+whose discriminant complement has no loop producing noncentral continuation.
