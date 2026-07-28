@@ -1,0 +1,57 @@
+{
+  "generated_utc": "2026-07-28T01:33:17.745787+00:00",
+  "generator": "scripts\\check_dehn_twist_geometric_learning.py",
+  "generator_sha256": "b2a35170d3ab642793ff8d94e941dbfad3ae82b229ab288eb82933849309e130",
+  "randomness": null,
+  "trained_model": false,
+  "financial_data_used": false,
+  "claims": [
+    "standard-channel intertwiners have form K tensor I_2",
+    "four anchored traces recover every 2x2 matrix",
+    "matrix shadow plus exponent sum is faithful on B3",
+    "the commutator is invisible to additive B3 homomorphisms but has nontrivial matrix holonomy"
+  ],
+  "limitations": [
+    "the trace probes are anchored coordinates, not conjugacy invariants",
+    "the signature identifies B3 elements, not closure knot types",
+    "the holonomy fixture is not a financial arbitrage theorem",
+    "no literature-new theorem is claimed"
+  ],
+  "sources": [
+    {
+      "title": "Geometric Deep Learning and Equivariant Neural Networks",
+      "url": "https://arxiv.org/abs/2105.13926",
+      "role": "equivariant layers as representation intertwiners"
+    },
+    {
+      "title": "MatrixNet: Learning over symmetry groups using learned group representations",
+      "url": "https://arxiv.org/abs/2501.09571",
+      "role": "prior machine-learning experiments on the Artin braid group"
+    },
+    {
+      "title": "The braid group B3 in the framework of continued fractions",
+      "url": "https://arxiv.org/abs/2008.02262",
+      "role": "classical central-extension relation between B3 and PSL(2,Z)"
+    },
+    {
+      "title": "Gauge Invariance, Geometry and Arbitrage",
+      "url": "https://arxiv.org/abs/0908.3043",
+      "role": "financial curvature/arbitrage analogy and its boundary"
+    }
+  ],
+  "all_trace_reconstructions_exact": true,
+  "artifacts": {
+    "geometric_learning_fixture_rows.csv": {
+      "bytes": 1259,
+      "sha256": "65936afe80f8c1b0e87cbd07b57b3a8f29311e1a67c432f2e1955705ea849d33"
+    },
+    "equivariant_layer_dimensions.csv": {
+      "bytes": 721,
+      "sha256": "170d22067d641733450dcc40e041fe25af3ab91ee67f74aa009438b4151da8d9"
+    },
+    "DEHN_TWIST_GEOMETRIC_LEARNING_REPORT.md": {
+      "bytes": 4971,
+      "sha256": "27ad46a334b67e476a27a419c82e224859162955bd692cf0e5781999e41dba81"
+    }
+  }
+}

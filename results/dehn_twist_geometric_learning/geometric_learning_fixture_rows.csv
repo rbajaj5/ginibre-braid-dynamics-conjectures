@@ -1,0 +1,10 @@
+fixture,braid_word,word_length,generator_1_exponent_sum,generator_2_exponent_sum,total_exponent_sum,additive_gain_weights_2_neg3,matrix_00,matrix_01,matrix_10,matrix_11,trace_I,trace_A,trace_B,trace_AB,trace_reconstruction_exact,mapping_class_shadow,matrix_equals_identity,matrix_only_collides_with_empty,faithful_signature_collides_with_empty
+identity,,0,0,0,0,0,1,0,0,1,2,2,2,1,True,identity_homology_shadow,True,False,False
+sigma1,1,1,1,0,1,2,1,1,0,1,2,2,1,0,True,parabolic_reducible_shadow,False,False,False
+sigma2,2,1,0,1,1,-3,1,0,-1,1,2,1,2,0,True,parabolic_reducible_shadow,False,False,False
+braid_relation_left,1 2 1,3,2,1,3,1,0,1,-1,0,0,-1,-1,-2,True,elliptic_periodic_shadow,False,False,False
+braid_relation_right,2 1 2,3,1,2,3,-4,0,1,-1,0,0,-1,-1,-2,True,elliptic_periodic_shadow,False,False,False
+parabolic_1122,1 1 2 2,4,2,2,4,-2,-3,2,-2,1,-2,-4,-4,-3,True,parabolic_reducible_shadow,False,False,False
+hyperbolic_11_neg22,1 1 -2 -2,4,2,-2,0,10,5,2,2,1,6,8,4,1,True,hyperbolic_pseudo_anosov_shadow,False,False,False
+commutator,1 2 -1 -2,4,0,0,0,0,1,1,1,2,3,4,2,2,True,hyperbolic_pseudo_anosov_shadow,False,False,False
+central_kernel_word,1 2 1 2 1 2 1 2 1 2 1 2,12,6,6,12,-6,1,0,0,1,2,2,2,1,True,identity_homology_shadow,True,True,False

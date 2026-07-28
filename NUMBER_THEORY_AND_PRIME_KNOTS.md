@@ -1,12 +1,24 @@
 # Number Theory and Prime Knots
 
-This note records a rigorous arithmetic layer for B3 words. It does not claim
-that prime knots are analogous to prime integers. Those are different notions:
+This note records a rigorous arithmetic layer for B3 words. Prime knots and
+prime integers are different objects, but their terminology has a precise
+factorization analogy:
 
-- a prime knot is nontrivial and indecomposable under connected sum;
-- a prime integer has no nontrivial factorization in the integers.
+- knots form a commutative monoid under connected sum, with the unknot as
+  identity, and prime knots are its nontrivial irreducibles;
+- positive integers form a commutative monoid under multiplication, with one
+  as identity, and ordinary primes are its nontrivial irreducibles; and
+- Gaussian primes are irreducibles in the larger ring `Z[i]`, modulo its four
+  units.
 
-The useful bridge is the reduced Burau representation at `t=-1`.
+Schubert's prime-decomposition theorem is the knot counterpart of unique
+factorization at this structural level. It does not identify knots with
+numbers. The Collatz map is different again: it is an iteration problem
+organized by parity and the rules `n/2` and `3n+1`, not a theory of
+irreducible factorization.
+
+The additional arithmetic bridge used below is the reduced Burau
+representation at `t=-1`.
 
 ## 1. From B3 to Integral Modular Matrices
 

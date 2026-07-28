@@ -1891,6 +1891,14 @@ certificates.  A paired 13,824-row CUDA follow-up found that a
 clearance-weighted fine-scale velocity score had pooled instability AUC
 `0.7125` but only `0.5428` after stratifying by configuration and refinement.
 
+The ODE trajectories are negative controls, not Miller--Sheffield flow lines.
+
+**Falsifier:** the proposed observable is not tight under a calibrated
+discrete-to-SLE refinement, or all nontrivial winding mass is forced into
+vanishing-clearance configurations outside any uniform continuity gate.
+
+See `IMAGINARY_GEOMETRY_MULTISCALE_BRAID_FRAMEWORK.md`.
+
 ## T65. Ordered Dehn-Twist Ledger
 
 For a primitive torus curve `v=(p,q)`, symplectic form
@@ -1968,10 +1976,70 @@ argument. The generated 1,024-row exponent grid matches direct
 arbitrary-precision word evaluation, and actor tests verify representative
 signed blocks. The statement concerns the modular mapping-class shadow, not
 the knot type of a braid closure.
-The ODE trajectories are negative controls, not Miller--Sheffield flow lines.
 
-**Falsifier:** the proposed observable is not tight under a calibrated
-discrete-to-SLE refinement, or all nontrivial winding mass is forced into
-vanishing-clearance configurations outside any uniform continuity gate.
+## T67. Exact Dehn-Twist Iterate Growth
 
-See `IMAGINARY_GEOMETRY_MULTISCALE_BRAID_FRAMEWORK.md`.
+For `P=A^2B^2` and `H=A^2B^-2`,
+
+```text
+P^k(1,0)=(-1)^k(2k+1,2k),
+||P^k(1,0)||_1=4k+1.
+```
+
+If `s_k=||H^k(1,0)||_1`, then
+
+```text
+s_0=1, s_1=7, s_(k+2)=6s_(k+1)-s_k,
+lim s_(k+1)/s_k=3+2 sqrt(2).
+```
+
+**Provenance:** `elementary_corollary_of_standard_torus_mapping_class_action`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `DEHN_TWIST_ITERATE_GROWTH_THEOREM.md` gives the nilpotent
+binomial and Cayley--Hamilton proofs. The visual-evidence generator records
+exact iterate checks before producing its supporting torus illustrations.
+
+## T68. Faithful B3 Learning Signature
+
+For the T65 representation `rho`, every linear map between standard
+two-dimensional feature channels that commutes with `rho(B3)` has the form
+
+```text
+K tensor I_2.
+```
+
+The four anchored traces
+
+```text
+tr(M), tr(MA), tr(MB), tr(MAB)
+```
+
+recover every `2x2` matrix `M` exactly. Moreover,
+
+```text
+w -> (rho(w), exp(w))
+```
+
+is faithful on `B3`, because `ker(rho)=<(sigma1 sigma2)^6>` and the kernel
+generator has exponent sum 12. Thus four anchored traces plus exponent sum
+give a five-scalar exact encoding of a B3 element.
+
+The commutator `[sigma1,sigma2]` has zero total exponent sum but matrix
+`[[1,1],[1,2]]`, so every additive homomorphism from `B3` misses an explicit
+hyperbolic nonabelian holonomy. Unequal per-generator weights are only word
+statistics because they do not respect the braid relation.
+
+**Provenance:** `standard_B3_central_extension_plus_elementary_intertwiner_and_trace_calculations`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `DEHN_TWIST_GEOMETRIC_LEARNING_THEOREM.md` contains the proofs.
+`tests/test_dehn_twist_geometric_learning.py` checks trace recovery,
+equivariant channel blocks, the braid relation, the central-kernel repair,
+and the commutator fixture.
+
+**Scope:** This is an exact braid-element encoding, not a Markov-invariant
+closure-knot encoding. The additive-versus-holonomy comparison is only a
+structural analogy to geometric arbitrage, not a financial theorem.

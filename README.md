@@ -185,6 +185,10 @@ promoted to asymptotic theorems.
 - [DEHN_TWIST_ITERATE_GROWTH_THEOREM.md](DEHN_TWIST_ITERATE_GROWTH_THEOREM.md):
   exact linear-versus-exponential homology growth for the parabolic `1122`
   and hyperbolic `11 -2 -2` fixtures.
+- [DEHN_TWIST_GEOMETRIC_LEARNING_THEOREM.md](DEHN_TWIST_GEOMETRIC_LEARNING_THEOREM.md):
+  the exact equivariant-layer restriction, lossless anchored-trace encoder,
+  faithful matrix-plus-exponent B3 signature, and additive-holonomy
+  obstruction.
 - [VISUAL_EVIDENCE_POLICY.md](VISUAL_EVIDENCE_POLICY.md):
   the generation, threshold, provenance, analysis, and limitation gate for
   every 2D or 3D figure used as supporting evidence.
@@ -291,6 +295,9 @@ promoted to asymptotic theorems.
 - [results/dehn_twist_visual_evidence/DEHN_TWIST_VISUAL_EVIDENCE_REPORT.md](results/dehn_twist_visual_evidence/DEHN_TWIST_VISUAL_EVIDENCE_REPORT.md):
   an exact 2D trace phase diagram and provenance-gated 3D torus illustration
   of parabolic versus hyperbolic Dehn-twist iterate growth.
+- [results/dehn_twist_geometric_learning/DEHN_TWIST_GEOMETRIC_LEARNING_REPORT.md](results/dehn_twist_geometric_learning/DEHN_TWIST_GEOMETRIC_LEARNING_REPORT.md):
+  exact geometric-learning feature fixtures and the bounded
+  additive-versus-nonabelian-holonomy analogy.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -307,6 +314,8 @@ promoted to asymptotic theorems.
   stretch factor, entropy, and fixed-budget optimizer.
 - `src/dehn_twist_visual_evidence.py`: exact homology iterates, closed growth
   fixtures, and sampled standard-torus curves for reproducible figures.
+- `src/dehn_twist_geometric_learning.py`: exact equivariant channel maps,
+  anchored trace features, exponent repair, and additive-ledger fixtures.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -342,6 +351,7 @@ python scripts/check_pardon_tropical_profiles.py
 py -3.12 gpu_dehn_twist_actor_pilot.py
 python scripts/check_dehn_twist_dwell_blocks.py
 python scripts/generate_dehn_twist_visual_evidence.py
+python scripts/check_dehn_twist_geometric_learning.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,

@@ -70,6 +70,7 @@
 | T65 | Ordered primitive-curve Dehn twists give an exact B3 mapping-class ledger that retains some packet order but kills `(sigma1 sigma2)^6` | `proved_exact_from_standard_results` | Symplectic transvection formula, braid relation, kernel fixture, and exact actor regression |
 | T66 | Signed two-block dwell has trace `2-ab`; its modular phase diagram and balanced opposite-sign stretch optimum are explicit | `proved_exact_from_standard_results` | Triangular twist powers, determinant-one trace classification, and fixed-sum product bound |
 | T67 | Repeated `1122` and `11 -2 -2` Dehn-twist actions have exact linear and exponential homology-growth laws | `proved_exact_from_standard_results` | Nilpotent binomial expansion for the parabolic fixture and Cayley-Hamilton recurrence for the hyperbolic fixture |
+| T68 | Four anchored traces plus exponent sum give a faithful B3 feature signature, while standard-channel equivariant linear layers reduce to channel mixing | `proved_exact_from_standard_results` | Common-commutant calculation, exact trace inversion, and the classical B3 central-extension kernel |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
