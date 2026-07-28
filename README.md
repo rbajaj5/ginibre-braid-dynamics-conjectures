@@ -323,6 +323,13 @@ promoted to asymptotic theorems.
 - [results/yablo_tail_dependencies/YABLO_TAIL_DEPENDENCY_REPORT.md](results/yablo_tail_dependencies/YABLO_TAIL_DEPENDENCY_REPORT.md):
   T75 finite-horizon fixed points, prefix incompatibility, and the failed
   infinite limit from Yablo's tail-dependency construction.
+- [results/alexander_nakayama_congruence/ALEXANDER_NAKAYAMA_REPORT.md](results/alexander_nakayama_congruence/ALEXANDER_NAKAYAMA_REPORT.md):
+  T76 augmentation-tower vanishing and exact non-augmentation
+  Alexander-module support fixtures.
+- [results/braid_language_learning/BRAID_LANGUAGE_LEARNING_REPORT.md](results/braid_language_learning/BRAID_LANGUAGE_LEARNING_REPORT.md):
+  T77 finite-shadow Gold-text stabilization and finite-class PAC fixtures.
+- [results/winding_superconcentration/WINDING_SUPERCONCENTRATION_REPORT.md](results/winding_superconcentration/WINDING_SUPERCONCENTRATION_REPORT.md):
+  T78 exact exchangeable winding-variance fixtures and the boundary to C58.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -349,6 +356,12 @@ promoted to asymptotic theorems.
   probabilities, correlations, entropy, and KL formulas.
 - `src/stochastic_resonance_almost_periodic.py`: analytic two-state response
   and unique single-frequency noise-optimum formulas.
+- `src/alexander_nakayama.py`: exact finite-field Alexander-module support
+  calculations.
+- `src/braid_language_learning.py`: finite-shadow Gold and PAC learning
+  fixtures.
+- `src/winding_superconcentration.py`: exact exchangeable second-moment
+  identities for winding observables.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -376,6 +389,12 @@ promoted to asymptotic theorems.
   projective-character distribution certificates.
 - `scripts/check_yablo_tail_dependencies.py`: T75 exact finite/infinite
   tail-dependency compatibility fixtures.
+- `scripts/check_alexander_nakayama.py`: T76 exact finite-field
+  Alexander-Nakayama support fixtures.
+- `scripts/check_braid_language_learning.py`: T77 finite-shadow learning
+  fixtures.
+- `scripts/check_winding_superconcentration.py`: T78 exact exchangeable
+  covariance fixtures.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -399,6 +418,9 @@ py -3.12 gpu_dehn_twist_actor_pilot.py
 python scripts/check_dehn_twist_dwell_blocks.py
 python scripts/generate_dehn_twist_visual_evidence.py
 python scripts/check_dehn_twist_geometric_learning.py
+python scripts/check_alexander_nakayama.py
+python scripts/check_braid_language_learning.py
+python scripts/check_winding_superconcentration.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,

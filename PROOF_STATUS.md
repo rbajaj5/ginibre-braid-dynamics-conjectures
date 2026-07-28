@@ -139,6 +139,12 @@
 | T73 | Inscribed polygons recover the distortion of a regular embedded loop | `proved_exact_from_standard_results` | Tangent-modulus near/far decomposition and finite-total-curvature isotopy |
 | T74 | Finite projective character gaps lower-bound total variation of B3 laws | `proved_exact_from_standard_results` | Bounded-test-function inequality plus exact projective fixed-point counts |
 | T75 | Finite Yablo tail systems have incompatible unique fixed points and no infinite limit solution | `proved_exact_from_published_construction` | Direct finite truncation of Yablo's argument |
+| T76 | Alexander augmentation towers vanish and nonaugmentation local support is detected modulo `p` | `proved_exact_from_standard_results` | Square Alexander presentation, residue determinant, and Nakayama lemma |
+| C56 | A Habiro-Frobenius profile detects Alexander-invisible prime summands | `open_after_alexander_nakayama_no_go` | The Frobenius-compatible lift exists; prime-factor detection is not established |
+| T77 | Fixed finite-shadow braid languages are Gold-learnable and admit a finite-class PAC bound | `proved_exact_from_standard_results` | Finite-state exposure and the standard finite-hypothesis union bound |
+| C57 | Compatible finite-shadow learners identify an inverse-limit braid grammar | `open` | Requires a finite characteristic level or a declared approximation criterion |
+| T78 | Exchangeable winding variance decomposes into single-site variance and pair roughness | `proved_exact_from_standard_results` | Direct covariance expansion |
+| C58 | Weakly nonnormal local pair-winding superconcentration is equivalent to subroughness | `open_inspired_by_surface_growth` | Chatterjee's hypotheses have not been transferred to spectral winding fields |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

@@ -1128,6 +1128,57 @@ so it is not a fixed point. Yablo's two-case argument rules out every other
 infinite assignment. This is a bounded-horizon logic fixture, not a knot
 result.
 
+## T76. Alexander-Nakayama Congruence Boundary
+
+A square Alexander presentation has determinant `Delta_K(t)` up to a unit.
+At `(p,t-1)`, the identity `Delta_K(1)=+-1` makes this determinant a unit, so
+the localized presentation is invertible. It remains invertible modulo every
+power of that maximal ideal, proving that the entire augmentation tower is
+zero.
+
+At `(p,f)`, reduction to `F_p[t]/(f)` makes the presentation singular exactly
+when `f` divides `Delta_K mod p`. Nakayama's lemma identifies a nonzero
+residue fiber with a nonzero localized module. Direct-sum splitting of
+Alexander modules under connected sum makes the residue-fiber dimension
+additive. None of these statements detects summands with Alexander
+polynomial one.
+
+## T77. Finite-Shadow Braid-Language Learnability
+
+For a fixed finite quotient `phi:B3->Q`, a positive text for
+`L_S=phi^(-1)(S)` eventually exposes a representative of every state in the
+finite set `S`. The learner that returns the states seen so far therefore
+stabilizes exactly on `S`. For labeled IID data, the all-subsets concept
+class has `2^|Q|` hypotheses. A union bound over bad consistent hypotheses
+gives failure at most `2^|Q| exp(-epsilon m)` and the stated sample bound.
+Neither argument passes automatically to an inverse limit of finite
+quotients.
+
+## T78. Exchangeable Winding-Variance Identity
+
+Exchangeability gives common variance `v` and off-diagonal covariance `c`.
+Thus
+
+```text
+E[(W_1-W_2)^2] = 2(v-c)
+```
+
+and
+
+```text
+Var(mean_i W_i) = (v+(m-1)c)/m.
+```
+
+Eliminating `c` proves
+
+```text
+Var(mean_i W_i)
+  = v - ((m-1)/(2m)) E[(W_1-W_2)^2].
+```
+
+This standard finite identity motivates, but does not prove, the
+surface-growth-inspired spectral conjecture C58.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

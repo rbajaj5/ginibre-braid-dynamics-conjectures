@@ -570,3 +570,49 @@ those topics require separate primary sources.
 T75 is a direct finite-truncation corollary of Yablo's construction. The
 repository uses it only to expose a bounded-horizon compatibility failure.
 It supplies no knot, braid, Ginibre, or stochastic theorem.
+
+## Alexander Congruence and Habiro-Frobenius Direction
+
+- Stavros Garoufalidis and Campbell Wheeler, "A lift of the colored Jones
+  polynomial of a knot" (2026).
+  https://arxiv.org/abs/2603.01619
+- Stavros Garoufalidis and Thang T. Q. Le, "Asymptotics of the colored Jones
+  function of a knot" (2005).
+  https://arxiv.org/abs/math/0508100
+
+T76 uses only standard Alexander-module and Nakayama arguments. The recent
+Garoufalidis-Wheeler construction supplies a Frobenius-compatible Habiro-ring
+setting for C56, but does not establish a prime-knot detector. Habiro
+cyclotomic structure should not be conflated with the identically trivial
+`(p,t-1)` Alexander-module tower.
+
+## Gold Learning and Categorial Grammars
+
+- E. Mark Gold, "Language identification in the limit" (1967).
+  https://doi.org/10.1016/S0019-9958(67)91165-5
+- Makoto Kanazawa, *Learnable Classes of Categorial Grammars* (1998).
+- Gabriel D. Carroll, *Formal Properties of Categorial Grammars* (2005).
+  https://www.math.harvard.edu/media/gabriel_carroll.pdf
+- Alexander Clark and Remi Eyraud, "Polynomial identification in the limit
+  of substitutable context-free languages" (2007).
+  https://www.jmlr.org/papers/v8/clark07a.html
+- Maxim Vishnikin and Alexander Okhotin, "Categorial grammars with unique
+  category assignment" (2025).
+  https://arxiv.org/abs/2505.14559
+
+T77 is the elementary fixed-finite-shadow specialization of Gold learning,
+not a new categorial-grammar result. Kanazawa's `k` bounds categories per
+terminal. Carroll explains the fixed-`k` learnability framework. Vishnikin
+and Okhotin establish an expressive homomorphic encoding result at `k=1`;
+they do not transfer Gold learnability to unrestricted braid languages.
+
+## Surface-Growth Superconcentration
+
+- Sourav Chatterjee, "Superconcentration in surface growth" (2022).
+  https://arxiv.org/abs/2103.09199
+
+Chatterjee proves a superconcentration/subroughness equivalence for a
+specified class of random surface-growth models. T78 is only the standard
+finite exchangeable covariance identity. C58 asks whether a collision-stopped
+spectral pair-angle field can ever be shown to satisfy a comparable theorem;
+none of Chatterjee's dynamical hypotheses are assumed without proof.

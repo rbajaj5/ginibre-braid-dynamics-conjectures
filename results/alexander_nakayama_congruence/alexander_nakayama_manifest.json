@@ -1,0 +1,14 @@
+{
+  "generated_utc": "2026-07-28T03:01:07.713066+00:00",
+  "generator": "scripts/check_alexander_nakayama.py",
+  "artifacts": {
+    "alexander_nakayama_support.csv": {
+      "sha256": "38f35e166147ae70958e0ccc9c7d2f27e258749d643d29eedf8ff68c74c6337b",
+      "bytes": 1960
+    },
+    "ALEXANDER_NAKAYAMA_REPORT.md": {
+      "sha256": "72afda261838d5c4d5c1e048d9088ef77e1af95322af29b38392c1259e6029bd",
+      "bytes": 692
+    }
+  }
+}

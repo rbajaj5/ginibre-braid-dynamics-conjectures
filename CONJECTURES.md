@@ -2329,3 +2329,183 @@ incompatibility, and failure of the coordinatewise limit.
 
 **Scope:** This is a logic and bounded-horizon assurance fixture, not a knot,
 braid, Ginibre, or probabilistic theorem. No literature novelty is claimed.
+
+## T76. Alexander-Nakayama Congruence Boundary
+
+Let `A_K` be the Alexander module over `Lambda=Z[t,t^(-1)]`.
+For every prime `p`, localization at `m=(p,t-1)` vanishes, and indeed
+
+```text
+A_K / m^r A_K = 0
+```
+
+for every `r>=1`. More generally, if `f` is irreducible over `F_p` with
+nonzero constant term, then
+
+```text
+(A_K)_(p,f) != 0
+iff
+f divides Delta_K(t) mod p.
+```
+
+The residue-fiber dimension
+
+```text
+beta_(p,f)(K)
+ = dim_(F_p[t]/(f))(A_K tensor F_p[t]/(f))
+```
+
+is additive under connected sum.
+
+**Provenance:** `standard_alexander_presentation_plus_nakayama`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `ALEXANDER_NAKAYAMA_CONGRUENCE_BOUNDARY.md` gives the proof.
+`tests/test_alexander_nakayama.py` checks exact finite-field support and
+connected-sum fixtures.
+
+**Scope:** The augmentation result is a no-go theorem for a naive Alexander
+supercongruence tower. The non-augmentation profile is a factor-support sieve,
+not a prime-knot detector; Alexander-polynomial-one summands are invisible.
+
+## C56. Habiro-Frobenius Detection of Alexander-Invisible Summands
+
+After fixing a canonical normalization and connected-sum convention, can the
+Frobenius-lifted colored Jones invariant define a prime-power filtration
+profile that:
+
+1. is additive or multiplicative in a controlled way under connected sum;
+2. is nonzero for some prime knots with Alexander polynomial one; and
+3. is stable under the relevant Habiro completion and framing convention?
+
+**Status:** `open_after_alexander_nakayama_no_go`.
+
+**Evidence boundary:** Garoufalidis and Wheeler construct the required
+Frobenius-compatible Habiro-ring lift. They do not claim that it detects
+prime decomposition or every Alexander-invisible summand.
+
+**Falsifier:** the only canonical defects fail connected-sum compatibility,
+depend on framing/normalization, or vanish on all tested and theoretically
+controlled Alexander-one families.
+
+## T77. Finite-Shadow Braid Languages Are Learnable
+
+Fix a finite congruence shadow `phi_r:B3->Q_r`. For every nonempty subset
+`S` of `Q_r`, the language
+
+```text
+L_S = {w : phi_r(w) in S}
+```
+
+is identifiable in the limit from positive text: output the set of quotient
+states observed so far. Since `S` is finite and every state has a word
+representative, the hypothesis stabilizes after every state in `S` has
+appeared.
+
+For IID labeled data and the realizable class of all subsets of `Q_r`, a
+consistent learner has failure probability at most
+
+```text
+2^|Q_r| exp(-epsilon m),
+```
+
+so it suffices that
+
+```text
+m >= (|Q_r| log 2 + log(1/delta))/epsilon.
+```
+
+**Provenance:** `standard_finite_gold_text_and_finite_class_pac_bounds`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `BRAID_LANGUAGE_LEARNABILITY_BOUNDARY.md` gives the proofs.
+`tests/test_braid_language_learning.py` checks finite quotient enumeration,
+positive-text stabilization, and the PAC bound.
+
+**Scope:** These are regular finite-shadow languages. This does not learn
+full braid equality, closure topology, unrestricted categorial grammars, or
+material context.
+
+## C57. Compatible Inverse-Limit Braid-Grammar Learning
+
+Can compatible learners on a tower
+
+```text
+Q_1 <- Q_2 <- Q_3 <- ...
+```
+
+identify a target braid or gesture language when the evidence protocol and
+either a finite characteristic level or an explicit approximation criterion
+are fixed?
+
+**Status:** `open`.
+
+**Evidence boundary:** Gold/Kanazawa learnability for fixed `k`-valued
+categorial grammars and finite-shadow learnability at each fixed quotient do
+not imply inverse-limit identification.
+
+**Falsifier:** construct a target family whose every finite quotient is
+learnable but whose compatible targets admit no finite tell-tale or declared
+approximation modulus.
+
+## T78. Exchangeable Winding-Variance Identity
+
+Let `W_1,...,W_m` be square-integrable exchangeable real random variables,
+with
+
+```text
+v = Var(W_1),
+d = E[(W_1-W_2)^2].
+```
+
+Then
+
+```text
+Var((W_1+...+W_m)/m) = v - ((m-1)/(2m)) d.
+```
+
+**Provenance:** `standard_exchangeable_covariance_algebra`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `WINDING_SUPERCONCENTRATION_BOUNDARY.md` gives the proof.
+`tests/test_winding_superconcentration.py` checks synchronized,
+uncorrelated, and zero-sum covariance fixtures with exact rational
+arithmetic.
+
+**Scope:** This is a finite second-moment identity. It is not Chatterjee's
+surface-growth theorem and establishes no Ginibre or Dyson asymptotic.
+
+## C58. Local Pair-Winding Superconcentration
+
+For a collision-stopped bulk-scaled weakly nonnormal deformation of Dyson
+matrix dynamics, define a tracked neighboring-pair angle field
+
+```text
+h_i(t) = Arg_unwrapped(lambda_(i+1)(t)-lambda_i(t))/(2 pi).
+```
+
+Under a stationary local scaling limit, is
+
+```text
+Var(h_i(t)) = o(t)
+```
+
+equivalent to the existence of `i!=j` with
+
+```text
+E[(h_i(t)-h_j(t))^2] = o(t)?
+```
+
+**Status:** `open_inspired_by_surface_growth`.
+
+**Evidence boundary:** Chatterjee proves a superconcentration/subroughness
+equivalence for a specified class of random surface-growth models. The
+translation-invariance, locality, collision control, and deposition
+hypotheses have not been established for spectral pair windings.
+
+**Falsifier:** a valid stationary spectral scaling limit satisfying the
+declared tracking conventions in which exactly one of the two sublinear
+properties holds.

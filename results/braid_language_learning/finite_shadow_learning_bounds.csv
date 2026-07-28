@@ -1,0 +1,4 @@
+prime,level,shadow_state_count,subset_hypothesis_count,epsilon,delta,realizable_pac_sample_bound,union_bound_at_sample_bound
+2,1,6,64,0.05,0.01,176,0.009646916806110493
+3,1,24,16777216,0.05,0.01,425,0.009907456073594778
+2,2,48,281474976710656,0.05,0.01,758,0.009765150201804091
