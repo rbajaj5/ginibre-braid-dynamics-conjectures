@@ -146,6 +146,11 @@
 | T78 | Exchangeable winding variance decomposes into single-site variance and pair roughness | `proved_exact_from_standard_results` | Direct covariance expansion |
 | C58 | Weakly nonnormal local pair-winding superconcentration is equivalent to subroughness | `open_inspired_by_surface_growth` | Chatterjee's hypotheses have not been transferred to spectral winding fields |
 | T79 | The Berkovich open disc about `t=1` is Alexander-zero-free | `proved_exact_from_standard_results` | `Delta_K(1)=+-1` and the strong non-Archimedean triangle inequality |
+| T80 | Endpoint ranks erase pure-braid history | `proved_exact_from_standard_results` | Standard exact sequence `1 -> P_n -> B_n -> S_n -> 1` and the B3 full-twist witness |
+| T81 | Raw Brownian-loop winding lies outside T78's L2 domain | `proved_exact_from_published_result` | Hannay's infinite marginal second moment plus the explicit T78 hypothesis |
+| C59 | A transverse circular-Dyson lift obeys a clearance-gated braid-class LDP | `open` | The published ordered-chamber LDP does not supply crossings or the lifted continuity argument |
+| T82 | Delaunay flip histories do not determine braid class | `proved_exact_from_standard_results` | Stationary and rigidly rotating triangles have the same zero-flip Delaunay history |
+| C60 | Augmented Voronoi-local winding charts recover finite braid shadows | `open` | Kinetic locality exists but event coverage and chart compatibility are unproved |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

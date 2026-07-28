@@ -1,0 +1,3 @@
+path_name,delaunay_edges,delaunay_flip_count,braid_word,total_exponent_sum,pair_winding
+stationary_triangle,0-1 0-2 1-2,0,,0,0 0 0
+rigid_2pi_rotation,0-1 0-2 1-2,0,1 2 1 2 1 2,6,1 1 1

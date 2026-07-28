@@ -631,3 +631,28 @@ Berkovich closed-disc tree, residue-field examples, and spectral-radius
 background. T79 is the elementary open-disc unit consequence of
 `Delta_K(1)=+-1`; it does not claim a new Berkovich theorem or a stronger
 knot invariant.
+
+## Circular Dyson Paths, Brownian Winding, and Kinetic Cells
+
+- Wouter Buijsman, "Efficient circular Dyson Brownian motion algorithm,"
+  *Physical Review Research* 6, 023264 (2024).
+  https://arxiv.org/abs/2309.07457
+- Osama Abuzaid, Vivian Olsiewski Healey, and Eveliina Peltola,
+  "Large deviations of Dyson Brownian motion on the circle and multiradial
+  SLE(0+)" (2025).
+  https://arxiv.org/abs/2407.13762
+- J. H. Hannay, "Winding number correlation for a Brownian loop in a plane,"
+  *Journal of Physics A* 52, 065001 (2019).
+  https://arxiv.org/abs/1809.08122
+- Haim Kaplan, Natan Rubin, and Micha Sharir, "A kinetic triangulation
+  scheme for moving points in the plane," *Computational Geometry* 44
+  (2011), 191-205.
+  https://doi.org/10.1016/j.comgeo.2010.11.001
+
+Buijsman's algorithm is an endpoint-evolution baseline when intermediate
+dynamics are not needed. It does not recover braid history from endpoint
+ranks. Abuzaid, Olsiewski Healey, and Peltola prove a path LDP in an ordered
+cyclic chamber; the transverse braid-valued lift in C59 is not part of their
+result. Hannay's infinite marginal second moment forces the T81 correction
+to the T78 application domain. Kinetic triangulation supports the sparse
+local data structure in C60, not its braid-reconstruction claim.

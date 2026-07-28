@@ -1,0 +1,3 @@
+word_name,braid_word,endpoint_permutation,is_pure,total_exponent_sum,pair_winding_01,pair_winding_02,pair_winding_12
+identity,,0 1 2,True,0,0,0,0
+positive_full_twist,1 2 1 2 1 2,0 1 2,True,6,1,1,1

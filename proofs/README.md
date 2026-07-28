@@ -1193,6 +1193,33 @@ has `p`-adic norm one and every nonconstant term has norm strictly below one.
 The strong triangle inequality gives `|P(1+u)|=1`. This proves that the
 entire Berkovich open augmentation disc is disjoint from Alexander support.
 
+## T80. Endpoint Ranks Erase Pure-Braid History
+
+The endpoint permutation is the standard quotient `B_n -> S_n`, whose
+kernel is the pure braid group. Hence any rank-only endpoint observation is
+constant on pure-braid cosets. In B3, the identity and
+`(sigma_1 sigma_2)^3` both induce the identity permutation, while their
+exponent sums are 0 and 6. This supplies an exact finite witness to the
+information discarded by endpoint-only sampling.
+
+## T81. Brownian-Loop Winding L2 Scope Boundary
+
+Hannay's published Brownian-loop result states that the point-puncture
+winding has infinite mean square, although the winding correlation at two
+distinct marked points is finite. T78 explicitly assumes square-integrable
+variables. Substituting the raw winding therefore violates a hypothesis
+rather than producing a superconcentration conclusion. A regularized
+winding observable must be fixed first.
+
+## T82. Delaunay-Flip Erasure
+
+The Delaunay triangulation of three noncollinear points is the labelled
+triangle `K3`. It remains `K3` with zero edge flips under both a stationary
+path and a rigid `2 pi` rotation. The first path is the identity braid; the
+second is the central B3 full twist. Therefore the complete Delaunay flip
+history does not determine braid class. Jordan separation for simple
+Delaunay cycles does not restore the missing signed winding or event order.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

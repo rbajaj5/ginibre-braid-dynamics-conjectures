@@ -77,6 +77,7 @@ regression fixtures.
 | --- | --- |
 | `proved_exact` | A complete argument is included. |
 | `proved_exact_from_standard_results` | A complete deduction is included, but its substantive inputs are cited classical theorems. |
+| `proved_exact_from_published_result` | A complete scope deduction is included from a specifically cited published theorem. |
 | `candidate_novel_corollary` | The deduction is complete and a targeted search found no matching statement; literature priority still requires specialist confirmation. |
 | `standard_theorem` | A published or classical theorem is cited; no authorship is claimed. |
 | `verified_bounded_numeric` | A numerical identity check passed on an explicit finite fixture set. |
@@ -114,6 +115,12 @@ promoted to asymptotic theorems.
   correction of the angular-mode/winding-sector conflation, the
   discrete-Gaussian circle-bridge law, twisted periodic generators, and the
   constant-rate proxy boundary.
+- [CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md](CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md):
+  endpoint-rank information loss, the circular-Dyson path-LDP boundary, and
+  the Brownian-loop winding L2 correction.
+- [KINETIC_VORONOI_BRAID_BOUNDARY.md](KINETIC_VORONOI_BRAID_BOUNDARY.md):
+  Voronoi/Delaunay local patches, the zero-flip full-twist obstruction, and
+  the sparse local-winding conjecture.
 - [NONLINEAR_BROWNIAN_WINDING_PERTURBATIONS.md](NONLINEAR_BROWNIAN_WINDING_PERTURBATIONS.md):
   Yor's heavy-tailed Brownian-lace baseline, exact Gibbs sector
   reweighting, uniform perturbation bounds, and the quartic-OU Girsanov score.
@@ -332,6 +339,9 @@ promoted to asymptotic theorems.
   T78 exact exchangeable winding-variance fixtures and the boundary to C58.
 - [results/berkovich_alexander/BERKOVICH_ALEXANDER_REPORT.md](results/berkovich_alexander/BERKOVICH_ALEXANDER_REPORT.md):
   T79 exact open-augmentation-disc Gauss-norm fixtures.
+- [results/circular_dyson_path_boundary/CIRCULAR_DYSON_PATH_BOUNDARY_REPORT.md](results/circular_dyson_path_boundary/CIRCULAR_DYSON_PATH_BOUNDARY_REPORT.md):
+  T80-T82 exact endpoint and Delaunay erasure witnesses with literature
+  boundaries for C59-C60.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -366,6 +376,8 @@ promoted to asymptotic theorems.
   identities for winding observables.
 - `src/berkovich_alexander.py`: exact Laurent expansion and Berkovich
   augmentation-disc certificates.
+- `src/circular_dyson_path_boundary.py`: exact endpoint-rank and
+  kinetic-Delaunay braid-erasure witnesses.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -401,6 +413,8 @@ promoted to asymptotic theorems.
   covariance fixtures.
 - `scripts/check_berkovich_alexander.py`: T79 exact non-Archimedean
   augmentation-disc fixtures.
+- `scripts/check_circular_dyson_path_boundary.py`: T80-T82 endpoint-rank,
+  Brownian-winding-scope, and Delaunay-erasure fixtures.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -428,6 +442,7 @@ python scripts/check_alexander_nakayama.py
 python scripts/check_braid_language_learning.py
 python scripts/check_winding_superconcentration.py
 python scripts/check_berkovich_alexander.py
+python scripts/check_circular_dyson_path_boundary.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,

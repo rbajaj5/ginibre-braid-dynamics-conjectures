@@ -2541,3 +2541,102 @@ closed subdiscs for several knot-normalized Laurent polynomials.
 `Delta_K(1)=+-1`. It is not a prime-knot detector, does not see
 Alexander-one summands, and does not identify the full braid congruence
 tree with a Berkovich analytic space.
+
+## T80. Endpoint Ranks Erase Pure-Braid History
+
+The endpoint-rank map is the standard projection
+
+```text
+B_n -> S_n
+```
+
+with kernel `P_n`. Therefore every statistic retaining only the endpoint
+permutation is constant on pure-braid cosets and cannot recover braid class.
+In B3, the identity and `(sigma_1 sigma_2)^3` have the same identity
+permutation but exponent sums 0 and 6.
+
+**Provenance:** `standard_braid_group_exact_sequence`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md` gives the proof
+and `tests/test_circular_dyson_path_boundary.py` checks the full-twist
+witness.
+
+**Scope:** This applies to rank-only endpoint observations. It does not say
+that every observable of a final unitary matrix factors through `S_n`.
+
+## T81. Raw Brownian-Loop Winding Is Outside the T78 L2 Domain
+
+For raw point-puncture winding `N_a` of a planar Brownian loop, Hannay's
+published result gives
+
+```text
+E[N_a^2] = infinity,
+```
+
+while `E[N_a N_b]` is finite for distinct marked points. Therefore the
+square-integrability hypothesis of T78 fails for the raw variables `N_a`.
+
+**Provenance:** `hannay_2019_plus_exact_hypothesis_check`.
+
+**Status:** `proved_exact_from_published_result`.
+
+**Evidence:** `CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md`.
+
+**Scope:** T78 remains valid. Brownian-loop applications must first declare a
+bounded, truncated, mollified, finite-core, or otherwise square-integrable
+winding observable.
+
+## C59. Clearance-Gated Dyson-Dirichlet Braid-Class LDP
+
+For a specified weakly nonnormal transverse lift of circular Dyson dynamics
+into collision-free annular configuration space, do positive-clearance,
+fixed-endpoint braid-class probabilities satisfy a path LDP whose exponent
+is the constrained minimum of an extended Dyson-Dirichlet action?
+
+**Status:** `open`.
+
+**Evidence boundary:** Abuzaid, Olsiewski Healey, and Peltola prove the
+path-space LDP in an ordered circular chamber. That process preserves cyclic
+order. The transverse lift, its singular-drift control, and the braid-class
+continuity-set argument are not in their theorem.
+
+**Falsifier:** a well-posed lifted process satisfying the proposed base LDP
+for which a positive-clearance braid event has a different logarithmic
+asymptotic or no matching upper and lower rate.
+
+## T82. Delaunay Flip Histories Do Not Determine Braid Class
+
+A stationary labelled triangle and the same triangle rigidly rotated through
+`2 pi` both retain the Delaunay graph `K3` with no edge flips. The stationary
+path is the identity braid, whereas the rotating path is
+`(sigma_1 sigma_2)^3`.
+
+**Provenance:** `standard_planar_delaunay_and_braid_full_twist`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `KINETIC_VORONOI_BRAID_BOUNDARY.md` and the executable witness
+in `scripts/check_circular_dyson_path_boundary.py`.
+
+**Scope:** Simple Delaunay cycles are Jordan polygons and provide local
+inside/outside certificates. General winding requires signed degree, and
+braiding also requires temporal order.
+
+## C60. Voronoi-Local Winding Cover
+
+Can a positive-clearance moving configuration be covered by constant-
+Delaunay time charts whose signed local edge-angle increments and ordered
+transition maps recover a declared finite braid quotient with cost
+proportional to kinetic events rather than all particle pairs?
+
+**Status:** `open`.
+
+**Evidence boundary:** Kinetic Delaunay maintenance supplies a sparse local
+event structure. T82 proves that the unaugmented flip history is
+insufficient.
+
+**Falsifier:** two positive-clearance paths with identical augmented local
+records under the declared transition rule but different images in the
+target finite braid quotient.
