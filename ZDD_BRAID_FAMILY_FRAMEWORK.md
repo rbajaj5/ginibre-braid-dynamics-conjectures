@@ -75,6 +75,25 @@ finite families before counting or generation.
 
 **Status:** `proved_exact_from_standard_results`.
 
+## T92. Oracle-uniform generation for bounded braid witnesses
+
+A bounded braid-word family accepted by a polynomial-time finite-shadow
+verifier is an NP-witness relation. The theorem of Bellare, Goldreich, and
+Petrank therefore gives exact uniform generation over accepted words,
+conditioned on nonfailure, in probabilistic polynomial time with an NP
+oracle.
+
+This does not replace T86. The ZDD route pays an explicit compilation cost and
+then supports exact rejection-free unranking. The oracle route keeps a
+succinct verifier but pays for NP-oracle calls and has a separately reported
+failure event.
+
+Uniformity applies to witnesses. Its pushforward to braid elements, conjugacy
+classes, or closures is generally multiplicity-biased. See
+`NP_WITNESS_BRAID_GENERATION_BOUNDARY.md`.
+
+**Status:** `proved_exact_from_published_result`.
+
 ## T87. FIFO minimizes nonlinear dependency retention
 
 Open items `1,...,k` in that order, then close them in any permutation. If
@@ -161,6 +180,9 @@ benchmark must preserve that layer boundary.
 
 - Ben Lynn, "Families and ZDDs."
   https://crypto.stanford.edu/pbc/notes/zdd/
+- Mihir Bellare, Oded Goldreich, and Erez Petrank, "Uniform Generation of
+  NP-witnesses using an NP-oracle."
+  https://cseweb.ucsd.edu/~mihir/papers/ug.pdf
 - Donald E. Knuth, *The Art of Computer Programming*, Volume 4, Fascicle 1.
 - Himanshu Yadav, Stefan L. Frank, Richard Futrell, and Samar Husain,
   "Revisiting processing complexity of nested and cross-serial

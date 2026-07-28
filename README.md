@@ -704,6 +704,12 @@ only a central full twist. Noncentral grammar therefore requires local
 deformation or discriminant monodromy. This is a standard-results corollary,
 not an orbit-closure theorem. See `MODULI_FRAME_BRAID_TWIST.md`.
 
+The NP-witness note connects finite braid languages to
+Bellare-Goldreich-Petrank uniform generation. It separates exact uniformity
+conditioned on success from generator failure and shows explicitly why
+word-uniform sampling remains multiplicity-biased after projection to braid
+or closure quotients. See `NP_WITNESS_BRAID_GENERATION_BOUNDARY.md`.
+
 The liquid-neural-control note evaluates a third-party LTC/CfC implementation
 without adopting it as a dependency. A continuous-time network may be useful
 as an adaptive proposal policy for dwell, drift, or well parameters, but it

@@ -1293,6 +1293,16 @@ configuration space sends one positive global rotation to the full twist
 configuration factors to commuting subgroups, so a frame loop of index `m`
 multiplies any braid by the central element `Delta^(2m)`.
 
+## T92. Oracle-Uniform Generation of Bounded Braid Witnesses
+
+The fixed-length finite-shadow acceptance predicate is polynomial-time
+computable, hence defines an NP relation. Applying the
+Bellare-Goldreich-Petrank uniform NP-witness theorem gives probabilistic
+polynomial-time exact uniform generation over accepted words with an NP
+oracle, conditioned on the algorithm not returning failure. The theorem does
+not make the pushforward law uniform after quotienting words by braid or
+closure equivalence.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

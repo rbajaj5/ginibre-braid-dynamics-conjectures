@@ -2912,3 +2912,38 @@ continuation convention, and collision-free domain must be explicit. Global
 
 **Falsifier:** a computed monodromy image contained in the center, or a family
 whose discriminant complement has no loop producing noncentral continuation.
+
+## T92. Oracle-Uniform Generation of Bounded Braid Witnesses
+
+Every fixed-length braid-word language accepted by a polynomial-time finite
+shadow verifier is an NP-witness relation. Bellare-Goldreich-Petrank therefore
+gives an exact uniform generator over accepted words, conditioned on
+nonfailure, in probabilistic polynomial time with an NP oracle.
+
+**Provenance:** `direct_specialization_of_published_theorem`.
+
+**Status:** `proved_exact_from_published_result`.
+
+**Evidence:** `NP_WITNESS_BRAID_GENERATION_BOUNDARY.md`,
+`scripts/check_braid_witness_multiplicity.py`, and
+`tests/test_braid_witness_multiplicity.py`.
+
+**Scope:** The generated distribution is uniform on accepted words, not on
+braid elements, conjugacy classes, or knot closures.
+
+## C67. Canonical Quotient-Uniform Braid Generation
+
+Can a useful source-constrained braid family be equipped with polynomially
+bounded, polynomial-time verifiable canonical witnesses so that uniform
+witness generation pushes forward uniformly to braid elements or a declared
+closure quotient?
+
+**Status:** `open`.
+
+**Evidence boundary:** The target equivalence relation and canonical form must
+be explicit. Garside normal form addresses braid equality but does not alone
+remove conjugacy, Markov, or closure multiplicities.
+
+**Falsifier:** unavoidable superpolynomial witness size or verification cost,
+or a declared canonical relation that still assigns unequal witness
+multiplicities to target objects.

@@ -166,6 +166,8 @@
 | C65 | Non-isospectral KdV-type branch-point dynamics produce controlled braid modulation | `open` | Pure KdV is isospectral; perturbation and Whitham regime are unspecified |
 | T91 | Closed orientation-preserving linear-frame loops add only central full twists | `proved_exact_from_standard_results` | Polar retraction, configuration-space action, and the standard full-twist center |
 | C66 | Local discriminant-complement driver loops have a noncentral braid-monodromy image | `open` | T91 removes the global frame channel; no local-block monodromy image has been computed |
+| T92 | Bounded finite-shadow braid languages admit exact word-uniform generation with an NP oracle | `proved_exact_from_published_result` | Bellare-Goldreich-Petrank uniform NP-witness generation |
+| C67 | Canonical witnesses enable quotient-uniform braid or closure generation | `open` | Word-uniform laws retain presentation and closure multiplicity bias |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
