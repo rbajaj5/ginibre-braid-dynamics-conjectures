@@ -73,6 +73,8 @@
 | T68 | Four anchored traces plus exponent sum give a faithful B3 feature signature, while standard-channel equivariant linear layers reduce to channel mixing | `proved_exact_from_standard_results` | Common-commutant calculation, exact trace inversion, and the classical B3 central-extension kernel |
 | T69 | Dense convolution events in mod-prime pure-B3 pair-winding shadows admit low-codimension almost-period subspaces | `proved_exact_from_standard_results` | Wigderson finite-field almost-periodicity applied after pure-braid abelianization |
 | T70 | The faithful matrix-plus-exponent congruence chain defines a bi-invariant ultrametric and canonical sofic approximation of B3 | `proved_exact_from_standard_results` | T68 faithfulness plus the standard separating finite-quotient construction |
+| T71 | The symmetric transition chain uniquely maximizes entropy under prescribed local anticorrelations and the `alpha_n=1/n` schedule has factorial endpoint correlation | `proved_exact_from_standard_results` | Markov correlation recursion and the entropy chain rule |
+| T72 | Finite-Bohr forcing is preserved by the linear two-state filter and the declared Kramers ansatz produces an interior noise optimum with a unique single-mode critical point | `proved_exact_under_declared_reduced_model` | Exact frequency response and monotonicity of the critical-balance function |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -133,6 +135,7 @@
 | C52 | Clearance-certified local spectral paths have convergent ordered Dehn-twist cocycles in fixed modular quotients | `open` | Exact cocycle and stability gates exist; packetization and overlap-driven limiting generator do not |
 | C53 | Spectral packet shadows enter a nontrivial almost-period regime | `open` | Source density, small-doubling, or energy hypotheses have not been established |
 | C54 | Congruence-sofic entropy separates additive, nonabelian, and central braid channels | `open` | No stationary B3 action, invariant measure, or entropy comparison has yet been fixed |
+| C55 | An SPDE metastable reduction retains noncommuting braid order and exhibits target-event stochastic resonance | `open` | Published SPDE resonance has two scalar branches, not braid-labelled sectors |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

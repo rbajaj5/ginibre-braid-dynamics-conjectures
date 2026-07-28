@@ -1053,6 +1053,36 @@ The exponent coordinate is essential: `(sigma1 sigma2)^6` has identity Dehn
 matrix but exponent 12. For primes 2, 3, and 5 its depths relative to the
 identity are respectively 2, 1, and 0.
 
+## T71. Maximum-Entropy Binary Interpolation
+
+The symmetric transition rule with flip probability
+`q_n=(1+alpha_n)/2` gives
+
+```text
+E[S_(n+1)|S_n]=-alpha_n S_n.
+```
+
+Iteration proves the product correlation formula. Complement symmetry and
+the prescribed adjacent correlation determine each adjacent pair
+distribution. The entropy chain rule then bounds every admissible path law by
+`1+sum h_2(q_n)`, with equality exactly for the declared Markov law. Setting
+`alpha_n=1/n` gives the factorial endpoint correlation.
+
+## T72. Finite-Bohr Stochastic Resonance
+
+Solving `m'+2rm=2r(epsilon/D)f` mode by mode preserves every input frequency
+and gives the stated transfer amplitude. Under
+`r(D)=r_0 exp(-Delta/D)`, response power vanishes at both noise extremes.
+For one mode, logarithmic differentiation reduces stationarity to
+
+```text
+D(4r(D)^2+omega^2)=Delta omega^2.
+```
+
+The left side is strictly increasing from zero to infinity, yielding exactly
+one optimum below `Delta`. This proof is conditional on the reduced
+linear-response/Kramers model.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

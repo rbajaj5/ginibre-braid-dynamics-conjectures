@@ -304,6 +304,16 @@ promoted to asymptotic theorems.
 - [results/braid_padic_sofic/BRAID_PADIC_SOFIC_REPORT.md](results/braid_padic_sofic/BRAID_PADIC_SOFIC_REPORT.md):
   exact prime-power congruence distances, finite-model size bounds, and the
   standard-derived ultrametric/sofic consequence of the faithful B3 signature.
+- [results/alternation_randomness_interpolation/ALTERNATION_RANDOMNESS_REPORT.md](results/alternation_randomness_interpolation/ALTERNATION_RANDOMNESS_REPORT.md):
+  exact factorial-correlation and maximum-entropy analysis of the archived
+  alternation-to-randomness schedule.
+- [results/stochastic_resonance_almost_periodic/STOCHASTIC_RESONANCE_BOHR_REPORT.md](results/stochastic_resonance_almost_periodic/STOCHASTIC_RESONANCE_BOHR_REPORT.md):
+  analytic finite-Bohr response, noise-optimum fixtures, and the rigorous
+  boundary to published infinite-dimensional stochastic resonance.
+- [PROBABILISTIC_KNOT_MODEL_BOUNDARIES.md](PROBABILISTIC_KNOT_MODEL_BOUNDARIES.md):
+  separates random shadows, random braid words, random polygons, and
+  Brownian matrix-eigenvalue braids, with a representation-character method
+  for certifying that two induced braid laws differ.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -326,6 +336,10 @@ promoted to asymptotic theorems.
   block pair-winding shadow utilities.
 - `src/braid_padic_sofic.py`: exact prime-power signatures, congruence depth,
   and rational B3 ultrametric distances.
+- `src/alternation_randomness_interpolation.py`: exact symmetric binary path
+  probabilities, correlations, entropy, and KL formulas.
+- `src/stochastic_resonance_almost_periodic.py`: analytic two-state response
+  and unique single-frequency noise-optimum formulas.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -343,6 +357,10 @@ promoted to asymptotic theorems.
   calibration and nonabelian-boundary fixtures.
 - `scripts/check_braid_padic_sofic.py`: T70 congruence-distance and
   finite-model fixtures.
+- `scripts/check_alternation_randomness_interpolation.py`: T71 exact schedule
+  and entropy fixtures.
+- `scripts/check_stochastic_resonance_almost_periodic.py`: T72 analytic
+  response and noise-optimum fixtures.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce

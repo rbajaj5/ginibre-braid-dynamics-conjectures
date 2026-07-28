@@ -1,0 +1,14 @@
+{
+  "generated_utc": "2026-07-28T02:16:13.007864+00:00",
+  "generator": "scripts/check_alternation_randomness_interpolation.py",
+  "artifacts": {
+    "alternation_randomness_schedule.csv": {
+      "sha256": "79c4a40ad6f6939e3cfcffaf568aae001486a9d63b326cd3ec7b8fd5edc0a83a",
+      "bytes": 8153
+    },
+    "ALTERNATION_RANDOMNESS_REPORT.md": {
+      "sha256": "970cb0f72ac1a1c7a9c0b9f92c145766f94fdb1c2dfa3afb40a17004f0f92026",
+      "bytes": 1800
+    }
+  }
+}

@@ -2146,3 +2146,103 @@ exponent contribution?
 **Falsifier:** After fixing an action, measure, and approximation convention,
 no stable entropy rates exist along the quotient sequence, or no meaningful
 channel comparison survives refinement.
+
+## T71. Maximum-Entropy Alternation-to-Randomness Interpolation
+
+Let `X_1` be a fair bit and prescribe independent transition probabilities
+
+```text
+P(X_(n+1) != X_n) = (1+alpha_n)/2,
+0 <= alpha_n <= 1.
+```
+
+The path law is invariant under global bit complementation and, with
+`S_n=(-1)^(X_n)`,
+
+```text
+E[S_i S_j]
+  = (-1)^(j-i) product_(k=i)^(j-1) alpha_k.
+```
+
+For the 2014 schedule `alpha_n=1/n`,
+
+```text
+E[S_1 S_(m+1)] = (-1)^m/m!.
+```
+
+Among complement-symmetric binary path laws with the same nearest-neighbor
+spin correlations, this nonhomogeneous Markov chain uniquely maximizes path
+entropy. Its entropy deficit from a uniform bit string is
+
+```text
+sum_n (1-h_2((1+alpha_n)/2)) bits.
+```
+
+**Provenance:** `standard_entropy_chain_rule_applied_to_archived_schedule`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `CANONICAL_ALTERNATION_RANDOMNESS_INTERPOLATION.md` gives the
+correlation and maximum-entropy proofs.
+`tests/test_alternation_randomness_interpolation.py` checks exact
+normalization, complement symmetry, factorial correlation, and path entropy.
+
+**Scope:** This is a transparent stochastic interpolation, not a
+cryptographic generator or a braid model.
+
+## T72. Finite-Bohr Stochastic-Resonance Response
+
+For a finite trigonometric forcing with distinct nonzero frequencies, the
+linearized symmetric two-state equation
+
+```text
+m'(t)+2r(D)m(t)=2r(D)(epsilon/D)f(t),
+r(D)=r_0 exp(-Delta/D),
+```
+
+preserves the input Bohr frequencies. Its mean-square response is
+
+```text
+P(D) = (epsilon^2/(2D^2))
+       sum_j A_j^2 4r(D)^2/(4r(D)^2+omega_j^2).
+```
+
+For nonzero forcing, `P(D)` vanishes as `D` tends to zero or infinity and
+therefore has an interior maximum. For one frequency the maximum is unique
+and is characterized by
+
+```text
+D(4r(D)^2+omega^2)=Delta omega^2,
+0<D<Delta.
+```
+
+**Provenance:** `standard_two_state_linear_response_with_declared_Kramers_ansatz`.
+
+**Status:** `proved_exact_under_declared_reduced_model`.
+
+**Evidence:** `STOCHASTIC_RESONANCE_BOHR_ALMOST_PERIODIC.md` gives the
+mode-response and monotonicity proofs.
+`tests/test_stochastic_resonance_almost_periodic.py` checks the response ODE,
+the unique optimum, and both noise limits.
+
+**Scope:** The Kramers rate is assumed, not derived from a declared diffusion
+or SPDE. Bohr almost periodicity in time is not Wigderson finite-group almost
+periodicity.
+
+## C55. Infinite-Dimensional Topological Stochastic Resonance
+
+Can a periodically or almost-periodically forced SPDE have several
+metastable, collision-free sectors whose reduced jump process retains ordered
+noncommuting braid generators, with an intermediate noise range maximizing a
+declared target-braid event?
+
+**Status:** `open`.
+
+**Evidence boundary:** Berglund and Nader prove critical-noise stochastic
+resonance for a periodically forced SPDE with two stable branches. Their
+theorem does not supply braid-labelled sectors, a noncommutative jump law, or
+a Boltzmann closure.
+
+**Falsifier:** Metastable reduction destroys generator order, collision-free
+sectors cannot be maintained uniformly under discretization, or target-braid
+probability has no robust intermediate-noise regime.

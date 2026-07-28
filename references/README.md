@@ -499,3 +499,53 @@ These papers make clear that integral-Burau congruence subgroups are an
 established topic. T70 adds no competing novelty claim. It records the exact
 ultrametric and sofic consequences of the repository's faithful
 matrix-plus-exponent refinement.
+
+## Stochastic Resonance and Infinite Dimensions
+
+- Luca Gammaitoni, Peter Hanggi, Peter Jung, and Fabio Marchesoni,
+  "Stochastic resonance," *Reviews of Modern Physics* 70 (1998), 223-287.
+  https://doi.org/10.1103/RevModPhys.70.223
+- J. J. Collins, C. C. Chow, and T. T. Imhoff, "Aperiodic stochastic
+  resonance in excitable systems," *Physical Review E* 52 (1995), R3321.
+  https://doi.org/10.1103/PhysRevE.52.R3321
+- Nils Berglund and Rita Nader, "Stochastic resonance in stochastic PDEs."
+  https://arxiv.org/abs/2107.07292
+- Nils Berglund, Giacomo Di Gesu, and Hendrik Weber, "An Eyring-Kramers law
+  for the stochastic Allen-Cahn equation in dimension two."
+  https://arxiv.org/abs/1604.05742
+- Valerio Lucarini, "Stochastic resonance for non-equilibrium systems."
+  https://arxiv.org/abs/1910.05048
+
+T72 is only the analytic two-state linear-response calculation. Berglund and
+Nader provide the rigorous infinite-dimensional result for a periodic
+two-branch SPDE. C55 asks for substantially more: collision-free
+braid-labelled sectors and retention of noncommuting transition order.
+
+## Historical Project Provenance
+
+- Ravi Andrew Bajaj, "Algorithm interpolating between alternation and
+  randomness," MathOverflow (2014).
+  https://mathoverflow.net/questions/191353/
+- Ravi Andrew Bajaj, "Stochastic Resonance in Infinite Dimensions,"
+  MathOverflow (2015).
+  https://mathoverflow.net/questions/193621/
+- Ravi Andrew Bajaj, answer to "Probabilistic knot theory," MathOverflow
+  (2015).
+  https://mathoverflow.net/questions/3400/probabilistic-knot-theory/204336
+
+The 2015 probabilistic-knot answer already proposed independent Brownian
+matrix entries, planar non-Hermitian eigenvalues, logarithmic repulsion, and
+spectral trajectories as random braids. These links document project
+provenance; they are not cited as proofs of the repository theorems.
+
+## Representation-Theory Foundation
+
+- Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex
+  Schwendner, Dmitry Vaintrob, and Elena Yudovina, *Introduction to
+  Representation Theory*.
+  https://math.mit.edu/~etingof/reprbook.pdf
+
+The text supports the foundational use of representations, characters,
+tensor products, and symmetric-group representations. It does not cover
+braid groups, braid monodromy, Hecke algebras, or anyon representations, so
+those topics require separate primary sources.
