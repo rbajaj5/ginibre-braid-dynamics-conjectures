@@ -668,6 +668,17 @@ does not reinterpret that algebraic fact as a wall-clock speedup. Heterogeneous
 accelerator/host profiles exhibit state-dependent priority reversals, and the
 focused timing set retains its 24.9x outlier. See
 `results/sequential_depletion_experiment_audit/SEQUENTIAL_DEPLETION_EXPERIMENT_AUDIT.md`.
+Independent Python and Kotlin scripts mirror the core numerical checks and use
+paired common-random-number samples for the exponential
+likelihood-ratio-order smoke test:
+
+```text
+python scripts/sequential_depletion_verification.py
+kotlin scripts/sequential_depletion_verification.main.kts
+```
+
+These lightweight scripts are transcription/debugging checks, not substitutes
+for the proofs or the repository's exact-rational Python audit.
 
 The liquid-neural-control note evaluates a third-party LTC/CfC implementation
 without adopting it as a dependency. A continuous-time network may be useful
