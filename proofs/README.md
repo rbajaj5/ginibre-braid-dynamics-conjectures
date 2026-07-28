@@ -1220,6 +1220,70 @@ second is the central B3 full twist. Therefore the complete Delaunay flip
 history does not determine braid class. Jordan separation for simple
 Delaunay cycles does not restore the missing signed winding or event order.
 
+## T83. Twin-Prime Torus-Knot Equivalence
+
+For odd `n>=3`, the standard formula
+
+```text
+Delta_T(2,n)(t)=(t^n+1)/(t+1)
+```
+
+gives determinant `n`, and the minimal crossing number is also `n`.
+Consequently determinant-gap-two prime-valued pairs in this family are
+literally arithmetic twin-prime pairs. Every nontrivial torus knot is prime,
+including those with composite parameter, so topological primality supplies
+no arithmetic sieve.
+
+## T84. Bounded Prime-Determinant Gaps
+
+Polymath8b proves `H_1<=246`. Apply the `p -> T(2,p)` dictionary to each of
+the infinitely many bounded consecutive-prime pairs. Their determinant gap
+is the original prime gap and is therefore at most 246. This direct
+corollary neither changes the constant nor approaches gap two.
+
+## T85. Linear-Size ZDD for Fixed-Length Finite Shadows
+
+For every position and reachable automaton state, create a chain of one ZDD
+decision per alphabet symbol. A low edge tries the next symbol. A high edge
+selects the current symbol and enters the deterministic successor state at
+the next position. At position `L`, accept exactly the declared final
+states. This constructs the one-hot family of accepted words with at most
+`L|Q||Sigma|` nodes. Interning identical nodes and suppressing false high
+branches can only reduce that count.
+
+## T86. Exact Uniform Generation from a Finite ZDD Family
+
+At each ZDD node, low and high subtrees partition the represented family.
+Their cached counts partition consecutive integer-rank intervals. Recursing
+into the interval containing a supplied rank gives a bijection between
+`0,...,N-1` and the `N` represented sets.
+
+## T87. FIFO Minimizes Nonlinear Dependency Retention
+
+For retention times `r_i=k+pi(i)-i`, summing cancels the permutation and
+gives `sum_i r_i=k^2`. FIFO makes all values equal to `k`, so it uniquely
+minimizes the maximum and, by strict Jensen, every strictly convex total.
+
+## T88. Bounded ZDD Variable-Order Selection
+
+The checker enumerates every accepted word in the declared finite families,
+relabels the one-hot variables under each candidate order, and rebuilds the
+reduced ZDD. Calibration and holdout lengths are separated before the node
+counts are compared.
+
+## T89. Soft Bellman Partition Identity
+
+Exponentiating the negative temperature-one soft Bellman value converts its
+log-sum-exp recursion into the ordinary sum of successor partition counts.
+Induction from the terminal indicator proves equality with the accepted path
+count, independently reproduced by the ZDD.
+
+## T90. Classical HJB Shock Boundary
+
+Hopf-Lax evaluation gives `V(t,x)=-|x|-t/2`. Away from zero its classical
+HJB residual is zero. The gradient jumps from 1 to -1; equal Burgers fluxes
+give Rankine-Hugoniot speed zero, and `1>0>-1` is the Lax entropy condition.
+
 ## Automated Scope
 
 `scripts/check_finite_claims.py` exhaustively checks bounded instances of these

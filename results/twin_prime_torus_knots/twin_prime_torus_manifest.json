@@ -1,0 +1,8 @@
+{
+  "files": {
+    "TWIN_PRIME_TORUS_KNOT_REPORT.md": "8639549fce00899a958e08186b8f232c943c25366b5d7418b9091816f5e62593",
+    "twin_prime_torus_pairs.csv": "a1526417e3bc6bc5d3758d782931cfe9433a0ff51c11405048a132c7af15e0c5",
+    "twin_prime_torus_summary.csv": "8f5804937bd2308d3c66bab82f7073a2e0b1e7e285f8e8d4388f426c71d81ef3"
+  },
+  "limit": 100000
+}

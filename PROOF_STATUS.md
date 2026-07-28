@@ -151,6 +151,19 @@
 | C59 | A transverse circular-Dyson lift obeys a clearance-gated braid-class LDP | `open` | The published ordered-chamber LDP does not supply crossings or the lifted continuity argument |
 | T82 | Delaunay flip histories do not determine braid class | `proved_exact_from_standard_results` | Stationary and rigidly rotating triangles have the same zero-flip Delaunay history |
 | C60 | Augmented Voronoi-local winding charts recover finite braid shadows | `open` | Kinetic locality exists but event coverage and chart compatibility are unproved |
+| T83 | Twin primes are equivalent to prime-valued determinant-gap-two pairs in `T(2,n)` | `proved_exact_from_standard_results` | Standard torus-knot determinant and crossing formulas |
+| T84 | Infinitely many prime-determinant `T(2,n)` pairs have gap at most 246 | `proved_exact_from_published_result` | Polymath8b `H_1<=246` transferred through T83 |
+| C61 | Infinitely many prime-determinant `T(2,n)` pairs have gap two | `equivalent_to_twin_prime_conjecture` | Exact reformulation with no new arithmetic input |
+| T85 | Fixed-length finite-shadow braid languages have linear-size ZDDs | `proved_exact_from_standard_results` | Layered DFA symbol-choice construction and standard ZDD reduction |
+| C62 | Rich local braid grammars have subexponential reduced-ZDD growth | `open` | Quotient-only languages are linear; richer geometric constraints are unanalysed |
+| T86 | Finite ZDD families admit exact rank-based uniform generation | `proved_exact_from_standard_results` | Cached subtree counts define a bijective unranking map |
+| T87 | FIFO minimizes maximum and strictly convex dependency-retention costs | `proved_exact_from_standard_results` | Permutation-sum conservation and Jensen's inequality |
+| T88 | Position-major orders beat symbol-major on bounded B3 shadow fixtures | `verified_bounded_exhaustive` | Calibration lengths 2,4,6 and held-out length 8 |
+| C63 | Directional ZDD order selection generalizes for asymmetric braid grammars | `open` | Current reversal-symmetric language ties FIFO and LIFO directions |
+| T89 | Soft Bellman partition equals the accepted finite-language count | `proved_exact_from_standard_results` | Entropy-regularized finite-horizon recursion |
+| C64 | A braid-sensitive finite-shadow Bellman scheme converges to continuous HJB | `open` | Markov sufficiency, collision stopping, and convergence remain unspecified |
+| T90 | Classical HJB fails at a standard stationary Burgers shock while viscosity/distributional forms persist | `standard_theorem_with_exact_fixture` | Hopf-Lax solution and Rankine-Hugoniot calculation |
+| C65 | Non-isospectral KdV-type branch-point dynamics produce controlled braid modulation | `open` | Pure KdV is isospectral; perturbation and Whitham regime are unspecified |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections import deque
 from typing import Hashable, Iterable, Sequence
 
 from src.braid_padic_sofic import FiniteSignature, finite_signature_mod
@@ -31,9 +32,9 @@ def enumerate_shadow_image(
 
     identity = braid_shadow_state((), prime=prime, level=level)
     representatives: dict[FiniteSignature, Word] = {identity: ()}
-    frontier = [()]
+    frontier = deque([()])
     while frontier:
-        word = frontier.pop(0)
+        word = frontier.popleft()
         for letter in (1, -1, 2, -2):
             candidate = word + (letter,)
             state = braid_shadow_state(

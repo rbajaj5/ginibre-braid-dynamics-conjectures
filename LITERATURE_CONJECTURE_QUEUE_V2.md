@@ -232,6 +232,19 @@ literature queue because no source located in this branch states that
 conjecture. T65 supplies the exact observable, not the proposed stochastic
 limit.
 
+## Unranked Exact Infrastructure
+
+T85-T89 are implementation theorems rather than published knot conjectures.
+They give linear-size ZDDs for fixed finite-shadow languages, exact uniform
+unranking, a FIFO/LIFO retention calculation, held-out variable-order
+selection, and a soft-Bellman partition identity. They support LQ1-LQ3 but
+do not change the literature ranking.
+
+T90 is a standard HJB/Burgers shock fixture. C64 and C65 mark two later
+boundaries: a continuous braid-sensitive HJB limit and non-isospectral
+KdV-type branch-point modulation. Neither is promoted into the ranked queue
+until a concrete operator/process and observable are specified.
+
 ## Current Decision
 
 Continue LQ1 symbolically. Implement LQ2 or LQ3 next because both admit exact

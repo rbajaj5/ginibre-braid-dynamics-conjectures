@@ -2640,3 +2640,238 @@ insufficient.
 **Falsifier:** two positive-clearance paths with identical augmented local
 records under the declared transition rule but different images in the
 target finite braid quotient.
+
+## T83. Twin-Prime Torus-Knot Equivalence
+
+For odd `n>=3`, the torus knot `T(2,n)` is topologically prime and has
+
+```text
+det(T(2,n)) = cr(T(2,n)) = n.
+```
+
+Thus the twin-prime conjecture is equivalent to the existence of infinitely
+many pairs `T(2,p), T(2,p+2)` whose determinants, or crossing numbers, are
+both arithmetic primes.
+
+**Provenance:** `standard_torus_knot_formulas_and_twin_prime_definition`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `TWIN_PRIME_TORUS_KNOT_BOUNDARY.md` and
+`tests/test_twin_prime_torus_knots.py`.
+
+**Scope:** This is an exact translation, not progress on twin primes.
+Topological primality does not test arithmetic primality: `T(2,9)` is a
+prime knot with composite determinant.
+
+## T84. Bounded Prime-Determinant Gaps in the T(2,n) Family
+
+There are infinitely many pairs of topologically prime torus knots
+`T(2,p_j), T(2,p_(j+1))` whose determinants are arithmetic primes and differ
+by at most 246.
+
+**Provenance:** `polymath8b_H1_at_most_246_plus_T83_dictionary`.
+
+**Status:** `proved_exact_from_published_result`.
+
+**Evidence:** The Polymath8b bounded-prime-gap theorem and
+`TWIN_PRIME_TORUS_KNOT_BOUNDARY.md`.
+
+**Scope:** Knot theory does not improve 246. Replacing 246 by 2 is exactly
+the unresolved twin-prime conjecture.
+
+## C61. Twin Prime-Determinant Torus Pairs
+
+Are there infinitely many pairs `T(2,p), T(2,p+2)` whose determinant values
+are both arithmetic primes?
+
+**Status:** `equivalent_to_twin_prime_conjecture`.
+
+**Evidence boundary:** T83 is a reversible dictionary. It introduces no new
+sieve, distribution estimate, or constraint on the integers `p`.
+
+**Falsifier:** exactly the same as for the twin-prime conjecture.
+
+## T85. Linear-Size ZDD for Fixed-Length Finite-Shadow Languages
+
+Let a deterministic finite automaton have state set `Q`, alphabet `Sigma`,
+initial state, and accepted state set. The one-hot set family encoding its
+accepted words of length `L` has an ordered ZDD with at most
+
+```text
+L |Q| |Sigma|
+```
+
+nonterminal nodes.
+
+**Provenance:** `standard_layered_automaton_and_zdd_construction`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `ZDD_BRAID_FAMILY_FRAMEWORK.md` gives the construction.
+`tests/test_zdd_braid_families.py` compares it with brute-force B3 shadow
+membership and checks the node bound.
+
+**Scope:** The bound applies to a fixed finite automaton and fixed length.
+It does not solve infinite braid equality or imply compression for arbitrary
+topological constraints.
+
+## C62. Subexponential ZDD Growth for Local Braid Grammars
+
+For a fixed finite braid quotient plus bounded-memory motif, reliability, and
+kinetic-Delaunay constraints, is there a variable order under which the
+reduced ZDD node count grows subexponentially in word length while the
+accepted family grows exponentially?
+
+**Status:** `open`.
+
+**Evidence boundary:** T85 settles quotient-only acceptance with a linear
+construction. Richer source and geometric constraints must be specified
+before a compression theorem is meaningful.
+
+**Falsifier:** a declared bounded-memory constraint family for which every
+allowed variable ordering has exponential reduced-ZDD size.
+
+## T86. Exact Uniform Generation from a Finite ZDD Family
+
+Let a reduced ordered ZDD represent a finite family with `N` members. Cached
+subtree counts define a bijection from integer ranks `0,...,N-1` to family
+members. A uniform integer rank therefore gives an exact uniform family
+member without rejection.
+
+**Provenance:** `standard_zdd_subtree_counting_and_unranking`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `ZDD_BRAID_FAMILY_FRAMEWORK.md`,
+`src/zdd_braid_families.py`, and `tests/test_zdd_braid_families.py`.
+
+**Scope:** Uniformity is relative to the supplied integer rank. No
+cryptographic claim is made about the rank source.
+
+## T87. FIFO Minimizes Nonlinear Dependency Retention
+
+When `k` items open in order and subsequently close in an arbitrary order,
+all orders have total linear retention `k^2`. FIFO uniquely minimizes the
+maximum retention at `k` and every strictly convex total retention penalty.
+LIFO has maximum retention `2k-1`.
+
+**Provenance:** `standard_permutation_sum_and_Jensen_argument`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `ZDD_BRAID_FAMILY_FRAMEWORK.md`,
+`src/dependency_ordering.py`, and `tests/test_dependency_ordering.py`.
+
+**Scope:** This is an abstract scheduling result. The cited
+psycholinguistic evidence motivates the resource measure but does not prove
+that human parsing literally implements these data structures.
+
+## T88. Bounded ZDD Variable-Order Selection
+
+For the modulo-2 B3 identity-shadow families at lengths 2, 4, 6, and 8,
+forward and reverse position-major orders have equal reduced ZDD node counts.
+They both use fewer nodes than symbol-major order. Calibration on lengths
+2, 4, and 6 correctly retains both tied orders at held-out length 8.
+
+**Provenance:** `repository_bounded_exhaustive_fixture`.
+
+**Status:** `verified_bounded_exhaustive`.
+
+**Evidence:** `results/zdd_braid_families/` and
+`scripts/check_zdd_model_selection.py`.
+
+**Scope:** The forward/reverse tie is specific to the declared symmetric
+finite language. It is not a general theorem about ZDD orders.
+
+## C63. Directional ZDD Order Selection for Asymmetric Braid Grammars
+
+After a source grammar breaks word-reversal symmetry, does a position-major
+direction selected on short calibration lengths continue to minimize reduced
+ZDD size on held-out longer lengths?
+
+**Status:** `open`.
+
+**Evidence boundary:** T88 shows that the current identity-shadow fixture
+cannot distinguish direction. A source-specific asymmetric constraint and a
+frozen holdout protocol are required.
+
+**Falsifier:** an asymmetric declared grammar for which the calibration
+winner is strictly worse than another candidate order throughout the frozen
+holdout range.
+
+## T89. Soft Bellman Partition Equals Finite-Language Count
+
+For a finite deterministic automaton with zero stage cost, temperature one,
+and terminal cost zero on accepted states and infinity elsewhere, the
+finite-horizon soft Bellman value satisfies
+
+```text
+exp(-V_0(q_0)) = number of accepted action words.
+```
+
+**Provenance:** `standard_entropy_regularized_dynamic_programming`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `BELLMAN_HJB_BRAID_CONTROL_BOUNDARY.md`,
+`src/braid_bellman.py`, and `tests/test_braid_bellman.py`.
+
+**Scope:** This is a discrete finite-state identity. It does not provide a
+continuous HJB equation for eigenvalue dynamics.
+
+## C64. Continuous Braid-Sensitive HJB Limit
+
+Can a collision-stopped controlled matrix diffusion be augmented by enough
+path history to become Markov-sufficient for a braid-sensitive terminal
+objective, and can its finite-shadow Bellman equations converge to a
+well-posed viscosity HJB problem?
+
+**Status:** `open`.
+
+**Evidence boundary:** The matrix process, bridge conditioning, admissible
+controls, stopped domain, state augmentation, and convergence topology must
+all be fixed before an HJB claim is meaningful.
+
+**Falsifier:** failure of the dynamic programming principle, loss of Markov
+sufficiency under every proposed finite augmentation, or incompatible
+finite-shadow limits.
+
+## T90. Classical HJB Shock Boundary
+
+The Hopf-Lax viscosity solution of
+
+```text
+V_t + (V_x)^2/2 = 0,  V(0,x)=-|x|
+```
+
+is `V(t,x)=-|x|-t/2`. It is classical away from `x=0` and nondifferentiable
+at `x=0`. Its gradient is the stationary entropy shock with Burgers states
+`u_L=1`, `u_R=-1`, and Rankine-Hugoniot speed zero.
+
+**Provenance:** `standard_Hopf_Lax_and_Riemann_shock`.
+
+**Status:** `standard_theorem_with_exact_fixture`.
+
+**Evidence:** `SHOCK_DISTRIBUTION_MICROLOCAL_BOUNDARY.md` and
+`tests/test_hjb_shock_boundary.py`.
+
+**Scope:** This fixture locates the classical-to-viscosity/distributional
+boundary. It is not a new shock theorem or a braid-control result.
+
+## C65. Non-Isospectral Dispersive Braid Modulation
+
+Can a specified small non-isospectral perturbation of a finite-gap KdV-type
+system produce collision-free moving branch points whose configuration-space
+path has a controlled nontrivial braid shadow, with an asymptotic law derived
+from the perturbed Whitham system?
+
+**Status:** `open`.
+
+**Evidence boundary:** Pure KdV Lax evolution is isospectral, so fixed Lax
+eigenvalues do not braid. The perturbation, branch-point state, clearance
+condition, modulation regime, and braid observable must be declared first.
+
+**Falsifier:** a proposed perturbation whose branch-point motion remains
+isospectral/trivial, violates clearance, or fails the stated Whitham
+approximation.

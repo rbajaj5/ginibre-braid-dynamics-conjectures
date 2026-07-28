@@ -78,6 +78,7 @@ regression fixtures.
 | `proved_exact` | A complete argument is included. |
 | `proved_exact_from_standard_results` | A complete deduction is included, but its substantive inputs are cited classical theorems. |
 | `proved_exact_from_published_result` | A complete scope deduction is included from a specifically cited published theorem. |
+| `equivalent_to_twin_prime_conjecture` | An exact reformulation of the unresolved arithmetic conjecture; no progress is claimed. |
 | `candidate_novel_corollary` | The deduction is complete and a targeted search found no matching statement; literature priority still requires specialist confirmation. |
 | `standard_theorem` | A published or classical theorem is cited; no authorship is claimed. |
 | `verified_bounded_numeric` | A numerical identity check passed on an explicit finite fixture set. |
@@ -96,6 +97,17 @@ promoted to asymptotic theorems.
   diffusion generators, deck laws, KZ holonomy, and new conjectures.
 - [NUMBER_THEORY_AND_PRIME_KNOTS.md](NUMBER_THEORY_AND_PRIME_KNOTS.md):
   the B3 modular representation, determinant traces, and prime-knot cautions.
+- [TWIN_PRIME_TORUS_KNOT_BOUNDARY.md](TWIN_PRIME_TORUS_KNOT_BOUNDARY.md):
+  the exact `T(2,n)` twin-prime dictionary, inherited bounded-gap theorem,
+  and the reason prime knots do not sieve prime integers.
+- [ZDD_BRAID_FAMILY_FRAMEWORK.md](ZDD_BRAID_FAMILY_FRAMEWORK.md):
+  canonical sparse set-family representation and the linear-size theorem
+  for fixed-length finite-shadow braid languages.
+- [BELLMAN_HJB_BRAID_CONTROL_BOUNDARY.md](BELLMAN_HJB_BRAID_CONTROL_BOUNDARY.md):
+  exact finite-shadow Bellman control and the boundary before continuous HJB.
+- [SHOCK_DISTRIBUTION_MICROLOCAL_BOUNDARY.md](SHOCK_DISTRIBUTION_MICROLOCAL_BOUNDARY.md):
+  the classical/viscosity shock boundary, distributional continuation,
+  KdV distinction, and Hitrik semiclassical scope.
 - [BLOCK_PAIR_WINDING_THEOREMS.md](BLOCK_PAIR_WINDING_THEOREMS.md):
   exact local-block reduction, pair-winding coordinates, amplitude threshold,
   and the weak-coupling resolvent identity.
@@ -342,6 +354,15 @@ promoted to asymptotic theorems.
 - [results/circular_dyson_path_boundary/CIRCULAR_DYSON_PATH_BOUNDARY_REPORT.md](results/circular_dyson_path_boundary/CIRCULAR_DYSON_PATH_BOUNDARY_REPORT.md):
   T80-T82 exact endpoint and Delaunay erasure witnesses with literature
   boundaries for C59-C60.
+- [results/twin_prime_torus_knots/TWIN_PRIME_TORUS_KNOT_REPORT.md](results/twin_prime_torus_knots/TWIN_PRIME_TORUS_KNOT_REPORT.md):
+  T83-T84 exact torus-knot arithmetic fixtures and the C61 boundary.
+- [results/zdd_braid_families/ZDD_BRAID_FAMILY_REPORT.md](results/zdd_braid_families/ZDD_BRAID_FAMILY_REPORT.md):
+  T85-T88 ZDD bounds, exact generation, FIFO/LIFO retention, and held-out
+  variable-order selection.
+- [results/braid_bellman/BRAID_BELLMAN_REPORT.md](results/braid_bellman/BRAID_BELLMAN_REPORT.md):
+  T89 hard/soft Bellman fixtures and independent ZDD count agreement.
+- [results/hjb_shock_boundary/HJB_SHOCK_BOUNDARY_REPORT.md](results/hjb_shock_boundary/HJB_SHOCK_BOUNDARY_REPORT.md):
+  T90 classical HJB failure and distributional entropy-shock continuation.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
@@ -378,6 +399,14 @@ promoted to asymptotic theorems.
   augmentation-disc certificates.
 - `src/circular_dyson_path_boundary.py`: exact endpoint-rank and
   kinetic-Delaunay braid-erasure witnesses.
+- `src/twin_prime_torus_knots.py`: exact `T(2,n)` Alexander, determinant,
+  crossing-number, and twin-prime fixtures.
+- `src/zdd_braid_families.py`: reduced ordered ZDD construction and direct
+  finite-automaton compilation.
+- `src/dependency_ordering.py`: exact FIFO/LIFO retention costs.
+- `src/braid_bellman.py`: hard and entropy-regularized finite Bellman
+  recursions.
+- `src/hjb_shock_boundary.py`: exact HJB/Burgers shock fixture.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
 - `scripts/check_control_energy_claims.py`: exact rational control checks.
@@ -415,6 +444,15 @@ promoted to asymptotic theorems.
   augmentation-disc fixtures.
 - `scripts/check_circular_dyson_path_boundary.py`: T80-T82 endpoint-rank,
   Brownian-winding-scope, and Delaunay-erasure fixtures.
+- `scripts/check_twin_prime_torus_knots.py`: finite T83 twin-prime
+  translation fixtures.
+- `scripts/check_zdd_braid_families.py`: T85 finite-shadow ZDD fixtures.
+- `scripts/check_dependency_ordering.py`: T87 FIFO/LIFO fixtures.
+- `scripts/check_zdd_model_selection.py`: T88 calibration/holdout
+  variable-order audit.
+- `scripts/check_braid_bellman.py`: T89 ZDD/Bellman partition check.
+- `scripts/check_hjb_shock_boundary.py`: T90 viscosity/distributional
+  boundary fixture.
 - `tests/`: deterministic unit tests.
 
 ## Reproduce
@@ -443,6 +481,12 @@ python scripts/check_braid_language_learning.py
 python scripts/check_winding_superconcentration.py
 python scripts/check_berkovich_alexander.py
 python scripts/check_circular_dyson_path_boundary.py
+python scripts/check_twin_prime_torus_knots.py --limit 100000
+python scripts/check_zdd_braid_families.py
+python scripts/check_dependency_ordering.py
+python scripts/check_zdd_model_selection.py
+python scripts/check_braid_bellman.py
+python scripts/check_hjb_shock_boundary.py
 ```
 
 The literature-diagram branch additionally requires Poppler, NumPy, OpenCV,

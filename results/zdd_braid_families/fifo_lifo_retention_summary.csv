@@ -1,0 +1,9 @@
+item_count,permutation_count,all_linear_totals_equal,linear_total,fifo_peak,global_minimum_peak,fifo_unique_peak_minimizer,lifo_peak,fifo_quadratic,global_minimum_quadratic,fifo_unique_quadratic_minimizer,lifo_quadratic
+1,1,True,1,1,1,True,1,1,1,True,1
+2,2,True,4,2,2,True,3,8,8,True,10
+3,6,True,9,3,3,True,5,27,27,True,35
+4,24,True,16,4,4,True,7,64,64,True,84
+5,120,True,25,5,5,True,9,125,125,True,165
+6,720,True,36,6,6,True,11,216,216,True,286
+7,5040,True,49,7,7,True,13,343,343,True,455
+8,40320,True,64,8,8,True,15,512,512,True,680

@@ -1,0 +1,11 @@
+horizon,zdd_accepted_count,soft_bellman_recovered_count,counts_match,hard_bellman_target_reachable,soft_value
+1,0,0,True,False,inf
+2,8,8,True,True,-2.0794415416798357
+3,0,0,True,False,inf
+4,96,96,True,True,-4.564348191467836
+5,0,0,True,False,inf
+6,1408,1408,True,True,-7.249925536717988
+7,0,0,True,False,inf
+8,22016,22016,True,True,-9.99952474073307
+9,0,0,True,False,inf
+10,350208,350208,True,True,-12.766282542662058

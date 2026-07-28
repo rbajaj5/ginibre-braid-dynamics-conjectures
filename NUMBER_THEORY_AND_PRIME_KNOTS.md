@@ -174,6 +174,23 @@ This gives a disciplined future statistic:
 
 The determinant alone cannot establish step 1.
 
+## Twin primes do not follow from prime knots
+
+The family `T(2,n)` makes the distinction exact. For every odd `n>=3`,
+`T(2,n)` is a prime knot, including composite indices such as 9 and 15.
+Meanwhile
+
+```text
+det(T(2,n)) = cr(T(2,n)) = n.
+```
+
+Twin primes can therefore be restated as determinant-gap-two pairs inside
+this family, but the restatement imports the integer parameter unchanged.
+It supplies no arithmetic filtering mechanism. Polymath8b's unconditional
+bounded-gap theorem transfers to determinant gap at most 246, while gap two
+remains precisely the original open problem. See
+`TWIN_PRIME_TORUS_KNOT_BOUNDARY.md`.
+
 ## 7. Ginibre Research Use
 
 For each reliable local B3 word, save:

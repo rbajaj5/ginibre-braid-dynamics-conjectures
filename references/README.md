@@ -656,3 +656,53 @@ cyclic chamber; the transverse braid-valued lift in C59 is not part of their
 result. Hannay's infinite marginal second moment forces the T81 correction
 to the T78 application domain. Kinetic triangulation supports the sparse
 local data structure in C60, not its braid-reconstruction claim.
+
+## Twin Primes, ZDDs, and Noise Boundaries
+
+- D. H. J. Polymath, "Variants of the Selberg sieve, and bounded intervals
+  containing many primes," *Research in the Mathematical Sciences* 1
+  (2014).
+  https://arxiv.org/abs/1407.4897
+- Ben Lynn, "Families and ZDDs."
+  https://crypto.stanford.edu/pbc/notes/zdd/
+- Boris Tsirelson, "Noise as a Boolean algebra of sigma-fields,"
+  *Annals of Probability* 42 (2014), 311-353.
+  https://arxiv.org/abs/1111.7270
+- Oded Schramm and Stanislav Smirnov, "On the scaling limits of planar
+  percolation," *Annals of Probability* 39 (2011), 1768-1814.
+  https://arxiv.org/abs/1101.5820
+
+T83 is a reversible `T(2,n)` translation and T84 transfers Polymath8b's
+unconditional `H_1<=246` theorem; neither proves twin primes. The ZDD notes
+support the exact finite set-family representation in T85. ZDD sparsity does
+not imply Tsirelson blackness: a black-noise claim requires the local
+sigma-field factorization and trivial linear sector established in the
+noise literature.
+
+## Dependency Locality, Bellman, Shocks, and Semiclassics
+
+- Himanshu Yadav, Stefan L. Frank, Richard Futrell, and Samar Husain,
+  "Revisiting processing complexity of nested and cross-serial
+  dependencies," *Glossa Psycholinguistics* 4(1), 2025.
+  https://doi.org/10.5070/G6011209162
+- F. G. Friedlander and M. Joshi, *Introduction to the Theory of
+  Distributions*, second edition, Cambridge University Press, 1998.
+- Michael Hitrik and Johannes Sjostrand, "Non-selfadjoint perturbations of
+  selfadjoint operators in 2 dimensions II. Vanishing averages."
+  https://arxiv.org/abs/math/0312222
+- Michael Hitrik and Karel Pravda-Starov, "Eigenvalues and subelliptic
+  estimates for non-selfadjoint semiclassical operators with double
+  characteristics."
+  https://arxiv.org/abs/1105.4801
+- Tamara Grava and Christian Klein, "Numerical solution of the small
+  dispersion limit of Korteweg-de Vries and Whitham equations."
+  https://arxiv.org/abs/math-ph/0511011
+- TCCA, "TETRA security disclosures," updated August 2025.
+  https://tcca.info/tetra/tetra-documentation/research_disclosures/
+
+Yadav et al. support a locality/retention interpretation rather than an
+intrinsic cost for crossings. T87 is an abstract queue/stack theorem, not a
+human-processing model. Friedlander-Joshi supplies the weak and microlocal
+language for T90. Hitrik's work motivates the non-selfadjoint semiclassical
+boundary but does not apply until an operator, symbol, and scale are fixed.
+Small-dispersion KdV motivates C65; pure KdV remains isospectral.

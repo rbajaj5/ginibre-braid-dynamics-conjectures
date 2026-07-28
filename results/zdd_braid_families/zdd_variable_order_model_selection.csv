@@ -1,0 +1,13 @@
+partition,word_length,strategy,accepted_family_count,zdd_nonterminal_node_count,calibration_total_nodes,selected_on_calibration
+calibration,2,position_major_fifo,8,8,80,True
+calibration,2,reverse_position_major_lifo,8,8,80,True
+calibration,2,symbol_major,8,12,488,False
+calibration,4,position_major_fifo,96,24,80,True
+calibration,4,reverse_position_major_lifo,96,24,80,True
+calibration,4,symbol_major,96,74,488,False
+calibration,6,position_major_fifo,1408,48,80,True
+calibration,6,reverse_position_major_lifo,1408,48,80,True
+calibration,6,symbol_major,1408,402,488,False
+holdout,8,position_major_fifo,22016,72,80,True
+holdout,8,reverse_position_major_lifo,22016,72,80,True
+holdout,8,symbol_major,22016,2076,488,False
