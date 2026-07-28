@@ -680,6 +680,14 @@ kotlin scripts/sequential_depletion_verification.main.kts
 These lightweight scripts are transcription/debugging checks, not substitutes
 for the proofs or the repository's exact-rational Python audit.
 
+The orthogonal-latent-regression note corrects a common dimensional mistake in
+constrained random-effect models: an observation-level effect
+`alpha in R^n` must use the left nullspace of the design matrix, so
+`X.T @ alpha = 0`. The accompanying checker verifies the nullspace
+parameterization, projection identities, fixed-effect recovery, and Gaussian
+Gibbs moments. It is a methodological fixture, not a new posterior analysis of
+the braid outputs. See `ORTHOGONAL_LATENT_REGRESSION_BOUNDARY.md`.
+
 The liquid-neural-control note evaluates a third-party LTC/CfC implementation
 without adopting it as a dependency. A continuous-time network may be useful
 as an adaptive proposal policy for dwell, drift, or well parameters, but it

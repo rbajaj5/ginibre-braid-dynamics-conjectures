@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "seed": 20260728,
+  "design_shape": [
+    12,
+    4
+  ],
+  "design_rank": 4,
+  "left_nullspace_shape": [
+    12,
+    8
+  ],
+  "right_nullspace_shape": [
+    4,
+    0
+  ],
+  "right_nullspace_is_wrong_for_alpha": true,
+  "posterior_mean_norm": 1.957606660670353,
+  "expected_scalar_posterior_variance": 0.37986238532110095,
+  "numerical_errors": {
+    "orthogonality": 1.076401158743041e-15,
+    "basis_orthonormality": 7.584933504017114e-16,
+    "projector_idempotence": 7.309574938889917e-16,
+    "projector_symmetry": 0.0,
+    "projection_formula_agreement": 1.2563805882055718e-15,
+    "fixed_effect_recovery": 6.955527313080394e-16,
+    "gibbs_basis_agreement": 0.0,
+    "gibbs_covariance_closed_form": 3.875595600477126e-16
+  },
+  "claim_scope": "deterministic linear-algebra fixture; no posterior braid analysis"
+}
