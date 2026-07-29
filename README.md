@@ -781,6 +781,15 @@ July 2026 Goemans counterexample remains an unreviewed external candidate and
 was not imported or independently certified. See
 `results/four_color_goemans_conflicts/FOUR_COLOR_GOEMANS_CONFLICT_AUDIT.md`.
 
+The Weyl-loop audit maps the experimentally reported geometric linking vector
+`(2,2,2)` in the Brillouin three-torus to the repository's existing pure-B3
+pair-winding layer. The central closure `T(3,6)` has the same signed pair
+shadow, while multiplication by a nontrivial zero-shadow commutator preserves
+that vector and changes the exact `SL(2,Z)` braid shadow. This makes the
+material a useful physical calibration without identifying its essential
+`T^3` link with an ordinary torus link. See
+`results/weyl_loop_linking_shadow/WEYL_LOOP_LINKING_BRAID_SHADOW_AUDIT.md`.
+
 ## Research Discipline
 
 - A matrix Ginibre process is not silently replaced by Ginibre interacting

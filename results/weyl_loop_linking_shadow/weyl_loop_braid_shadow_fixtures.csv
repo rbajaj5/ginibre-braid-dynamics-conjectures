@@ -1,0 +1,4 @@
+fixture,signed_artin_word,word_length,closure_component_count,pure_pair_winding_vector,sl2z_shadow,same_pair_shadow_as_222,same_sl2z_shadow_as_central,role
+central_torus_link_representative,1 2 1 2 1 2 1 2 1 2 1 2,12,3,"[2, 2, 2]","[[1, 0], [0, 1]]",True,True,"Delta^4 = (sigma1 sigma2)^6; its closure is the three-component torus link T(3,6)"
+zero_pair_winding_commutator,1 1 2 2 -1 -1 -2 -2,8,3,"[0, 0, 0]","[[13, 8], [8, 5]]",False,False,"[sigma1^2,sigma2^2] in the kernel of pair winding"
+same_linking_shadow_noncentral_braid,1 2 1 2 1 2 1 2 1 2 1 2 1 1 2 2 -1 -1 -2 -2,20,3,"[2, 2, 2]","[[13, 8], [8, 5]]",True,False,Delta^4 followed by a nontrivial zero-shadow commutator

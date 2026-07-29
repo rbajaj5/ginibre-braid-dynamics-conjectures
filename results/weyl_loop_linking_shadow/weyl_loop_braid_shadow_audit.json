@@ -1,0 +1,47 @@
+{
+  "source_geometric_linking_vector": [
+    2,
+    2,
+    2
+  ],
+  "ambient_space": "Brillouin_zone_T3",
+  "central_calibration_passed": true,
+  "same_pair_shadow_distinct_braid_passed": true,
+  "material_link_identified_as_T36": false,
+  "new_knot_theorem": false,
+  "rows": [
+    {
+      "fixture": "central_torus_link_representative",
+      "signed_artin_word": "1 2 1 2 1 2 1 2 1 2 1 2",
+      "word_length": 12,
+      "closure_component_count": 3,
+      "pure_pair_winding_vector": "[2, 2, 2]",
+      "sl2z_shadow": "[[1, 0], [0, 1]]",
+      "same_pair_shadow_as_222": true,
+      "same_sl2z_shadow_as_central": true,
+      "role": "Delta^4 = (sigma1 sigma2)^6; its closure is the three-component torus link T(3,6)"
+    },
+    {
+      "fixture": "zero_pair_winding_commutator",
+      "signed_artin_word": "1 1 2 2 -1 -1 -2 -2",
+      "word_length": 8,
+      "closure_component_count": 3,
+      "pure_pair_winding_vector": "[0, 0, 0]",
+      "sl2z_shadow": "[[13, 8], [8, 5]]",
+      "same_pair_shadow_as_222": false,
+      "same_sl2z_shadow_as_central": false,
+      "role": "[sigma1^2,sigma2^2] in the kernel of pair winding"
+    },
+    {
+      "fixture": "same_linking_shadow_noncentral_braid",
+      "signed_artin_word": "1 2 1 2 1 2 1 2 1 2 1 2 1 1 2 2 -1 -1 -2 -2",
+      "word_length": 20,
+      "closure_component_count": 3,
+      "pure_pair_winding_vector": "[2, 2, 2]",
+      "sl2z_shadow": "[[13, 8], [8, 5]]",
+      "same_pair_shadow_as_222": true,
+      "same_sl2z_shadow_as_central": false,
+      "role": "Delta^4 followed by a nontrivial zero-shadow commutator"
+    }
+  ]
+}

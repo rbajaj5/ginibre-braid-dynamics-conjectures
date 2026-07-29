@@ -495,6 +495,13 @@ number alone.
 
 **Status:** `open`; direct link identification remains a tooling constraint.
 
+**Physical benchmark:** Belopolski et al. observe a Weyl-loop link in the
+Brillouin three-torus with geometric pair-linking vector `(2,2,2)`. The exact
+audit in `results/weyl_loop_linking_shadow/` shows that this vector is
+compatible with the pairwise shadow of `T(3,6)` but does not determine a
+three-braid. The material's essential `T^3` embedding requires additional
+homology and convention data before comparison with ordinary braid closures.
+
 **Falsifier:** Strong link invariants show that the apparent reservoir is
 dominated by split or elementary links.
 
