@@ -117,6 +117,9 @@ promoted to asymptotic theorems.
 - [GQ2_STYLE_BRAID_VERIFICATION_GATE.md](GQ2_STYLE_BRAID_VERIFICATION_GATE.md):
   finite-shadow falsification, exact B3 equality, closure-scope warnings, and
   a formalization/axiom ledger modeled on the Q2 presentation workflow.
+- [FOUR_COLOR_KNOT_PROOF_PROGRAM.md](FOUR_COLOR_KNOT_PROOF_PROGRAM.md):
+  a Penrose/Tait exact-fixture engine and a knot-theoretic proof program based
+  on smoothing states of reduced alternating link diagrams.
 - [CONTROLLED_BRAID_SANDBOX.md](CONTROLLED_BRAID_SANDBOX.md):
   target-braid synthesis, clearance-tube assurance, Brownian-bridge fidelity,
   and the classical-versus-anyonic computation boundary.
