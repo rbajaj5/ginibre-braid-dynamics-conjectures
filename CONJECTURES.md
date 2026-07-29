@@ -1798,7 +1798,7 @@ for every tame knot `K`?
 **Provenance:** published question in Pardon (2011), not a repository
 conjecture.
 
-**Status:** `published_open_question`.
+**Status:** `published_open_question_with_regular_regime_progress`.
 
 This is the gate between increasingly fine polygonal convex-optimization
 models and the original rectifiable-curve invariant.
@@ -3112,3 +3112,46 @@ preserves Aitchison distance and permits covariance analysis in `R^(K-1)`.
 **Scope:** ILR fixes the structural simplex singularity. Finite-sample
 regularization, topic selection, association analysis, and interpretation
 remain model choices.
+
+## T101. Positive B3 Knot Words with at Most Three Linear Syllables
+
+Every positive three-braid word whose closure is a knot and which has at most
+three linear syllables satisfies Dunfield--Tiozzo Conjecture 7.10.
+
+**Provenance:** `elementary_corollary_of_T58_and_closure_conjugacy`.
+
+**Status:** `proved_exact_from_T58_and_standard_closure_conjugacy`.
+
+**Evidence:** `POSITIVE_B3_LOW_SYLLABLE_COROLLARY.md` and
+`tests/test_positive_b3_alexander.py`.
+
+**Scope:** Cyclic conjugation merges the equal-generator end blocks of a
+three-syllable word, reducing it to T58. This is not a new four-syllable
+theorem or a proof of the full published conjecture.
+
+## C68. Four-Odd-Block Positive B3 Product Domination
+
+For nonnegative `a,b,c,d`, is
+
+```text
+H4(a,b,c,d) - H2(a,b) H2(c,d)
+```
+
+coefficientwise nonnegative, where `H4` is the Dunfield--Tiozzo transformed
+polynomial of
+
+```text
+sigma1^(2a+1) sigma2^(2b+1)
+sigma1^(2c+1) sigma2^(2d+1)
+```
+
+and `H2` is the proved two-block polynomial?
+
+**Status:** `open_with_bounded_exact_no_counterexample`.
+
+**Evidence:** `POSITIVE_B3_FOUR_ODD_BLOCK_CONJECTURE.md`,
+`scripts/check_positive_b3_four_odd_block.py`, and
+`results/positive_b3_four_odd_block/`.
+
+**Falsifier:** one exact parameter tuple with a negative coefficient in the
+displayed difference.

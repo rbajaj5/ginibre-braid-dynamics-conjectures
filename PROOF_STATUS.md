@@ -176,6 +176,8 @@
 | T98 | FCFS M/G/1 mean waiting is linear in the service-time second moment | `proved_exact_from_standard_results` | Pollaczek-Khinchine formula |
 | T99 | Frozen deterministic service regimes have no smaller mean wait than their jobwise mixture | `proved_exact_from_standard_results` | Pollaczek-Khinchine plus positive association and Jensen |
 | T100 | ILR coordinates remove the structural covariance singularity of LDA topic proportions | `proved_exact_from_standard_results` | Simplex closure, Helmert basis, and Aitchison isometry |
+| T101 | Positive B3 knot words with at most three linear syllables satisfy Conjecture 7.10 | `proved_exact_from_T58_and_standard_closure_conjugacy` | Cyclic end-block merger reduces the closure to T58 |
+| C68 | Four-odd-block positive B3 transformed polynomials dominate paired two-block products | `open_with_bounded_exact_no_counterexample` | Exact exhaustive parameter box `0<=a,b,c,d<=10`; no proof |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks

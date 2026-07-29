@@ -295,6 +295,101 @@ def two_block_positive_b3_h_coefficients(a: int, b: int) -> tuple[int, ...]:
     return tuple(polynomial[m - 2 * k] for k in range(m // 2 + 1))
 
 
+def cyclic_positive_syllables(
+    word: Sequence[int],
+) -> tuple[tuple[int, int], ...]:
+    """Return cyclically merged ``(generator, exponent)`` syllables.
+
+    The first and last linear syllables are merged when they use the same
+    generator. This represents a cyclic conjugate of the input and therefore
+    has the same closed braid.
+    """
+    _validate_positive_word(word)
+    if not word:
+        return ()
+    syllables: list[tuple[int, int]] = []
+    for letter in word:
+        if syllables and syllables[-1][0] == letter:
+            generator, exponent = syllables[-1]
+            syllables[-1] = (generator, exponent + 1)
+        else:
+            syllables.append((letter, 1))
+    if len(syllables) > 1 and syllables[0][0] == syllables[-1][0]:
+        generator = syllables[0][0]
+        merged = (generator, syllables[0][1] + syllables[-1][1])
+        syllables = [merged, *syllables[1:-1]]
+    return tuple(syllables)
+
+
+def low_syllable_two_block_parameters(
+    word: Sequence[int],
+) -> tuple[int, int]:
+    """Return two-block theorem parameters for a low-syllable knot word.
+
+    A positive three-braid knot word with at most three linear syllables has
+    exactly two cyclic syllables, both of odd exponent. Cyclic conjugation
+    puts it in the two-block theorem family.
+    """
+    syllables = cyclic_positive_syllables(word)
+    if len(syllables) != 2:
+        raise ValueError("word does not have exactly two cyclic syllables")
+    if syllables[0][0] == 2:
+        syllables = (syllables[1], syllables[0])
+    if tuple(generator for generator, _ in syllables) != (1, 2):
+        raise ValueError("cyclic syllables do not alternate in B3")
+    first, second = (exponent for _, exponent in syllables)
+    if first % 2 == 0 or second % 2 == 0:
+        raise ValueError("two-block closure is not a knot")
+    return (first - 1) // 2, (second - 1) // 2
+
+
+def four_odd_block_positive_b3_h_coefficients(
+    a: int,
+    b: int,
+    c: int,
+    d: int,
+) -> tuple[int, ...]:
+    """Return ``h`` coefficients for four alternating odd blocks."""
+    if min(a, b, c, d) < 0:
+        raise ValueError("block parameters must be nonnegative")
+    word = (
+        (1,) * (2 * a + 1)
+        + (2,) * (2 * b + 1)
+        + (1,) * (2 * c + 1)
+        + (2,) * (2 * d + 1)
+    )
+    return dunfield_tiozzo_h_coefficients(word)
+
+
+def four_odd_block_product_gap_coefficients(
+    a: int,
+    b: int,
+    c: int,
+    d: int,
+) -> tuple[int, ...]:
+    """Subtract the paired two-block product from the four-block ``h``.
+
+    Coefficientwise nonnegativity of this gap is a repository conjecture, not
+    a theorem. This helper performs exact arithmetic for bounded checks.
+    """
+    direct = four_odd_block_positive_b3_h_coefficients(a, b, c, d)
+    product_polynomial = polynomial_multiply(
+        two_block_positive_b3_h_polynomial(a, b),
+        two_block_positive_b3_h_polynomial(c, d),
+    )
+    half_length = a + b + c + d + 2
+    product_coefficients = tuple(
+        product_polynomial[half_length - 2 * index]
+        if half_length - 2 * index < len(product_polynomial)
+        else 0
+        for index in range(half_length // 2 + 1)
+    )
+    return tuple(
+        left - right
+        for left, right in zip(direct, product_coefficients, strict=True)
+    )
+
+
 def positive_lucas_polynomial(index: int) -> Polynomial:
     """Return ``L_n(y)`` with ``L_0=2``, ``L_1=y``, ``L_n=yL_(n-1)+L_(n-2)``."""
     if index < 0:

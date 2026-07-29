@@ -168,6 +168,15 @@ promoted to asymptotic theorems.
 - [POSITIVE_B3_TORUS_FAMILY_THEOREM.md](POSITIVE_B3_TORUS_FAMILY_THEOREM.md):
   exact Lucas-polynomial proof for every knot in the positive
   `(sigma_1 sigma_2)^n` torus family.
+- [POSITIVE_B3_LOW_SYLLABLE_COROLLARY.md](POSITIVE_B3_LOW_SYLLABLE_COROLLARY.md):
+  exact closure-conjugacy reduction showing that every positive B3 knot word
+  with at most three linear syllables is already in the two-block theorem.
+- [POSITIVE_B3_FOUR_ODD_BLOCK_CONJECTURE.md](POSITIVE_B3_FOUR_ODD_BLOCK_CONJECTURE.md):
+  an explicit coefficientwise four-block strengthening with a 14,641-case
+  exact parameter-box check and no claim of an unbounded proof.
+- [PETALUMA_FINITE_TYPE_SCOPE_AUDIT.md](PETALUMA_FINITE_TYPE_SCOPE_AUDIT.md):
+  source audit separating published `c2`/`v3` moments from the genuinely open
+  every-order limiting-law program.
 - [POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md](POSITIVE_B3_SUBCLASS_NOVELTY_AUDIT.md):
   source, citation-graph, formula-equivalence, and independent-algebra audit
   separating exact correctness from literature novelty for T58, T59, and the
@@ -236,6 +245,11 @@ promoted to asymptotic theorems.
 - [CONJECTURES.md](CONJECTURES.md): statements, evidence, and falsifiers.
 - [conjectures.csv](conjectures.csv): machine-readable conjecture registry.
 - [PROOF_STATUS.md](PROOF_STATUS.md): proof and evidence ledger.
+- [results/knot_idea_registry_audit/KNOT_IDEA_REGISTRY_AUDIT.md](results/knot_idea_registry_audit/KNOT_IDEA_REGISTRY_AUDIT.md):
+  cross-artifact schema, ID, status, and literature-rank integrity audit.
+- [MEANDER_CROSSING_DIRECTION_AUDIT.md](MEANDER_CROSSING_DIRECTION_AUDIT.md):
+  separates the literal and contextually intended directions of
+  Owad--Tsvietkova Question 4.8 before any Catalan enumeration.
 - [proofs/README.md](proofs/README.md): exact arguments and automation limits.
 - [results/README.md](results/README.md): generated finite-check results.
 - [results/CONTROLLED_BRAID_SANDBOX_RESULTS.md](results/CONTROLLED_BRAID_SANDBOX_RESULTS.md):
@@ -282,6 +296,9 @@ promoted to asymptotic theorems.
 - [results/positive_b3_torus_family/POSITIVE_B3_TORUS_FAMILY_THEOREM_CHECK.md](results/positive_b3_torus_family/POSITIVE_B3_TORUS_FAMILY_THEOREM_CHECK.md):
   exact regression table for the positive B3 torus-family determinant and
   Lucas formulas.
+- [results/positive_b3_four_odd_block/POSITIVE_B3_FOUR_ODD_BLOCK_CHECK.md](results/positive_b3_four_odd_block/POSITIVE_B3_FOUR_ODD_BLOCK_CHECK.md):
+  exhaustive exact four-parameter check of C68 on
+  `0<=a,b,c,d<=10`.
 - [results/positive_b3_subclass_novelty/positive_b3_subclass_novelty_classifications.csv](results/positive_b3_subclass_novelty/positive_b3_subclass_novelty_classifications.csv):
   machine-readable conservative novelty labels.
 - [results/positive_b3_subclass_novelty/positive_b3_subclass_literature_search_log.csv](results/positive_b3_subclass_novelty/positive_b3_subclass_literature_search_log.csv):

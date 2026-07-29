@@ -17,20 +17,27 @@ no-counterexample evidence to a proof.
 The machine-readable source index is
 `references/conjecture_source_index_v2.csv`.
 
-## Ranking Update After T60-T61
+## Ranking Update After Source-Scope Audits
 
 T60-T61 are exact calibration results, not open targets. They establish the
 positive-`B3` Lee/Alexander profile and the canonical cable Newton/Minkowski
 law. LQ1 remains rank 1, now with two infinite-family proofs in addition to
 the bounded exhaustive evidence.
 
-The top three remain LQ1-LQ3. C50 enters at rank 4 because it is
-native to the proved `T(3,n)` family. T62 now supplies a uniform
-linear lower bound for the standard two-radius torus family, but
-C50 still lacks a global lower-bound mechanism over arbitrary embeddings.
-C48-C49 enter at ranks 14-15. The full delta and the decision not to issue a
-ranking-change alert are in
-`RESEARCH_PRIORITY_UPDATE_PARDON_TROPICAL.md`.
+LQ1 remains rank 1. LQ3 moves to rank 2 because its symbolic permutation
+moment target is well specified. Its protocol now starts at order four:
+the published 2014 work already computes moments for `c2` and `v3`, so
+repeating those calculations would be calibration rather than progress. See
+`PETALUMA_FINITE_TYPE_SCOPE_AUDIT.md`. C50 is rank 3: T62 supplies a uniform linear
+lower bound for the standard two-radius torus family, but C50 still lacks a
+global lower-bound mechanism over arbitrary embeddings.
+
+LQ2 moves to rank 4. The paragraph before Owad--Tsvietkova Question 4.8 asks
+for meander-presentation crossing count in terms of minimal crossing number,
+but the printed question asks for the reverse direction, where `c(L)<=m(L)`
+is immediate. `MEANDER_CROSSING_DIRECTION_AUDIT.md` records the two readings.
+No enumeration should start until the intended converse and its quantifiers
+are frozen.
 
 ## Tier 1: Exact Or Symbolic Work Now
 
@@ -49,24 +56,17 @@ ranking-change alert are in
   was found; the minimum observed coefficient was 1. T58 proves the
   conjecture for every positive two-block word
   `sigma_1^(2a+1)sigma_2^(2b+1)`. T59 proves it for every knot in the
-  `(sigma_1 sigma_2)^n` torus family.
+  `(sigma_1 sigma_2)^n` torus family. T101 observes that T58 covers every
+  positive knot word with at most three linear syllables. C68 sharpens the
+  first genuinely new four-odd-syllable case to a coefficientwise product
+  domination statement and has no exact counterexample on
+  `0<=a,b,c,d<=10`.
 - **Proof-strategy obstruction:** general Conway positivity and its standard
   positive-braid coefficient bounds are insufficient. The exact family
   `(1+z^2)^q` yields a nonpositive transformed coefficient for `q>=3`.
-- **Next mathematical step:** exploit B3-specific Garside/Burau structure and
-  search for an invariant cone that is preserved after the
-  `t + t^-1` transform.
-
-### LQ2. Meander crossing-number upper bound
-
-- **Provenance:** `published_open_question`.
-- **Source:** Owad--Tsvietkova, Question 4.8.
-- **Target:** find a sharp upper bound on minimal crossing number in terms of
-  the parameters of a meander diagram.
-- **First protocol:** enumerate Catalan pairings at small size, construct the
-  corresponding diagrams, simplify with independent topology software, and
-  search for an exact extremal recurrence. This is a finite combinatorics
-  problem before it is a large simulation problem.
+- **Next mathematical step:** prove or refute C68's explicit four-block gap
+  inequality; use its transfer recurrence to identify a B3-specific invariant
+  cone rather than searching for an unspecified one.
 
 ### LQ3. Petaluma finite-type moment structure
 
@@ -74,9 +74,11 @@ ranking-change alert are in
 - **Source:** Even-Zohar, Section 5.4 and the Petaluma discussion.
 - **Target:** normalized order-`m` finite-type invariants have scale `n^m` and
   admit limiting laws.
-- **First protocol:** derive exact expectations of low-order arrow-diagram
-  statistics under a uniform random petal permutation. Use symbolic
-  permutation sums before Monte Carlo.
+- **Known boundary:** exact expectation and higher-moment formulas for `c2`
+  and `v3` already appear in Even-Zohar--Hass--Linial--Nowik (2014).
+- **First protocol:** freeze a primitive order-four basis and its Gauss-diagram
+  normalization, then derive leading permutation moments symbolically before
+  any Monte Carlo. See `PETALUMA_FINITE_TYPE_SCOPE_AUDIT.md`.
 
 ### C50. Fixed-index `T(3,n)` distortion growth
 
@@ -95,6 +97,18 @@ ranking-change alert are in
 - **Remaining protocol:** seek a lower-bound mechanism stable under arbitrary
   ambient isotopy. Sequential convexification may construct upper bounds but
   cannot establish divergence.
+
+### LQ2. Meander crossing-number direction gate
+
+- **Provenance:** `published_open_question_with_direction_ambiguity`.
+- **Source:** Owad--Tsvietkova, Question 4.8 and its preceding paragraph.
+- **Literal statement:** the printed direction has the immediate bound
+  `c(L)<=m(L)`.
+- **Contextual target:** define a minimal meander-presentation complexity
+  `mu_r(L)` and bound it above in terms of ordinary minimal crossing number
+  and declared link parameters.
+- **First protocol:** freeze the direction, quantifiers, and role of `r`.
+  Only then enumerate Catalan pairings and independently simplify diagrams.
 
 ## Tier 2: Controlled Computational Tests
 
