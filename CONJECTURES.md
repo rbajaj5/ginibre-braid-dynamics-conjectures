@@ -940,6 +940,11 @@ braid-state monitors plus geometric barrier certificates can guarantee a
 declared global collision-free braid task under explicit communication and
 disturbance assumptions.
 
+**Four-color partial upgrade:** If the monitor-interference graph is
+separately certified planar, T102 schedules all monitor updates in at most
+four conflict-free rounds. This resolves a conditional execution question,
+not the global certificate-composition claim.
+
 **Falsifier:** A compatible collection of locally certified states admits a
 global collision or a forbidden global braid despite all declared assumptions.
 
@@ -2635,7 +2640,9 @@ proportional to kinetic events rather than all particle pairs?
 
 **Evidence boundary:** Kinetic Delaunay maintenance supplies a sparse local
 event structure. T82 proves that the unaugmented flip history is
-insufficient.
+insufficient. If a declared chart-conflict graph is planar, T102 supplies a
+four-round schedule, but it does not prove event coverage or transition
+compatibility.
 
 **Falsifier:** two positive-clearance paths with identical augmented local
 records under the declared transition rule but different images in the
@@ -3155,3 +3162,55 @@ and `H2` is the proved two-block polynomial?
 
 **Falsifier:** one exact parameter tuple with a negative coefficient in the
 displayed difference.
+
+## T102. Four-Color Weighted Planar Conflict Selection
+
+Let `H` be a finite planar graph whose vertices represent candidate local
+operations and whose edges represent pairwise incompatibility. For every
+nonnegative vertex weight `w`, the vertices can be partitioned into at most
+four independent sets, and at least one of those sets has weight at least
+
+```text
+(sum_v w(v)) / 4.
+```
+
+Consequently, every planar family of pairwise-conflicting local operations can
+be scheduled in at most four conflict-free rounds.
+
+**Provenance:** `immediate_corollary_of_four_color_theorem_and_averaging`.
+
+**Status:** `proved_exact_from_standard_results`.
+
+**Evidence:** `results/four_color_goemans_conflicts/`,
+`src/four_color_flow_conflicts.py`, and
+`tests/test_four_color_goemans_conflicts.py`.
+
+**Scope:** Planarity belongs to the conflict graph, not merely to the
+underlying flow network, knot projection, or Voronoi diagram. The theorem
+does not establish that a naturally defined conflict graph is planar and does
+not prove Goemans' cost conjecture or a knot-equivalence claim.
+
+## C69. Planar Route-Conflict Subclass for Nice SSUF Decompositions
+
+Is there a useful, explicitly declared subclass of the nice noncrossing planar
+single-source-unsplittable-flow path decompositions of Traub, Vargas Koch, and
+Zenklusen for which the graph of incompatible binary detour choices is
+planar? A positive answer would let T102 retain a conflict-free detour family
+with at least one quarter of any declared nonnegative savings weight.
+
+**Status:** `open_application_question`.
+
+**Evidence boundary:** The published planar SSUF proof uses structured
+discrepancy and noncrossing path decompositions, not the Four Color Theorem.
+The circulating July 2026 candidate counterexample to Goemans' cost conjecture
+is unreviewed, and its exact seven-vertex witness was not imported into this
+repository.
+
+**Proposed route:** Freeze a local conflict rule based on additive-capacity
+violations, prove that independent sets are jointly feasible, and either
+construct a planar embedding from noninterleaving path order or locate a
+forbidden minor.
+
+**Falsifier:** An instance inside the declared subclass whose conflict graph
+has a `K5` or `K3,3` minor, or an independent set that still violates the
+claimed joint-capacity rule.

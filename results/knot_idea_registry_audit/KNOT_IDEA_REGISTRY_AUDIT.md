@@ -2,9 +2,9 @@
 
 ## Result
 
-- Registry claims: **170**
-- Theorem/result rows: **102**
-- Conjecture/question rows: **68**
+- Registry claims: **172**
+- Theorem/result rows: **103**
+- Conjecture/question rows: **69**
 - Ranked literature targets: **15**
 - Cross-artifact ID and status consistency: **True**
 
@@ -19,8 +19,8 @@ sequences.
 | --- | ---: |
 | `bounded_or_empirical` | 3 |
 | `correction` | 1 |
-| `open_or_research` | 66 |
-| `proved_or_derived` | 82 |
+| `open_or_research` | 67 |
+| `proved_or_derived` | 83 |
 | `standard` | 18 |
 
 These classes are bookkeeping categories, not novelty claims. In particular,
@@ -58,6 +58,8 @@ converse.
   progress; this does not close Pardon's polygonal-approximation question.
 - Added T101's exact cyclic-syllable reduction and C68's falsifiable
   four-odd-block product-domination target.
+- Added T102's standard four-color weighted-selection corollary and C69's
+  explicit planarity gate for route-conflict applications.
 - Corrected LQ3's protocol so known `c2` and `v3` moments are calibration,
   while new symbolic work starts with a frozen order-four basis.
 - Added this regression gate so future ledger additions cannot silently omit
@@ -66,7 +68,8 @@ converse.
 ## Mathematical Decision
 
 No published conjecture was promoted to proved. T101 records an elementary
-corollary of T58, while C68 remains open despite its bounded exact evidence.
+corollary of T58, T102 records a standard Four Color Theorem corollary, and
+C68-C69 remain open.
 The ranking did change: `LQ3` now precedes `LQ2`. The meander source must be
 disambiguated before enumeration. Its literal printed direction has
 `c(L)<=m(L)` by definition, while the preceding paragraph motivates the

@@ -19,7 +19,7 @@ def test_private_registry_is_cross_artifact_consistent() -> None:
     assert audit["registry_ids_missing_from_proof_ledger"] == []
     assert audit["proof_ledger_ids_missing_from_registry"] == []
     assert audit["status_mismatches"] == []
-    assert len(audit["rows"]) == 170
+    assert len(audit["rows"]) == 172
     assert len(audit["literature_rows"]) == 15
     ranks = {
         row["target_id"]: int(row["rank"])
@@ -69,3 +69,5 @@ def test_registry_contains_latest_braid_claims() -> None:
         rows["C68"]["status"]
         == "open_with_bounded_exact_no_counterexample"
     )
+    assert rows["T102"]["status"] == "proved_exact_from_standard_results"
+    assert rows["C69"]["status"] == "open_application_question"

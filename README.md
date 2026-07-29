@@ -771,6 +771,16 @@ does not certify clearance, endpoint closure, or braid type. Those checks stay
 in a separate deterministic assurance layer. See
 `LIQUID_NEURAL_BRAID_CONTROL_BOUNDARY.md`.
 
+The Four Color/Goemans conflict audit isolates one exact conditional transfer:
+a planar conflict graph admits four conflict-free rounds, and a
+nonnegative-weight color class carries at least one quarter of the total
+weight. Exact `K3`, `C4`, `K4`, and nonplanar `K5` fixtures enforce the scope
+boundary. The underlying flow network or knot projection being planar does
+not make an arbitrary route- or patch-conflict graph planar. The reported
+July 2026 Goemans counterexample remains an unreviewed external candidate and
+was not imported or independently certified. See
+`results/four_color_goemans_conflicts/FOUR_COLOR_GOEMANS_CONFLICT_AUDIT.md`.
+
 ## Research Discipline
 
 - A matrix Ginibre process is not silently replaced by Ginibre interacting
