@@ -1,0 +1,3 @@
+fixture,partial_terms,partial_probability_mass,infinite_series_fact,tail_event_probability,classification,assumption
+summable_large_block_events,100000,1.6449240668982263,sum_n 1/n^2 converges,0,probability_zero_if_complete_sum,first Borel-Cantelli; independence not required
+harmonic_large_block_events,100000,12.090146129863427,sum_n 1/n diverges,1,probability_one_under_independence,independent block events

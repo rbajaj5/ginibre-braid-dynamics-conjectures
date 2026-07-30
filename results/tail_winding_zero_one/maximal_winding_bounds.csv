@@ -1,0 +1,3 @@
+fixture,dimension,threshold,sum_coordinate_variances,maximal_probability_upper_bound,status
+three_pair_unit_variance_n100,3,20.0,300.0,0.75,exact_corollary_under_independence
+three_pair_square_summable_clock,3,5.0,4.934802200544679,0.19739208802178715,exact_corollary_under_independence

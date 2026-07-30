@@ -1,0 +1,12 @@
+{
+  "source": "Scott Sheffield, MIT 18.175 Lecture 10",
+  "source_url": "https://math.mit.edu/~sheffield/175/Lecture10.pdf",
+  "results_used": [
+    "first and second Borel-Cantelli lemmas",
+    "Kolmogorov zero-one law",
+    "Kolmogorov maximal inequality"
+  ],
+  "simulation_used": false,
+  "scope": "independent block increments or events only",
+  "extension_to_interacting_eigenvalue_paths": "not_proved"
+}
