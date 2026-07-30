@@ -1,0 +1,5 @@
+selection_probability,agent_count,reward,expected_centered_drift,coordinate_variance
+0.5,10,1.0,0.0,0.01
+0.1,10,1.0,0.0,0.09
+0.01,10,1.0,0.0,0.99
+0.001,10,1.0,0.0,9.99

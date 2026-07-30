@@ -1,0 +1,15 @@
+{
+  "simulation_used": false,
+  "cuda_used": false,
+  "reason_cuda_not_used": "closed-form Jacobian and small exact spectra",
+  "theorem_status": "exact_elementary_corollary_of_softmax_jacobian",
+  "novelty_status": "not_claimed; reinforcement and exposure feedback are established literatures",
+  "social_credit_system_implemented": false,
+  "person_level_scoring_recommended": false,
+  "sources": [
+    "https://proceedings.mlr.press/v81/ensign18a.html",
+    "https://proceedings.mlr.press/v139/gupta21c.html",
+    "https://proceedings.mlr.press/v202/taori23a.html",
+    "https://proceedings.mlr.press/v124/tabibian20a.html"
+  ]
+}
