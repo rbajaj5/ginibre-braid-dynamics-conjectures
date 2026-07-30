@@ -48,6 +48,29 @@ agree at additive pair-winding level while differing in the degree-two
 noncommutative channel. This implements the missing finite-dimensional test
 from `CONTINUOUS_BRAID_GENERATOR_AND_MONODROMY.md`.
 
+## Collision-divisor channel gate
+
+Near `z_1=z_2`, the singular part is `t_12 dlog(z_1-z_2)`. For the swap
+residue, the exact projectors
+
+```text
+Pi_plus  = (I+t_12)/2
+Pi_minus = (I-t_12)/2
+```
+
+split the tensor space into symmetric and antisymmetric channels. All
+**3** fixtures pass projector orthogonality, completeness,
+and rank checks. On `V^tensor n`, the ranks are
+
+```text
+dim(Pi_plus)  = d^(n-1)(d+1)/2
+dim(Pi_minus) = d^(n-1)(d-1)/2.
+```
+
+This is a local collision-residue factorization check. It is not the full
+factorization theorem for sheaves of conformal blocks over the boundary of
+the moduli space of stable curves.
+
 ## Physics and rigor boundary
 
 The KZ equations arise in Wess-Zumino-Witten conformal field theory, and
@@ -63,8 +86,9 @@ also does not validate generic string phenomenology.
 
 1. **Completed gate:** KZ residues, infinitesimal braid relations, and
    rational-point flatness.
-2. **Next algebraic gate:** factorization of conformal blocks near boundary
-   divisors in the moduli space of pointed stable curves.
+2. **Partial boundary gate completed:** symmetric/antisymmetric residue
+   channels at a simple collision. Full conformal-block factorization over
+   stable-curve boundary divisors remains open here.
 3. **Knot/string gate:** framing-normalized HOMFLY data before testing
    Ooguri-Vafa or LMOV integrality transforms.
 4. **Stochastic gate:** derive a stopped covariant generator for KZ holonomy

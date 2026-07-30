@@ -5,13 +5,16 @@ import pytest
 from src.kz_algebraic_gate import (
     commutator,
     discriminant,
+    expected_swap_channel_ranks,
     infinitesimal_braid_failures,
+    identity_matrix,
     is_zero_matrix,
     kz_connection_components,
     kz_curvature_commutators,
     rational_matrix_rank,
     residue,
     scale_one_residue,
+    swap_channel_projectors,
     tensor_swap_residues,
 )
 
@@ -65,3 +68,36 @@ def test_degree_two_packet_order_is_noncommutative() -> None:
     )
     assert rational_matrix_rank(bracket) == 4
     assert sum(value * value for row in bracket for value in row) == 12
+
+
+@pytest.mark.parametrize(
+    ("strand_count", "local_dimension"),
+    ((3, 2), (4, 2), (3, 3)),
+)
+def test_collision_residue_channel_projectors(
+    strand_count: int,
+    local_dimension: int,
+) -> None:
+    residues = tensor_swap_residues(strand_count, local_dimension)
+    swap = residue(residues, 0, 1)
+    symmetric, antisymmetric = swap_channel_projectors(swap)
+    expected = expected_swap_channel_ranks(strand_count, local_dimension)
+    assert (
+        rational_matrix_rank(symmetric),
+        rational_matrix_rank(antisymmetric),
+    ) == expected
+
+    size = local_dimension**strand_count
+    identity = identity_matrix(size)
+    assert tuple(
+        tuple(symmetric[i][j] + antisymmetric[i][j] for j in range(size))
+        for i in range(size)
+    ) == identity
+    product = tuple(
+        tuple(
+            sum(symmetric[i][k] * antisymmetric[k][j] for k in range(size))
+            for j in range(size)
+        )
+        for i in range(size)
+    )
+    assert is_zero_matrix(product)

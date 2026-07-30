@@ -15,6 +15,13 @@ def zero_matrix(size: int) -> Matrix:
     return tuple(tuple(0 for _ in range(size)) for _ in range(size))
 
 
+def identity_matrix(size: int) -> Matrix:
+    return tuple(
+        tuple(1 if row == column else 0 for column in range(size))
+        for row in range(size)
+    )
+
+
 def matrix_add(first: Matrix, second: Matrix) -> Matrix:
     return tuple(
         tuple(left + right for left, right in zip(row_a, row_b, strict=True))
@@ -53,6 +60,10 @@ def commutator(first: Matrix, second: Matrix) -> Matrix:
 
 def is_zero_matrix(matrix: Matrix) -> bool:
     return all(value == 0 for row in matrix for value in row)
+
+
+def matrix_trace(matrix: Matrix) -> Scalar:
+    return sum(matrix[index][index] for index in range(len(matrix)))
 
 
 def rational_matrix_rank(matrix: Matrix) -> int:
@@ -250,3 +261,31 @@ def scale_one_residue(
         mutated[tuple(sorted(pair))],
     )
     return mutated
+
+
+def swap_channel_projectors(swap: Matrix) -> tuple[Matrix, Matrix]:
+    """Return exact symmetric and antisymmetric projectors for an involution."""
+
+    size = len(swap)
+    identity = identity_matrix(size)
+    if matrix_multiply(swap, swap) != identity:
+        raise ValueError("channel decomposition requires an involution")
+    return (
+        matrix_scale(Fraction(1, 2), matrix_add(identity, swap)),
+        matrix_scale(Fraction(1, 2), matrix_subtract(identity, swap)),
+    )
+
+
+def expected_swap_channel_ranks(
+    strand_count: int,
+    local_dimension: int,
+) -> tuple[int, int]:
+    """Return symmetric/antisymmetric ranks on ``V^tensor strand_count``."""
+
+    if strand_count < 2 or local_dimension < 1:
+        raise ValueError("invalid tensor dimensions")
+    common = local_dimension ** (strand_count - 1)
+    return (
+        common * (local_dimension + 1) // 2,
+        common * (local_dimension - 1) // 2,
+    )

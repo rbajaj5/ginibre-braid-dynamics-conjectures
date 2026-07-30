@@ -1,0 +1,4 @@
+fixture,strand_count,local_dimension,symmetric_rank,expected_symmetric_rank,antisymmetric_rank,expected_antisymmetric_rank,projectors_sum_to_identity,projectors_orthogonal,status
+collision_12_V2_n3,3,2,6,6,2,2,True,True,exact_boundary_residue_channel_check
+collision_12_V2_n4,4,2,12,12,4,4,True,True,exact_boundary_residue_channel_check
+collision_12_V3_n3,3,3,18,18,9,9,True,True,exact_boundary_residue_channel_check

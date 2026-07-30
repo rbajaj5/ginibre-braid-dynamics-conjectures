@@ -16,12 +16,15 @@ if str(ROOT) not in sys.path:
 from src.kz_algebraic_gate import (  # noqa: E402
     commutator,
     discriminant,
+    expected_swap_channel_ranks,
     infinitesimal_braid_failures,
+    identity_matrix,
     is_zero_matrix,
     kz_curvature_commutators,
     rational_matrix_rank,
     residue,
     scale_one_residue,
+    swap_channel_projectors,
     tensor_swap_residues,
 )
 
@@ -118,10 +121,61 @@ def main() -> None:
         ),
     }
 
+    channel_rows: list[dict[str, object]] = []
+    for strand_count, local_dimension in ((3, 2), (4, 2), (3, 3)):
+        residues = tensor_swap_residues(strand_count, local_dimension)
+        swap = residue(residues, 0, 1)
+        symmetric, antisymmetric = swap_channel_projectors(swap)
+        expected_symmetric, expected_antisymmetric = (
+            expected_swap_channel_ranks(strand_count, local_dimension)
+        )
+        identity = identity_matrix(local_dimension**strand_count)
+        channel_rows.append(
+            {
+                "fixture": f"collision_12_V{local_dimension}_n{strand_count}",
+                "strand_count": strand_count,
+                "local_dimension": local_dimension,
+                "symmetric_rank": rational_matrix_rank(symmetric),
+                "expected_symmetric_rank": expected_symmetric,
+                "antisymmetric_rank": rational_matrix_rank(antisymmetric),
+                "expected_antisymmetric_rank": expected_antisymmetric,
+                "projectors_sum_to_identity": all(
+                    left + right == target
+                    for row_left, row_right, row_target in zip(
+                        symmetric, antisymmetric, identity, strict=True
+                    )
+                    for left, right, target in zip(
+                        row_left, row_right, row_target, strict=True
+                    )
+                ),
+                "projectors_orthogonal": is_zero_matrix(
+                    commutator(symmetric, antisymmetric)
+                )
+                and all(
+                    value == 0
+                    for row in (
+                        tuple(
+                            tuple(
+                                sum(
+                                    symmetric[i][k] * antisymmetric[k][j]
+                                    for k in range(len(symmetric))
+                                )
+                                for j in range(len(symmetric))
+                            )
+                            for i in range(len(symmetric))
+                        )
+                    )
+                    for value in row
+                ),
+                "status": "exact_boundary_residue_channel_check",
+            }
+        )
+
     write_csv(OUTPUT_DIR / "infinitesimal_braid_relations.csv", relation_rows)
     write_csv(OUTPUT_DIR / "kz_flatness_rows.csv", flatness_rows)
     write_csv(OUTPUT_DIR / "ordered_packet_commutator.csv", [packet_row])
     write_csv(OUTPUT_DIR / "negative_control.csv", [negative_control])
+    write_csv(OUTPUT_DIR / "collision_factorization_channels.csv", channel_rows)
 
     audit = {
         "all_positive_relations_pass": all(
@@ -133,6 +187,13 @@ def main() -> None:
             for row in flatness_rows
         ),
         "negative_control_rejected": negative_control["gate_rejects"],
+        "all_collision_channel_checks_pass": all(
+            row["symmetric_rank"] == row["expected_symmetric_rank"]
+            and row["antisymmetric_rank"] == row["expected_antisymmetric_rank"]
+            and bool(row["projectors_sum_to_identity"])
+            and bool(row["projectors_orthogonal"])
+            for row in channel_rows
+        ),
         "simulation_used": False,
         "floating_point_used_for_proof_checks": False,
         "constructive_qft_claim": False,
@@ -194,6 +255,29 @@ agree at additive pair-winding level while differing in the degree-two
 noncommutative channel. This implements the missing finite-dimensional test
 from `CONTINUOUS_BRAID_GENERATOR_AND_MONODROMY.md`.
 
+## Collision-divisor channel gate
+
+Near `z_1=z_2`, the singular part is `t_12 dlog(z_1-z_2)`. For the swap
+residue, the exact projectors
+
+```text
+Pi_plus  = (I+t_12)/2
+Pi_minus = (I-t_12)/2
+```
+
+split the tensor space into symmetric and antisymmetric channels. All
+**{len(channel_rows)}** fixtures pass projector orthogonality, completeness,
+and rank checks. On `V^tensor n`, the ranks are
+
+```text
+dim(Pi_plus)  = d^(n-1)(d+1)/2
+dim(Pi_minus) = d^(n-1)(d-1)/2.
+```
+
+This is a local collision-residue factorization check. It is not the full
+factorization theorem for sheaves of conformal blocks over the boundary of
+the moduli space of stable curves.
+
 ## Physics and rigor boundary
 
 The KZ equations arise in Wess-Zumino-Witten conformal field theory, and
@@ -209,8 +293,9 @@ also does not validate generic string phenomenology.
 
 1. **Completed gate:** KZ residues, infinitesimal braid relations, and
    rational-point flatness.
-2. **Next algebraic gate:** factorization of conformal blocks near boundary
-   divisors in the moduli space of pointed stable curves.
+2. **Partial boundary gate completed:** symmetric/antisymmetric residue
+   channels at a simple collision. Full conformal-block factorization over
+   stable-curve boundary divisors remains open here.
 3. **Knot/string gate:** framing-normalized HOMFLY data before testing
    Ooguri-Vafa or LMOV integrality transforms.
 4. **Stochastic gate:** derive a stopped covariant generator for KZ holonomy
