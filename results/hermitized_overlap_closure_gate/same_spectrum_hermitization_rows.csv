@@ -1,0 +1,4 @@
+coupling_a,eigenvalues,characteristic_polynomial,biorthogonal_pairings,diagonal_overlap_1,diagonal_overlap_2,det_X_minus_zI,det_hermitization,trace_H_squared,normalized_second_moment,regulator_w,trace_hermitized_resolvent
+0,1;2,lambda^2-3*lambda+2,1;1,1,1,2,4,10,5/2,3,-39/20
+1,1;2,lambda^2-3*lambda+2,1;1,2,2,2,4,12,3,3,-72/31
+2,1;2,lambda^2-3*lambda+2,1;1,5,5,2,4,18,9/2,3,-27/2
