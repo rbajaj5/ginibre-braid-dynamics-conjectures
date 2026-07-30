@@ -1,0 +1,4 @@
+fixture,coordinates,discriminant,curvature_component_count,nonzero_curvature_components,flat_at_exact_rational_point,status
+swap_V2_n3,0 1 3,-6,3,0,True,exact_rational_matrix_check
+swap_V2_n4,0 1 3 7,1008,6,0,True,exact_rational_matrix_check
+swap_V3_n3,0 1 3,-6,3,0,True,exact_rational_matrix_check
