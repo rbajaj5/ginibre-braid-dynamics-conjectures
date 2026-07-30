@@ -133,6 +133,9 @@ promoted to asymptotic theorems.
   correction of the angular-mode/winding-sector conflation, the
   discrete-Gaussian circle-bridge law, twisted periodic generators, and the
   constant-rate proxy boundary.
+- [FOURIER_WINDING_CERTIFICATE.md](FOURIER_WINDING_CERTIFICATE.md):
+  a clearance-certified finite-Fourier winding gate, together with the
+  maximum-radius counterexample and bounded CUDA stress-test scope.
 - [CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md](CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md):
   endpoint-rank information loss, the circular-Dyson path-LDP boundary, and
   the Brownian-loop winding L2 correction.
@@ -261,6 +264,9 @@ promoted to asymptotic theorems.
   quotient checks.
 - [results/BROWNIAN_WINDING_BRIDGE_RESULTS.md](results/BROWNIAN_WINDING_BRIDGE_RESULTS.md):
   generated angular-mode proxy, circle-winding, and twisted-generator checks.
+- [results/fourier_winding_certificate/FOURIER_WINDING_CERTIFICATE_REPORT.md](results/fourier_winding_certificate/FOURIER_WINDING_CERTIFICATE_REPORT.md):
+  36,864 CUDA truncation comparisons testing the clearance certificate and
+  the invalid maximum-radius shortcut.
 - [results/NONLINEAR_WINDING_PERTURBATION_RESULTS.md](results/NONLINEAR_WINDING_PERTURBATION_RESULTS.md):
   deterministic checks of nonlinear reweighting bounds, Cauchy-cell tails,
   and the quartic-OU score.
@@ -437,6 +443,8 @@ promoted to asymptotic theorems.
   symbolic fixture checks.
 - `scripts/check_winding_bridge_claims.py`: Cotler angular-mode Skellam proxy,
   circle discrete-Gaussian winding, and twisted-generator checks.
+- `scripts/run_fourier_winding_certificate_gpu.py`: bounded CUDA stress test
+  for finite-Fourier winding preservation under a certified clearance gate.
 - `scripts/check_nonlinear_winding_perturbations.py`: bounded Gibbs,
   Cauchy-cell tail, and quartic-OU regression fixtures.
 - `scripts/check_overlap_angular_clock_claims.py`: deterministic T51-T53
