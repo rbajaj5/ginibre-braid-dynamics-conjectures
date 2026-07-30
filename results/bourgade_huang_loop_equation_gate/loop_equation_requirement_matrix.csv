@@ -1,0 +1,10 @@
+requirement,hermitian_beta_ensemble_status,hermitian_evidence,nonnormal_ginibre_braid_status,nonnormal_gap
+resolvent_representation,available,ordinary Hermitian resolvent,missing_or_requires_reformulation,hermitization required; eigenvalue paths alone are insufficient
+integration_by_parts_or_cumulant_expansion,available,entrywise cumulant expansion,missing_or_requires_reformulation,possible at matrix-entry level but not yet closed on braid observables
+single_entry_resolvent_stability,available,finite-rank resolvent identity and Woodbury,missing_or_requires_reformulation,requires hermitized nonnormal stability estimates
+local_law,available,bulk or edge local law,missing_or_requires_reformulation,a local nonnormal law is needed at the scale of the braid observable
+ward_identity,available,Hermitian Ward identity,missing_or_requires_reformulation,no direct replacement supplied for the proposed braid statistic
+moment_hierarchy_closure,available,loop hierarchy closes on local point-process observables,missing_or_requires_reformulation,"missing after adding winding, labels, and eigenvector-overlap data"
+microscopic_rescaling,available,bulk Sine_beta and edge Airy_beta scaling,missing_or_requires_reformulation,complex-plane scaling and time scaling must be derived
+hierarchy_uniqueness,paper_result,uniqueness characterizes Sine_beta and Airy_beta,missing_or_requires_reformulation,no corresponding uniqueness theorem for a nonnormal braid law
+que_for_variance_profiles,conditional,needed when the variance profile obstructs cancellation,missing_or_requires_reformulation,"eigenvector overlaps are expected to be state variables, not removable errors"

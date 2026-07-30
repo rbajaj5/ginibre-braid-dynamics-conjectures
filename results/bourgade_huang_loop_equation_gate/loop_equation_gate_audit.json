@@ -1,0 +1,25 @@
+{
+  "source": {
+    "title": "Loop Equations Characterize Random Matrix Statistics",
+    "authors": [
+      "Paul Bourgade",
+      "Jiaoyang Huang"
+    ],
+    "arxiv": "2607.07617",
+    "version_reviewed": "v1",
+    "submitted": "2026-07-08",
+    "full_text_snapshot_sha256": "7cc5c91f714a4ff575d5590163996fded8befd6ce968d154137148417f6ddf6e"
+  },
+  "exact_finite_matrix_gate_passed": true,
+  "exact_loop_contraction_gate_passed": true,
+  "beta_two_scalar_monodromy_gate": "trivial",
+  "transfer_status": "blocked_for_nonnormal_braid_law",
+  "paper_theorem_reproved": false,
+  "ginibre_universality_inferred": false,
+  "braid_law_inferred": false,
+  "branch_factor_interpreted_as_braid_generator": false,
+  "four_color_connection_inferred": false,
+  "simulation_used": false,
+  "gpu_used": false,
+  "artifact_role": "transcription check and hypothesis inventory, not theorem verification"
+}

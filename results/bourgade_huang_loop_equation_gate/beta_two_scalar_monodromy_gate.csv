@@ -1,0 +1,2 @@
+fixture,sign_pattern_count,collision_factor_count,reduced_exponent_values,lifted_exponent_values,all_collision_exponents_integral,scalar_collision_monodromy,scope
+beta_2_explicit_branches_2_2,16,96,-1 0,-1 0 1,True,trivial,explicit_scalar_beta_2_solution_basis_only
