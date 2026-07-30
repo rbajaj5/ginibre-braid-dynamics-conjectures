@@ -1,0 +1,5 @@
+frequency,prefactor,barrier,forcing_scale,optimal_noise,critical_balance_residual,response_power_at_optimum,unique_optimum_proved,optimal_noise_below_barrier
+0.1,1.0,1.0,0.1,0.367168977801754,-7.26849e-16,0.0234706871265324,True,True
+0.3,1.0,1.0,0.1,0.517540595227246,-8.11851e-15,0.00900620729976794,True,True
+1.0,1.0,1.0,0.1,0.770310054535884,-2.36478e-14,0.00193544509566746,True,True
+3.0,1.0,1.0,0.1,0.948773577717049,-1.7053e-13,0.00028453707745392,True,True

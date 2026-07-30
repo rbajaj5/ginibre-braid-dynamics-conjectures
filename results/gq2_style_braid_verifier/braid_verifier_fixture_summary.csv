@@ -1,0 +1,7 @@
+fixture,purpose,left_word,right_word,expected_equal,exact_b3_equal,exact_expectation_passed,matrix_only_equal,finite_levels_tested,finite_mismatch_count,first_falsifying_prime,first_falsifying_level,first_falsifying_modulus,finite_suite_verdict,exact_b3_verdict,closure_conclusion
+braid_relation,valid defining relation,1 2 1,2 1 2,True,True,True,True,12,0,,,,inconclusive_pass,equal_b3_elements,same_standard_closure
+inverse_cancellation,valid group cancellation,1 -1,,True,True,True,True,12,0,,,,inconclusive_pass,equal_b3_elements,same_standard_closure
+false_commutation,reject an invalid candidate relation,1 2,2 1,False,False,True,False,12,12,2,1,2,falsified_equality,unequal_b3_elements,no_conclusion_about_closure_equivalence
+commutator_vs_identity,detect nonabelian information at exponent sum zero,1 2 -1 -2,,False,False,True,False,12,12,2,1,2,falsified_equality,unequal_b3_elements,no_conclusion_about_closure_equivalence
+central_matrix_collision,show why the exponent channel and deeper levels matter,1 2 1 2 1 2 1 2 1 2 1 2,,False,False,True,True,12,9,5,1,5,falsified_equality,unequal_b3_elements,no_conclusion_about_closure_equivalence
+same_exponent_order_change,separate ordered words with the same abelianization,1 1 2 2,1 2 1 2,False,False,True,False,12,12,2,1,2,falsified_equality,unequal_b3_elements,no_conclusion_about_closure_equivalence

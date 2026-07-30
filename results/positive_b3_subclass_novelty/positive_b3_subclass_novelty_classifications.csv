@@ -1,0 +1,4 @@
+result_id,result,mathematical_status,literature_classification,confidence,strongest_safe_claim
+T58,positive two-block B3 coefficient positivity,proved_exact,apparently_unrecorded_specialization_pending_specialist_confirmation,moderate,"Exact verification of Conjecture 7.10 for a classical composite family; the displayed h formula was not found in the targeted search."
+T59,"positive T(3,n) torus-family coefficient positivity",proved_exact,standard_torus_formula_in_new_conjecture_coordinates,high,"Standard torus-knot and Chebyshev mathematics rewritten as an exact base case for Conjecture 7.10."
+C47_obstruction,general Conway positivity does not imply C47,proved_exact,apparently_unrecorded_proof_strategy_observation,moderate,"An exact no-go calculation for one proof strategy, not an independent topological theorem."

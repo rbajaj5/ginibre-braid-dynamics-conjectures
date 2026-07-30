@@ -1,0 +1,6 @@
+prime,word_A,word_B,pair_winding_A,pair_winding_B,fixed_points_A,fixed_points_B,normalized_character_A,normalized_character_B,character_tv_lower_bound,exact_b3_total_variation,pair_winding_distinguishes,projective_character_distinguishes
+2,"[-2, -1, -2, 1, 2, 1]","[-2, 1, -2, 1, -2, 1]","[0, 0, 0]","[0, 0, 0]",3,3,1,1,0,1,False,False
+3,"[-2, -1, -2, 1, 2, 1]","[-2, 1, -2, 1, -2, 1]","[0, 0, 0]","[0, 0, 0]",4,0,1,0,1,1,False,True
+5,"[-2, -1, -2, 1, 2, 1]","[-2, 1, -2, 1, -2, 1]","[0, 0, 0]","[0, 0, 0]",6,1,1,1/6,5/6,1,False,True
+7,"[-2, -1, -2, 1, 2, 1]","[-2, 1, -2, 1, -2, 1]","[0, 0, 0]","[0, 0, 0]",8,0,1,0,1,1,False,True
+11,"[-2, -1, -2, 1, 2, 1]","[-2, 1, -2, 1, -2, 1]","[0, 0, 0]","[0, 0, 0]",12,2,1,1/6,5/6,1,False,True

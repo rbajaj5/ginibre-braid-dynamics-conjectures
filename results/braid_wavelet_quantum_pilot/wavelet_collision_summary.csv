@@ -1,0 +1,3 @@
+corpus,word_length,word_count,fingerprint_dimension,rounding_digits,unique_fingerprints,largest_collision_class,abelianization_class_count,max_fingerprints_within_one_abelianization,wavelet_fingerprint_is_braid_invariant,elapsed_seconds
+signed_exhaustive,8,65536,3,6,135,3456,9,104,False,0.5545693000021856
+positive_exhaustive,16,65536,4,6,1063,256,1,1063,False,0.13006830000085756

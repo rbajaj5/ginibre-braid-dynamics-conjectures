@@ -1,0 +1,44 @@
+{
+  "generated_utc": "2026-07-28T01:44:49.988600+00:00",
+  "generator": "scripts\\check_almost_periodic_braid_shadows.py",
+  "generator_sha256": "e8472b8a8a48833c62d82b8d74913c52ab4c6f9eed4926280ee658dd87465a50",
+  "randomness": null,
+  "sources": [
+    {
+      "title": "An exposition of almost periodicity",
+      "author": "Yuval Wigderson",
+      "url": "https://ywigderson.math.ethz.ch/math/static/AlmostPeriodicity.pdf",
+      "role": "finite-field almost-periodicity theorem"
+    },
+    {
+      "title": "A probabilistic technique for finding almost-periods of convolutions",
+      "authors": "Ernie Croot and Olof Sisask",
+      "url": "https://arxiv.org/abs/1003.2978",
+      "role": "general-group and nonabelian almost-periodicity boundary"
+    }
+  ],
+  "claims": [
+    "Wigderson's theorem transfers directly to mod-prime block pair-winding shadows",
+    "the finite cylinder fixture is exactly invariant under its declared subspace",
+    "a pure commutator has zero pair winding but hyperbolic Dehn holonomy"
+  ],
+  "limitations": [
+    "the theorem does not directly cover nonabelian Dehn-twist quotients",
+    "the finite fixture is a calibration rather than source evidence",
+    "no randomness or security property is established"
+  ],
+  "artifacts": {
+    "almost_periodic_calibration.csv": {
+      "bytes": 462,
+      "sha256": "ca0b2fd919d735d424595062d7daf093c0cbf6865563d2c09dc5a26c821575cf"
+    },
+    "almost_periodic_nonabelian_boundary.csv": {
+      "bytes": 345,
+      "sha256": "e369c26ba3d5097de59c43b611d9caa46c2e7e3d78deb778d79b23295b231c85"
+    },
+    "ALMOST_PERIODIC_BRAID_SHADOW_REPORT.md": {
+      "bytes": 3822,
+      "sha256": "9ea5666bc72e54bf2699e3565184acaa872758116e3922590b595534be1a4686"
+    }
+  }
+}

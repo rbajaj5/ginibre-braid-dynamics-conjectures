@@ -1,0 +1,7 @@
+check_id,trials,failures,status,notes
+exact_adjacent_interchange_identity,5000,0,pass,Exact rational arithmetic.
+exhaustive_extremal_orders,120,0,pass,All permutations enumerated for 2-7 integer loads.
+log_depletion_majorization,120,0,pass,All permutations checked at positive reserve.
+nonlinear_curvature_classification,360,0,pass,"alpha=-1, 0, and 1."
+precedence_greedy_counterexample,1,0,pass,smallest-available=1.782828282828; witness=1.519444444444
+network_context_reversal_counterexample,1,0,pass,"delta(1,1)=0.050000000000; delta(10,1)=-0.144805194805"

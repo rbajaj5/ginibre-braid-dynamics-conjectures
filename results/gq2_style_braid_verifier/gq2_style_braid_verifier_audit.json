@@ -1,0 +1,12 @@
+{
+  "fixtures": 6,
+  "finite_shadow_levels_per_fixture": 12,
+  "all_exact_expectations_passed": true,
+  "all_finite_mismatches_sound": true,
+  "all_exact_inequalities_finitely_detected": true,
+  "central_matrix_collision_present": true,
+  "formalization_status": "not_started",
+  "claims_promoted": false,
+  "closure_labels_changed": false,
+  "methodological_source": "https://roed314.github.io/gq2/"
+}

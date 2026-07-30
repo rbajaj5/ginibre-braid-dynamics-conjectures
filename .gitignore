@@ -2,6 +2,14 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+tmp/
 results/literature_diagram_automation/generated/
 results/literature_diagram_benchmark/generated/
 results/phase4_improved_reconstruction_smoke/
+results/c50_gpu_isotopy_*_smoke/
+results/c50_gpu_isotopy_*.stdout.log
+results/c50_gpu_isotopy_*.stderr.log
+results/braid_wavelet_quantum_smoke/
+results/imaginary_geometry_multiscale_smoke/
+results/imaginary_geometry_clearance_sensitivity_smoke/
+results/dehn_twist_actor_smoke/

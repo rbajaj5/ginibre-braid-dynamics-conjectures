@@ -1,0 +1,8 @@
+fixture,word,word_length,matrix,cpu_exact_matrix,gpu_matches_cpu,mapping_class_shadow,relation_check
+braid_relation_left,1 2 1,3,"[[0,1],[-1,0]]","[[0,1],[-1,0]]",True,elliptic_periodic_shadow,True
+braid_relation_right,2 1 2,3,"[[0,1],[-1,0]]","[[0,1],[-1,0]]",True,elliptic_periodic_shadow,True
+central_half_turn,1 2 1 2 1 2,6,"[[-1,0],[0,-1]]","[[-1,0],[0,-1]]",True,central_minus_identity,True
+homology_kernel_nonempty_word,1 2 1 2 1 2 1 2 1 2 1 2,12,"[[1,0],[0,1]]","[[1,0],[0,1]]",True,identity_homology_shadow,True
+order_1122,1 1 2 2,4,"[[-3,2],[-2,1]]","[[-3,2],[-2,1]]",True,parabolic_reducible_shadow,True
+order_1212,1 2 1 2,4,"[[-1,1],[-1,0]]","[[-1,1],[-1,0]]",True,elliptic_periodic_shadow,True
+signed_word,1 -2 -1 2,4,"[[3,-1],[1,0]]","[[3,-1],[1,0]]",True,hyperbolic_pseudo_anosov_shadow,True

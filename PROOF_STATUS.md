@@ -60,6 +60,21 @@
 | T55 | Independent marked encounters obey the compound-Poisson master equation | `standard_theorem` | Poisson forward equation and character diagonalization |
 | T56 | The spectral-discriminant angle has an exact full-overlap clock | `proved_exact_from_standard_results` | Published circular eigenvalue covariance, holomorphic Ito formula, and Vandermonde scaling identity |
 | T57 | A capped discriminant clock bounds angular excursions and the braid tail on a closed-loop event | `proved_exact_from_standard_results` | Classical discriminant abelianization plus continuous-martingale maximal inequality |
+| T58 | Positive two-block B3 knot closures satisfy Dunfield--Tiozzo coefficient positivity | `proved_exact` | Classical connected-sum/Chebyshev inputs; exact `h` formula apparently unrecorded, pending specialist confirmation |
+| T59 | Positive torus words `(sigma_1 sigma_2)^n` satisfy Dunfield--Tiozzo coefficient positivity when their closures are knots | `proved_exact` | Standard torus/Chebyshev formula rewritten in the conjecture's coordinates |
+| T60 | The proved positive-B3 families satisfy `span Delta = s = word_length-2` | `proved_exact_from_standard_results` | Torus-knot formulas, connected-sum multiplicativity/additivity, and Pardon's Lee filtration |
+| T61 | Canonical cable Alexander Newton intervals obey dilation plus Minkowski addition | `proved_exact_from_standard_results` | Standard satellite Alexander formula and noncancellation of extreme coefficients |
+| T62 | Every displayed torus-of-revolution embedding of `T(3,n)` has distortion at least `pi n/4` | `proved_exact_restricted_embedding_family` | Total length, an arclength-antipodal pair, and the containing-ball diameter |
+| T63 | Axis action divided by twice the diameter bounds distortion; every standard torus-of-revolution `T(p,q)` has distortion greater than `pi abs(q)/4` | `proved_exact_restricted_embedding_family` | Unit-comass angular one-form, exact period integral, and arclength antipodes |
+| T64 | A perturbation smaller than relative-path clearance preserves closed pair winding and bounds open pair-angle change | `proved_exact_elementary` | Straight-line puncture-avoiding homotopy and endpoint angle geometry |
+| T65 | Ordered primitive-curve Dehn twists give an exact B3 mapping-class ledger that retains some packet order but kills `(sigma1 sigma2)^6` | `proved_exact_from_standard_results` | Symplectic transvection formula, braid relation, kernel fixture, and exact actor regression |
+| T66 | Signed two-block dwell has trace `2-ab`; its modular phase diagram and balanced opposite-sign stretch optimum are explicit | `proved_exact_from_standard_results` | Triangular twist powers, determinant-one trace classification, and fixed-sum product bound |
+| T67 | Repeated `1122` and `11 -2 -2` Dehn-twist actions have exact linear and exponential homology-growth laws | `proved_exact_from_standard_results` | Nilpotent binomial expansion for the parabolic fixture and Cayley-Hamilton recurrence for the hyperbolic fixture |
+| T68 | Four anchored traces plus exponent sum give a faithful B3 feature signature, while standard-channel equivariant linear layers reduce to channel mixing | `proved_exact_from_standard_results` | Common-commutant calculation, exact trace inversion, and the classical B3 central-extension kernel |
+| T69 | Dense convolution events in mod-prime pure-B3 pair-winding shadows admit low-codimension almost-period subspaces | `proved_exact_from_standard_results` | Wigderson finite-field almost-periodicity applied after pure-braid abelianization |
+| T70 | The faithful matrix-plus-exponent congruence chain defines a bi-invariant ultrametric and canonical sofic approximation of B3 | `proved_exact_from_standard_results` | T68 faithfulness plus the standard separating finite-quotient construction |
+| T71 | The symmetric transition chain uniquely maximizes entropy under prescribed local anticorrelations and the `alpha_n=1/n` schedule has factorial endpoint correlation | `proved_exact_from_standard_results` | Markov correlation recursion and the entropy chain rule |
+| T72 | Finite-Bohr forcing is preserved by the linear two-state filter and the declared Kramers ansatz produces an interior noise optimum with a unique single-mode critical point | `proved_exact_under_declared_reduced_model` | Exact frequency response and monotonicity of the critical-balance function |
 | L1 | Free reduction is idempotent | `proved_exact` | Stack-reduction argument; bounded exhaustive check |
 | L2 | Free cancellation preserves per-generator exponent sums | `proved_exact` | Each cancellation removes `i,-i` or `-i,i` |
 | L3 | Free cancellation preserves the induced strand permutation | `proved_exact` | Adjacent inverse generators induce the same transposition twice |
@@ -112,6 +127,59 @@
 | C44 | Overlap-marked near-discriminant encounters have a Ginibre Boltzmann limit | `open` | Scaling, augmented state, and kinetic kernel remain unspecified |
 | C45 | Non-tree encounter molecules have negligible twisted weight | `open` | No Ginibre recollision or cutting estimate exists |
 | C46 | Ising pair-winding characters close under the limiting kinetic equation | `open` | Depends on C44-C45 and loss of encounter-history memory |
+| C47 | Dunfield--Tiozzo positive-B3 transformed coefficients are all positive | `open_with_bounded_exact_no_counterexample` | Published Conjecture 7.10; exact exhaustive check through word length 20 found no counterexample |
+| C48 | `delta(T(2,q))` diverges through odd `q` | `published_open_question` | Pardon (2011); Studer's sublinear upper construction does not settle divergence |
+| C49 | Polygonal and rectifiable knot distortion infima agree | `published_open_question_with_regular_regime_progress` | Pardon (2011); T73 covers regular representatives only |
+| C50 | `delta(T(3,n))` diverges through `gcd(3,n)=1` | `open_after_restricted_standard_embedding_progress` | Hill's fixed-`p` expectation and `O(n/log n)` upper construction; T62 proves restricted linear growth; a 1,296-candidate topology-preserving CUDA study through `q=49` found improved sampled upper candidates but no bounded sequence, and the advantage narrowed after `q=25` |
+| C51 | A clearance-separated winding or braid-shadow observable converges along a calibrated discrete-GFF-to-SLE approximation | `research_question_novelty_uncertain` | T64 gives continuity only after a valid curve-level scaling limit is supplied |
+| C52 | Clearance-certified local spectral paths have convergent ordered Dehn-twist cocycles in fixed modular quotients | `open` | Exact cocycle and stability gates exist; packetization and overlap-driven limiting generator do not |
+| C53 | Spectral packet shadows enter a nontrivial almost-period regime | `open` | Source density, small-doubling, or energy hypotheses have not been established |
+| C54 | Congruence-sofic entropy separates additive, nonabelian, and central braid channels | `open` | No stationary B3 action, invariant measure, or entropy comparison has yet been fixed |
+| C55 | An SPDE metastable reduction retains noncommuting braid order and exhibits target-event stochastic resonance | `open` | Published SPDE resonance has two scalar branches, not braid-labelled sectors |
+| T73 | Inscribed polygons recover the distortion of a regular embedded loop | `proved_exact_from_standard_results` | Tangent-modulus near/far decomposition and finite-total-curvature isotopy |
+| T74 | Finite projective character gaps lower-bound total variation of B3 laws | `proved_exact_from_standard_results` | Bounded-test-function inequality plus exact projective fixed-point counts |
+| T75 | Finite Yablo tail systems have incompatible unique fixed points and no infinite limit solution | `proved_exact_from_published_construction` | Direct finite truncation of Yablo's argument |
+| T76 | Alexander augmentation towers vanish and nonaugmentation local support is detected modulo `p` | `proved_exact_from_standard_results` | Square Alexander presentation, residue determinant, and Nakayama lemma |
+| C56 | A Habiro-Frobenius profile detects Alexander-invisible prime summands | `open_after_alexander_nakayama_no_go` | The Frobenius-compatible lift exists; prime-factor detection is not established |
+| T77 | Fixed finite-shadow braid languages are Gold-learnable and admit a finite-class PAC bound | `proved_exact_from_standard_results` | Finite-state exposure and the standard finite-hypothesis union bound |
+| C57 | Compatible finite-shadow learners identify an inverse-limit braid grammar | `open` | Requires a finite characteristic level or a declared approximation criterion |
+| T78 | Exchangeable winding variance decomposes into single-site variance and pair roughness | `proved_exact_from_standard_results` | Direct covariance expansion |
+| C58 | Weakly nonnormal local pair-winding superconcentration is equivalent to subroughness | `open_inspired_by_surface_growth` | Chatterjee's hypotheses have not been transferred to spectral winding fields |
+| T79 | The Berkovich open disc about `t=1` is Alexander-zero-free | `proved_exact_from_standard_results` | `Delta_K(1)=+-1` and the strong non-Archimedean triangle inequality |
+| T80 | Endpoint ranks erase pure-braid history | `proved_exact_from_standard_results` | Standard exact sequence `1 -> P_n -> B_n -> S_n -> 1` and the B3 full-twist witness |
+| T81 | Raw Brownian-loop winding lies outside T78's L2 domain | `proved_exact_from_published_result` | Hannay's infinite marginal second moment plus the explicit T78 hypothesis |
+| C59 | A transverse circular-Dyson lift obeys a clearance-gated braid-class LDP | `open` | The published ordered-chamber LDP does not supply crossings or the lifted continuity argument |
+| T82 | Delaunay flip histories do not determine braid class | `proved_exact_from_standard_results` | Stationary and rigidly rotating triangles have the same zero-flip Delaunay history |
+| C60 | Augmented Voronoi-local winding charts recover finite braid shadows | `open` | Kinetic locality exists but event coverage and chart compatibility are unproved |
+| T83 | Twin primes are equivalent to prime-valued determinant-gap-two pairs in `T(2,n)` | `proved_exact_from_standard_results` | Standard torus-knot determinant and crossing formulas |
+| T84 | Infinitely many prime-determinant `T(2,n)` pairs have gap at most 246 | `proved_exact_from_published_result` | Polymath8b `H_1<=246` transferred through T83 |
+| C61 | Infinitely many prime-determinant `T(2,n)` pairs have gap two | `equivalent_to_twin_prime_conjecture` | Exact reformulation with no new arithmetic input |
+| T85 | Fixed-length finite-shadow braid languages have linear-size ZDDs | `proved_exact_from_standard_results` | Layered DFA symbol-choice construction and standard ZDD reduction |
+| C62 | Rich local braid grammars have subexponential reduced-ZDD growth | `open` | Quotient-only languages are linear; richer geometric constraints are unanalysed |
+| T86 | Finite ZDD families admit exact rank-based uniform generation | `proved_exact_from_standard_results` | Cached subtree counts define a bijective unranking map |
+| T87 | FIFO minimizes maximum and strictly convex dependency-retention costs | `proved_exact_from_standard_results` | Permutation-sum conservation and Jensen's inequality |
+| T88 | Position-major orders beat symbol-major on bounded B3 shadow fixtures | `verified_bounded_exhaustive` | Calibration lengths 2,4,6 and held-out length 8 |
+| C63 | Directional ZDD order selection generalizes for asymmetric braid grammars | `open` | Current reversal-symmetric language ties FIFO and LIFO directions |
+| T89 | Soft Bellman partition equals the accepted finite-language count | `proved_exact_from_standard_results` | Entropy-regularized finite-horizon recursion |
+| C64 | A braid-sensitive finite-shadow Bellman scheme converges to continuous HJB | `open` | Markov sufficiency, collision stopping, and convergence remain unspecified |
+| T90 | Classical HJB fails at a standard stationary Burgers shock while viscosity/distributional forms persist | `standard_theorem_with_exact_fixture` | Hopf-Lax solution and Rankine-Hugoniot calculation |
+| C65 | Non-isospectral KdV-type branch-point dynamics produce controlled braid modulation | `open` | Pure KdV is isospectral; perturbation and Whitham regime are unspecified |
+| T91 | Closed orientation-preserving linear-frame loops add only central full twists | `proved_exact_from_standard_results` | Polar retraction, configuration-space action, and the standard full-twist center |
+| C66 | Local discriminant-complement driver loops have a noncentral braid-monodromy image | `open` | T91 removes the global frame channel; no local-block monodromy image has been computed |
+| T92 | Bounded finite-shadow braid languages admit exact word-uniform generation with an NP oracle | `proved_exact_from_published_result` | Bellare-Goldreich-Petrank uniform NP-witness generation |
+| C67 | Canonical witnesses enable quotient-uniform braid or closure generation | `open` | Word-uniform laws retain presentation and closure multiplicity bias |
+| T93 | Unrestricted ordinal research-priority aggregation obeys Arrow's impossibility boundary | `proved_exact_from_published_result` | Direct specialization of Arrow's theorem plus a Condorcet-cycle fixture |
+| T94 | Entropy-regularized cardinal research allocation is the Boltzmann softmax law | `proved_exact_from_standard_results` | Strict concavity, KKT stationarity, and exponential-family derivatives |
+| T95 | Fixed-score SPMA allocation gains expected score by `eta` times score variance | `proved_exact_from_published_update` | Exact simplex preservation and one-step expectation expansion |
+| T96 | Boltzmann selection at `beta=epsilon/(2 Delta_u)` is differentially private | `proved_exact_from_published_result` | Dwork-Roth exponential mechanism and finite-range utility bound |
+| T97 | Processing-time/weight order minimizes weighted completion time for a finite batch | `proved_exact_from_standard_results` | Smith's adjacent-interchange rule |
+| T98 | FCFS M/G/1 mean waiting is linear in the service-time second moment | `proved_exact_from_standard_results` | Pollaczek-Khinchine formula |
+| T99 | Frozen deterministic service regimes have no smaller mean wait than their jobwise mixture | `proved_exact_from_standard_results` | Pollaczek-Khinchine plus positive association and Jensen |
+| T100 | ILR coordinates remove the structural covariance singularity of LDA topic proportions | `proved_exact_from_standard_results` | Simplex closure, Helmert basis, and Aitchison isometry |
+| T101 | Positive B3 knot words with at most three linear syllables satisfy Conjecture 7.10 | `proved_exact_from_T58_and_standard_closure_conjugacy` | Cyclic end-block merger reduces the closure to T58 |
+| C68 | Four-odd-block positive B3 transformed polynomials dominate paired two-block products | `open_with_bounded_exact_no_counterexample` | Exact exhaustive parameter box `0<=a,b,c,d<=10`; no proof |
+| T102 | Four-color weighted planar conflict selection | `proved_exact_from_standard_results` | Four Color Theorem plus averaging over independent color classes |
+| C69 | Planar route-conflict subclass for nice SSUF decompositions | `open_application_question` | Conflict-graph planarity is not implied by planarity of the flow network |
 
 The automated checker proves only its explicitly discrete statements and
 numerically verifies the canonical T1 and T3 fixtures. It also regression-checks
@@ -123,5 +191,9 @@ fixtures. The winding checkers evaluate the angular-mode proxy algebra behind
 T36-T39, the deterministic bounds behind T46-T53, the finite character
 algebra behind T54-T55, and the normalization fixtures behind T56-T57. They
 do not replace Yor's theorem, Girsanov integrability hypotheses, the
-published eigenvalue-overlap covariance, or a proof of C42-C46. They do not
+published eigenvalue-overlap covariance, or a proof of C42-C46. The T62
+checker evaluates its closed-form bounds but does not replace the symbolic
+shortest-arc proof or extend it to arbitrary embeddings. The T63 checker
+evaluates the action and diameter formulas but does not make the axis action
+isotopy invariant. They do not
 prove a new Ginibre asymptotic theorem or establish literature novelty.

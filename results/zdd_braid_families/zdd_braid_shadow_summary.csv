@@ -1,0 +1,13 @@
+prime,level,quotient_state_count,word_length,all_word_count,accepted_identity_shadow_count,zdd_nonterminal_node_count,theorem_node_bound,bound_satisfied
+2,1,6,1,4,0,0,24,True
+2,1,6,2,16,8,8,48,True
+2,1,6,3,64,0,0,72,True
+2,1,6,4,256,96,24,96,True
+2,1,6,5,1024,0,0,120,True
+2,1,6,6,4096,1408,48,144,True
+2,1,6,7,16384,0,0,168,True
+2,1,6,8,65536,22016,72,192,True
+2,1,6,9,262144,0,0,216,True
+2,1,6,10,1048576,350208,96,240,True
+2,1,6,11,4194304,0,0,264,True
+2,1,6,12,16777216,5595136,120,288,True

@@ -1,5 +1,77 @@
 # Primary References
 
+The machine-readable literature-open-problem index is
+[`conjecture_source_index_v2.csv`](conjecture_source_index_v2.csv). It keeps
+published conjectures, published questions, empirical ansatzes, and
+repository-derived targets distinct.
+
+## Random Knots And Positive Three-Braids
+
+- Nathan M. Dunfield and Giulio Tiozzo, "Roots of Alexander polynomials of
+  random positive 3-braids," *Advances in Mathematics* 471 (2025), 110254.
+  https://arxiv.org/abs/2402.06771
+- Chaim Even-Zohar, "Models of Random Knots," *Journal of Applied and
+  Computational Topology* 1 (2017), 263-296.
+  https://arxiv.org/abs/1711.10470
+- Nicholas Owad and Anastasiia Tsvietkova, "Random meander model for links"
+  (2022).
+  https://arxiv.org/abs/2205.03451
+- Marthe de Crouy-Chanel and Damien Simon, "Random knots in three-dimensional
+  three-colour percolation: numerical results and conjectures" (2018).
+  https://arxiv.org/abs/1811.09066
+- A. Xiong, A. J. Taylor, M. R. Dennis, and S. G. Whittington, "Knot
+  probabilities in equilateral random polygons" (2021).
+  https://arxiv.org/abs/2108.07197
+- Jason Cantarella, Tetsuo Deguchi, Henrik Schumacher, Clayton Shonkwiler, and
+  Erica Uehara, "Random knotting in very long off-lattice self-avoiding
+  polygons" (2026).
+  https://arxiv.org/abs/2601.04102
+- Jason Cantarella, Harrison Chapman, and Matt Mastin, "Knot Probabilities in
+  Random Diagrams" (2015).
+  https://arxiv.org/abs/1512.05749
+- Harrison Chapman, "Slipknotting in Random Diagrams" (2018).
+  https://arxiv.org/abs/1803.07114
+- Joan S. Birman and William W. Menasco, "Erratum: Studying Links via Closed
+  Braids IV: Composite Links and Split Links" (2004).
+  https://arxiv.org/abs/math/0407403
+
+## Knot Distortion, Lee Homology, and Convex Optimization
+
+- John Pardon, "On the distortion of knots on embedded surfaces," *Annals of
+  Mathematics* 174 (2011), 637-646.
+  https://arxiv.org/abs/1010.1972
+- John Pardon, "The link concordance invariant from Lee homology," *Algebraic
+  & Geometric Topology* 12 (2012), 1081-1098.
+  https://www.math.stonybrook.edu/~jpardon/manuscripts/07_leeconcordance.pdf
+- Elizabeth Denne and John M. Sullivan, "Convergence and isotopy type for
+  graphs of finite total curvature," in *Discrete Differential Geometry*
+  (2008).
+  https://arxiv.org/abs/math/0606008
+- Eric J. Rawdon and Jonathan K. Simon, "Polygonal approximation and energy
+  of smooth knots."
+  https://arxiv.org/abs/math/0305414
+- Lukas Studer, "Note on the distortion of (2,q)-torus knots," *Archiv der
+  Mathematik* 108 (2017), 109-114.
+  https://doi.org/10.1007/s00013-016-0988-z
+- Jacob Rasmussen, "Khovanov homology and the slice genus," *Inventiones
+  Mathematicae* 182 (2010), 419-447.
+  https://arxiv.org/abs/math/0402131
+- Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, Cambridge
+  University Press (2004).
+  https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf
+
+Pardon's distortion bounds, Lee filtration, and random-polygon methods are
+distinct inputs. T60 uses the first two only as exact complexity coordinates.
+T61 uses the standard satellite Alexander formula and elementary Newton
+interval arithmetic. Boyd--Vandenberghe supplies the convex/KKT boundary:
+KKT conditions certify the convex local subproblems, not the global
+nonconvex knot-distortion problem.
+
+T73 uses elementary tangent-modulus estimates and the published isotopy
+theory for finite-total-curvature knots. Rawdon--Simon concerns convergence
+of regularized knot energies, not Pardon's distortion infimum. Neither source
+settles the low-regularity rectifiable-versus-polygonal question C49.
+
 ## Ginibre Ensembles and Matrix Dynamics
 
 - Jean Ginibre, "Statistical ensembles of complex, quaternion, and real
@@ -398,3 +470,239 @@ The stochastic objects here are non-Hermitian matrix processes, planar
 eigenvalue configurations, and their braid-valued path observables. Classical
 topology, KZ monodromy, Brownian braids, and local-dependence methods are used
 as boundaries and possible proof architectures, not claimed as new results.
+
+## Almost Periodicity for Additive Braid Shadows
+
+- Yuval Wigderson, "An exposition of almost periodicity."
+  https://ywigderson.math.ethz.ch/math/static/AlmostPeriodicity.pdf
+- Ernie Croot and Olof Sisask, "A probabilistic technique for finding almost
+  periods of convolutions."
+  https://arxiv.org/abs/1003.2978
+
+T69 is a direct specialization of Wigderson's finite-field theorem after
+pure-B3 abelianization and block concatenation. Croot--Sisask includes
+nonabelian directions, but those require small-doubling or multiplicative
+energy input that has not been proved for the spectral packet sources here.
+
+## Sofic Entropy and Finite Models
+
+- Lewis Bowen, "Measure conjugacy invariants for actions of countable sofic
+  groups."
+  https://arxiv.org/abs/0804.3582
+- David Kerr and Hanfeng Li, "Entropy and the variational principle for
+  actions of sofic groups."
+  https://arxiv.org/abs/1005.0399
+
+T70 uses only the classical fact that a separating chain of finite quotients
+gives a sofic approximation. C54 does not yet define a sofic entropy: that
+requires a specified action, invariant measure or topological system, and
+finite-model convention.
+
+## Braid Congruence Subgroups
+
+- Jessica Appel, Wade Bloomquist, Katie Gravel, and Annie Holden, "On
+  quotients of congruence subgroups of braid groups."
+  https://arxiv.org/abs/2011.13876
+- Wade Bloomquist, Peter Patzt, and Nancy Scherich, "Quotients of braid groups
+  by their congruence subgroups."
+  https://arxiv.org/abs/2209.09889
+
+These papers make clear that integral-Burau congruence subgroups are an
+established topic. T70 adds no competing novelty claim. It records the exact
+ultrametric and sofic consequences of the repository's faithful
+matrix-plus-exponent refinement.
+
+## Stochastic Resonance and Infinite Dimensions
+
+- Luca Gammaitoni, Peter Hanggi, Peter Jung, and Fabio Marchesoni,
+  "Stochastic resonance," *Reviews of Modern Physics* 70 (1998), 223-287.
+  https://doi.org/10.1103/RevModPhys.70.223
+- J. J. Collins, C. C. Chow, and T. T. Imhoff, "Aperiodic stochastic
+  resonance in excitable systems," *Physical Review E* 52 (1995), R3321.
+  https://doi.org/10.1103/PhysRevE.52.R3321
+- Nils Berglund and Rita Nader, "Stochastic resonance in stochastic PDEs."
+  https://arxiv.org/abs/2107.07292
+- Nils Berglund, Giacomo Di Gesu, and Hendrik Weber, "An Eyring-Kramers law
+  for the stochastic Allen-Cahn equation in dimension two."
+  https://arxiv.org/abs/1604.05742
+- Valerio Lucarini, "Stochastic resonance for non-equilibrium systems."
+  https://arxiv.org/abs/1910.05048
+
+T72 is only the analytic two-state linear-response calculation. Berglund and
+Nader provide the rigorous infinite-dimensional result for a periodic
+two-branch SPDE. C55 asks for substantially more: collision-free
+braid-labelled sectors and retention of noncommuting transition order.
+
+## Historical Project Provenance
+
+- Ravi Andrew Bajaj, "Algorithm interpolating between alternation and
+  randomness," MathOverflow (2014).
+  https://mathoverflow.net/questions/191353/
+- Ravi Andrew Bajaj, "Stochastic Resonance in Infinite Dimensions,"
+  MathOverflow (2015).
+  https://mathoverflow.net/questions/193621/
+- Ravi Andrew Bajaj, answer to "Probabilistic knot theory," MathOverflow
+  (2015).
+  https://mathoverflow.net/questions/3400/probabilistic-knot-theory/204336
+
+The 2015 probabilistic-knot answer already proposed independent Brownian
+matrix entries, planar non-Hermitian eigenvalues, logarithmic repulsion, and
+spectral trajectories as random braids. These links document project
+provenance; they are not cited as proofs of the repository theorems.
+
+## Representation-Theory Foundation
+
+- Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex
+  Schwendner, Dmitry Vaintrob, and Elena Yudovina, *Introduction to
+  Representation Theory*.
+  https://math.mit.edu/~etingof/reprbook.pdf
+
+The text supports the foundational use of representations, characters,
+tensor products, and symmetric-group representations. It does not cover
+braid groups, braid monodromy, Hecke algebras, or anyon representations, so
+those topics require separate primary sources.
+
+## Infinite Tail Dependencies
+
+- Stephen Yablo, "Paradox without Self-Reference" (1993).
+  https://www.mit.edu/~yablo/pwsr.pdf
+
+T75 is a direct finite-truncation corollary of Yablo's construction. The
+repository uses it only to expose a bounded-horizon compatibility failure.
+It supplies no knot, braid, Ginibre, or stochastic theorem.
+
+## Alexander Congruence and Habiro-Frobenius Direction
+
+- Stavros Garoufalidis and Campbell Wheeler, "A lift of the colored Jones
+  polynomial of a knot" (2026).
+  https://arxiv.org/abs/2603.01619
+- Stavros Garoufalidis and Thang T. Q. Le, "Asymptotics of the colored Jones
+  function of a knot" (2005).
+  https://arxiv.org/abs/math/0508100
+
+T76 uses only standard Alexander-module and Nakayama arguments. The recent
+Garoufalidis-Wheeler construction supplies a Frobenius-compatible Habiro-ring
+setting for C56, but does not establish a prime-knot detector. Habiro
+cyclotomic structure should not be conflated with the identically trivial
+`(p,t-1)` Alexander-module tower.
+
+## Gold Learning and Categorial Grammars
+
+- E. Mark Gold, "Language identification in the limit" (1967).
+  https://doi.org/10.1016/S0019-9958(67)91165-5
+- Makoto Kanazawa, *Learnable Classes of Categorial Grammars* (1998).
+- Gabriel D. Carroll, *Formal Properties of Categorial Grammars* (2005).
+  https://www.math.harvard.edu/media/gabriel_carroll.pdf
+- Alexander Clark and Remi Eyraud, "Polynomial identification in the limit
+  of substitutable context-free languages" (2007).
+  https://www.jmlr.org/papers/v8/clark07a.html
+- Maxim Vishnikin and Alexander Okhotin, "Categorial grammars with unique
+  category assignment" (2025).
+  https://arxiv.org/abs/2505.14559
+
+T77 is the elementary fixed-finite-shadow specialization of Gold learning,
+not a new categorial-grammar result. Kanazawa's `k` bounds categories per
+terminal. Carroll explains the fixed-`k` learnability framework. Vishnikin
+and Okhotin establish an expressive homomorphic encoding result at `k=1`;
+they do not transfer Gold learnability to unrestricted braid languages.
+
+## Surface-Growth Superconcentration
+
+- Sourav Chatterjee, "Superconcentration in surface growth" (2022).
+  https://arxiv.org/abs/2103.09199
+
+Chatterjee proves a superconcentration/subroughness equivalence for a
+specified class of random surface-growth models. T78 is only the standard
+finite exchangeable covariance identity. C58 asks whether a collision-stopped
+spectral pair-angle field can ever be shown to satisfy a comparable theorem;
+none of Chatterjee's dynamical hypotheses are assumed without proof.
+
+## Berkovich Analytic Geometry
+
+- Takumi Murayama, live notes from Mattias Jonsson's course, *Topics in
+  Algebraic Geometry: Berkovich Spaces*.
+  https://www.math.purdue.edu/~murayama/Berkovich.pdf
+- Matthew Baker and Robert Rumely, *Potential Theory and Dynamics on the
+  Berkovich Projective Line* (2010).
+  https://doi.org/10.1090/surv/159
+
+The course notes supply the multiplicative-seminorm definition, the
+Berkovich closed-disc tree, residue-field examples, and spectral-radius
+background. T79 is the elementary open-disc unit consequence of
+`Delta_K(1)=+-1`; it does not claim a new Berkovich theorem or a stronger
+knot invariant.
+
+## Circular Dyson Paths, Brownian Winding, and Kinetic Cells
+
+- Wouter Buijsman, "Efficient circular Dyson Brownian motion algorithm,"
+  *Physical Review Research* 6, 023264 (2024).
+  https://arxiv.org/abs/2309.07457
+- Osama Abuzaid, Vivian Olsiewski Healey, and Eveliina Peltola,
+  "Large deviations of Dyson Brownian motion on the circle and multiradial
+  SLE(0+)" (2025).
+  https://arxiv.org/abs/2407.13762
+- J. H. Hannay, "Winding number correlation for a Brownian loop in a plane,"
+  *Journal of Physics A* 52, 065001 (2019).
+  https://arxiv.org/abs/1809.08122
+- Haim Kaplan, Natan Rubin, and Micha Sharir, "A kinetic triangulation
+  scheme for moving points in the plane," *Computational Geometry* 44
+  (2011), 191-205.
+  https://doi.org/10.1016/j.comgeo.2010.11.001
+
+Buijsman's algorithm is an endpoint-evolution baseline when intermediate
+dynamics are not needed. It does not recover braid history from endpoint
+ranks. Abuzaid, Olsiewski Healey, and Peltola prove a path LDP in an ordered
+cyclic chamber; the transverse braid-valued lift in C59 is not part of their
+result. Hannay's infinite marginal second moment forces the T81 correction
+to the T78 application domain. Kinetic triangulation supports the sparse
+local data structure in C60, not its braid-reconstruction claim.
+
+## Twin Primes, ZDDs, and Noise Boundaries
+
+- D. H. J. Polymath, "Variants of the Selberg sieve, and bounded intervals
+  containing many primes," *Research in the Mathematical Sciences* 1
+  (2014).
+  https://arxiv.org/abs/1407.4897
+- Ben Lynn, "Families and ZDDs."
+  https://crypto.stanford.edu/pbc/notes/zdd/
+- Boris Tsirelson, "Noise as a Boolean algebra of sigma-fields,"
+  *Annals of Probability* 42 (2014), 311-353.
+  https://arxiv.org/abs/1111.7270
+- Oded Schramm and Stanislav Smirnov, "On the scaling limits of planar
+  percolation," *Annals of Probability* 39 (2011), 1768-1814.
+  https://arxiv.org/abs/1101.5820
+
+T83 is a reversible `T(2,n)` translation and T84 transfers Polymath8b's
+unconditional `H_1<=246` theorem; neither proves twin primes. The ZDD notes
+support the exact finite set-family representation in T85. ZDD sparsity does
+not imply Tsirelson blackness: a black-noise claim requires the local
+sigma-field factorization and trivial linear sector established in the
+noise literature.
+
+## Dependency Locality, Bellman, Shocks, and Semiclassics
+
+- Himanshu Yadav, Stefan L. Frank, Richard Futrell, and Samar Husain,
+  "Revisiting processing complexity of nested and cross-serial
+  dependencies," *Glossa Psycholinguistics* 4(1), 2025.
+  https://doi.org/10.5070/G6011209162
+- F. G. Friedlander and M. Joshi, *Introduction to the Theory of
+  Distributions*, second edition, Cambridge University Press, 1998.
+- Michael Hitrik and Johannes Sjostrand, "Non-selfadjoint perturbations of
+  selfadjoint operators in 2 dimensions II. Vanishing averages."
+  https://arxiv.org/abs/math/0312222
+- Michael Hitrik and Karel Pravda-Starov, "Eigenvalues and subelliptic
+  estimates for non-selfadjoint semiclassical operators with double
+  characteristics."
+  https://arxiv.org/abs/1105.4801
+- Tamara Grava and Christian Klein, "Numerical solution of the small
+  dispersion limit of Korteweg-de Vries and Whitham equations."
+  https://arxiv.org/abs/math-ph/0511011
+- TCCA, "TETRA security disclosures," updated August 2025.
+  https://tcca.info/tetra/tetra-documentation/research_disclosures/
+
+Yadav et al. support a locality/retention interpretation rather than an
+intrinsic cost for crossings. T87 is an abstract queue/stack theorem, not a
+human-processing model. Friedlander-Joshi supplies the weak and microlocal
+language for T90. Hitrik's work motivates the non-selfadjoint semiclassical
+boundary but does not apply until an operator, symbol, and scale are fixed.
+Small-dispersion KdV motivates C65; pure KdV remains isospectral.

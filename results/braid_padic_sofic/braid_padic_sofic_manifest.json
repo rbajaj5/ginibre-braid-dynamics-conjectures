@@ -1,0 +1,19 @@
+{
+  "generated_utc": "2026-07-28T01:51:38.084302+00:00",
+  "generator": "scripts/check_braid_padic_sofic.py",
+  "arithmetic": "exact_integer_and_fraction",
+  "artifacts": {
+    "braid_padic_distance_fixtures.csv": {
+      "sha256": "f56fc5512f24c8d66e9883d93f18ae2767f4343c026f1524034def1139074608",
+      "bytes": 1215
+    },
+    "braid_congruence_quotient_levels.csv": {
+      "sha256": "ad872ad7d2d772c4c1ab74831926d28f141a446ff8c3fe8e41eb2c314f0aec20",
+      "bytes": 1007
+    },
+    "BRAID_PADIC_SOFIC_REPORT.md": {
+      "sha256": "7f6b3520e44b2bb8c36fc9095fff3636b1080ab9f6f22d6f1d742c851894c4db",
+      "bytes": 3159
+    }
+  }
+}

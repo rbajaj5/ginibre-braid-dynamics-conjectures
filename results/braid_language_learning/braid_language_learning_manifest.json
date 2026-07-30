@@ -1,0 +1,14 @@
+{
+  "generated_utc": "2026-07-28T03:01:13.417466+00:00",
+  "generator": "scripts/check_braid_language_learning.py",
+  "artifacts": {
+    "finite_shadow_learning_bounds.csv": {
+      "sha256": "20b6265f0e3d7cca9307d228d20b8fea3526212ee8d9fa9ee62fd042d68acaaa",
+      "bytes": 282
+    },
+    "BRAID_LANGUAGE_LEARNING_REPORT.md": {
+      "sha256": "567029677b72862dc70f37086054235abfe029310d3baa6f4ddd69868b515d90",
+      "bytes": 575
+    }
+  }
+}

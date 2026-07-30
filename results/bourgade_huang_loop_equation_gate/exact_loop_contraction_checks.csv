@@ -1,0 +1,2 @@
+fixture,ordered_derivative_sum,contracted_formula,ordered_sum_matches_m2_plus_trace_g2,all_normalized_trace_entry_derivatives_match,divided_difference_derivative,divided_difference_trace_formula,divided_difference_identity_matches,arithmetic
+rational_3x3_loop_contraction,-3770/35721,-3770/35721,True,True,5974/349461,5974/349461,True,exact_rational

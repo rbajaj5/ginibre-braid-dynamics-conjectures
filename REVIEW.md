@@ -123,6 +123,22 @@ privately supplied email address. The address is intentionally not stored here.
     discriminant argument, overlap covariance, and braid exponent-sum tails;
     Yabuoku already supplies the reciprocal-Vandermonde martingale and time
     change, so novelty must remain provisional.
+62. Verify T60's Rasmussen-`s`, Alexander-span, and Lee-filtration
+    normalizations for both positive-B3 families.
+63. Check that T61 uses the same winding/longitudinal cable coefficient in
+    both Pardon's bound and the satellite Alexander substitution.
+64. Determine whether the C50 `T(3,n)` distortion question has been resolved
+    or explicitly posed in literature not found by the targeted search.
+65. Keep KKT claims limited to convex local subproblems; no local optimizer
+    certifies global minimal distortion or knot equivalence.
+66. Check T62's length integral, arclength-antipodal pair, and containing-ball
+    diameter, including the factor `pi n/4`.
+67. Check the auxiliary intrinsic-distance choices, endpoint chords, and
+    elimination of `x=(R-r)/r`; confirm that every result is stated only for
+    the displayed torus-of-revolution family.
+68. Search independently for the exact uniform-in-aspect-ratio T62 inequality
+    before assigning any literature-novelty label stronger than
+    `not_established`.
 
 ## Suggested Review Output
 

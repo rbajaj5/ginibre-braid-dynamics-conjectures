@@ -1,0 +1,14 @@
+{
+  "python_executable": "C:\\Users\\anaxe\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "python_version": "3.12.10",
+  "torch_version": "2.12.0.dev20260408+cu128",
+  "torch_cuda_is_available": true,
+  "torch_cuda_version": "12.8",
+  "selected_device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "nvidia_smi": "NVIDIA GeForce RTX 5070 Ti Laptop GPU, 577.13, 12227 MiB, 0 MiB, 0 %",
+  "actor_state": "persistent batched 2x2 int64 matrices",
+  "mailbox": "ordered primitive-curve and integer-power tensors",
+  "react_backend": "PyTorch CUDA elementwise exact integer arithmetic",
+  "cpu_oracle": "Python arbitrary-precision integer matrices"
+}

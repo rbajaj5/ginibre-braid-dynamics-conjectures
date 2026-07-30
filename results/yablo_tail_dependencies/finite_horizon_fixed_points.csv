@@ -1,0 +1,17 @@
+horizon,fixed_point,fixed_point_count,compatible_with_previous
+1,1,1,
+2,01,1,False
+3,001,1,False
+4,0001,1,False
+5,00001,1,False
+6,000001,1,False
+7,0000001,1,False
+8,00000001,1,False
+9,000000001,1,False
+10,0000000001,1,False
+11,00000000001,1,False
+12,000000000001,1,False
+13,0000000000001,,False
+14,00000000000001,,False
+15,000000000000001,,False
+16,0000000000000001,,False

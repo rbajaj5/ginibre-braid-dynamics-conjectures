@@ -1,0 +1,38 @@
+{
+  "input": "results\\c50_gpu_isotopy_extended_q\\c50_gpu_isotopy_runs.csv",
+  "rows": 896,
+  "tokens_per_row": 14,
+  "vocabulary_size": 72,
+  "topic_count_candidates": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "selected_topic_count": 2,
+  "selection_rule": "minimum mean leave-one-q-value-out perplexity",
+  "raw_topic_covariance_smallest_eigenvalue": -1.3877787807814457e-17,
+  "topic_covariance_is_singular_by_simplex_closure": true,
+  "ilr_dimension": 1,
+  "topic_covariance_shrinkage": 0.0,
+  "joint_covariance_shrinkage": 0.0036227316152845713,
+  "strongest_descriptive_ilr_covariate_association": {
+    "ilr_coordinate": 1,
+    "covariate": "final_sampled_distortion",
+    "spearman_correlation": -0.7584119133260572,
+    "nominal_p_value_descriptive_only": 2.2364456899842904e-168
+  },
+  "maximum_topic_mahalanobis_squared": 2.011232312929155,
+  "maximum_joint_mahalanobis_squared": 24.245569215123325,
+  "claims": {
+    "causal": false,
+    "knot_classification": false,
+    "c50_status_changed": false,
+    "outliers_are_counterexamples": false
+  },
+  "versions": {
+    "numpy": "2.4.4",
+    "sklearn": "1.8.0"
+  }
+}

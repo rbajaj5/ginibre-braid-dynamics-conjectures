@@ -1,0 +1,4 @@
+fixture,strand_count,local_dimension,matrix_dimension,failure_count,all_infinitesimal_braid_relations_hold,status
+swap_V2_n3,3,2,8,0,True,exact_integer_matrix_check
+swap_V2_n4,4,2,16,0,True,exact_integer_matrix_check
+swap_V3_n3,3,3,27,0,True,exact_integer_matrix_check

@@ -1,0 +1,6 @@
+stage,spectral_cutoff,elapsed_seconds
+nested_gff_generation,,0.1310667999787256
+flow_integration_and_diagnostics,8,0.4679140000080224
+flow_integration_and_diagnostics,16,0.44213959999615327
+flow_integration_and_diagnostics,32,0.4518862000259105
+flow_integration_and_diagnostics,48,0.4678033000091091

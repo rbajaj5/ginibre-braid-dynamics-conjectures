@@ -1,0 +1,45 @@
+{
+  "fixture_count": 3,
+  "same_eigenvalues": true,
+  "same_zero_regulator_hermitization_determinant": true,
+  "different_diagonal_overlaps": true,
+  "different_hermitized_second_moments": true,
+  "different_regulated_resolvent_traces": true,
+  "eigenvalue_only_closure_status": "obstructed",
+  "asymptotic_claim": false,
+  "new_literature_theorem_claimed": false,
+  "simulation_used": false,
+  "gpu_used": false,
+  "fixture": "X_a=[[1,a],[0,2]], a in {0,1,2}",
+  "center_z": "0",
+  "regulator_w": "3",
+  "conclusion": "eigenvalues alone do not determine eigenvector overlaps, Hermitized second moments, or regulated Hermitized resolvents",
+  "scope": "finite exact counterexample to a proposed state-space closure; not an asymptotic random-matrix theorem",
+  "sources": [
+    {
+      "authors": [
+        "J. Feinberg",
+        "A. Zee"
+      ],
+      "title": "Non-Hermitean Random Matrix Theory: method of hermitization",
+      "arxiv": "cond-mat/9703087"
+    },
+    {
+      "authors": [
+        "Paul Bourgade",
+        "Guillaume Dubach"
+      ],
+      "title": "The distribution of overlaps between eigenvectors of Ginibre matrices",
+      "arxiv": "1801.01219"
+    },
+    {
+      "authors": [
+        "Syota Esaki",
+        "Makoto Katori",
+        "Satoshi Yabuoku"
+      ],
+      "title": "Eigenvalues, eigenvector-overlaps, and regularized Fuglede-Kadison determinant of the non-Hermitian matrix-valued Brownian motion",
+      "arxiv": "2306.00300"
+    }
+  ]
+}

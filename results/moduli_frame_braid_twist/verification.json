@@ -1,0 +1,81 @@
+{
+  "status": "pass",
+  "frame_group": "SL(2,R) subset of GL+(2,R)",
+  "configuration_points": 4,
+  "pair_rows": 30,
+  "maximum_pair_winding_error": 3.1086244689504383e-15,
+  "minimum_pair_distance": 1.0955747355363792,
+  "b3_full_twist_word": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    2
+  ],
+  "b3_burau_parameter": 2,
+  "b3_full_twist_burau_matrix": [
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      8
+    ]
+  ],
+  "b3_full_twist_commutes_with_sigma_1": true,
+  "b3_full_twist_commutes_with_sigma_2": true,
+  "word_checks": [
+    {
+      "strand_count": 2,
+      "word_length": 2,
+      "expected_word_length": 2,
+      "exponent_sum": 2,
+      "expected_exponent_sum": 2
+    },
+    {
+      "strand_count": 3,
+      "word_length": 6,
+      "expected_word_length": 6,
+      "exponent_sum": 6,
+      "expected_exponent_sum": 6
+    },
+    {
+      "strand_count": 4,
+      "word_length": 12,
+      "expected_word_length": 12,
+      "exponent_sum": 12,
+      "expected_exponent_sum": 12
+    },
+    {
+      "strand_count": 5,
+      "word_length": 20,
+      "expected_word_length": 20,
+      "exponent_sum": 20,
+      "expected_exponent_sum": 20
+    },
+    {
+      "strand_count": 6,
+      "word_length": 30,
+      "expected_word_length": 30,
+      "exponent_sum": 30,
+      "expected_exponent_sum": 30
+    },
+    {
+      "strand_count": 7,
+      "word_length": 42,
+      "expected_word_length": 42,
+      "exponent_sum": 42,
+      "expected_exponent_sum": 42
+    },
+    {
+      "strand_count": 8,
+      "word_length": 56,
+      "expected_word_length": 56,
+      "exponent_sum": 56,
+      "expected_exponent_sum": 56
+    }
+  ],
+  "claim_scope": "regression fixtures for a standard-results topological proof; not an orbit-closure or measure-rigidity computation"
+}

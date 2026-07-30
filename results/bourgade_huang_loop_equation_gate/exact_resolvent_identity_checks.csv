@@ -1,0 +1,2 @@
+fixture,spectral_parameter,update_size,first_derivative_inverse_equation_zero,second_derivative_inverse_equation_zero,woodbury_matches_direct_inverse,normalized_trace_derivative_matches,normalized_trace_derivative,arithmetic
+rational_symmetric_3x3_offdiagonal_update,-1,2/5,True,True,True,True,166/3969,exact_rational

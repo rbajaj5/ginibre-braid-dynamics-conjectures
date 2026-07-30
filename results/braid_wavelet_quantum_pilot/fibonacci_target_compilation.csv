@@ -1,0 +1,41 @@
+corpus,target_gate,rank,projective_unitary_distance,raw_word,raw_word_length,reduced_word,reduced_word_length,probe_only
+signed_exhaustive,identity,1,0.0,-2 -2 -2 -2 2 2 2 2,8,,0,True
+signed_exhaustive,identity,2,0.0,-2 -2 -2 -1 -2 1 -2 -1,8,-2 -2 -2 -1 -2 1 -2 -1,8,True
+signed_exhaustive,identity,3,0.0,-2 -2 -1 -2 -2 -2 2 -1,8,-2 -2 -1 -2 -2 -1,6,True
+signed_exhaustive,identity,4,0.0,-2 -2 -1 -2 1 1 2 1,8,-2 -2 -1 -2 1 1 2 1,8,True
+signed_exhaustive,identity,5,0.0,-2 -2 -1 -2 1 2 1 2,8,-2 -2 -1 -2 1 2 1 2,8,True
+signed_exhaustive,identity,6,0.0,-2 1 -2 -1 -2 -2 -2 -1,8,-2 1 -2 -1 -2 -2 -2 -1,8,True
+signed_exhaustive,identity,7,0.0,-2 1 -2 -1 -2 1 2 2,8,-2 1 -2 -1 -2 1 2 2,8,True
+signed_exhaustive,identity,8,0.0,-2 1 -2 2 2 1 -2 -1,8,-2 1 2 1 -2 -1,6,True
+signed_exhaustive,identity,9,0.0,-2 1 1 2 1 -2 -2 -1,8,-2 1 1 2 1 -2 -2 -1,8,True
+signed_exhaustive,identity,10,0.0,-2 1 1 2 1 1 2 2,8,-2 1 1 2 1 1 2 2,8,True
+signed_exhaustive,pauli_x,1,0.09168252348899841,-2 -2 -2 -2 1 1 1 -2,8,-2 -2 -2 -2 1 1 1 -2,8,True
+signed_exhaustive,pauli_x,2,0.09168285131454468,-2 1 1 1 -2 -2 -2 -2,8,-2 1 1 1 -2 -2 -2 -2,8,True
+signed_exhaustive,pauli_x,3,0.09168480336666107,2 -1 -1 -1 2 2 2 2,8,2 -1 -1 -1 2 2 2 2,8,True
+signed_exhaustive,pauli_x,4,0.09168480336666107,2 2 2 2 -1 -1 -1 2,8,2 2 2 2 -1 -1 -1 2,8,True
+signed_exhaustive,pauli_x,5,0.1848158985376358,-2 1 -2 1 -2 -2 -2 2,8,-2 1 -2 1 -2 -2,6,True
+signed_exhaustive,pauli_x,6,0.18481606245040894,-2 -2 2 -2 1 -2 1 -2,8,-2 -2 1 -2 1 -2,6,True
+signed_exhaustive,pauli_x,7,0.18481606245040894,-2 1 1 2 2 2 1 -2,8,-2 1 1 2 2 2 1 -2,8,True
+signed_exhaustive,pauli_x,8,0.18481606245040894,1 2 -1 -2 -2 1 -2 -2,8,1 2 -1 -2 -2 1 -2 -2,8,True
+signed_exhaustive,pauli_x,9,0.18481622636318207,-2 1 -2 1 1 2 2 1,8,-2 1 -2 1 1 2 2 1,8,True
+signed_exhaustive,pauli_x,10,0.18481622636318207,-2 1 1 2 -1 -2 -2 -2,8,-2 1 1 2 -1 -2 -2 -2,8,True
+signed_exhaustive,hadamard,1,0.14743688702583313,-2 -2 2 1 1 2 -2 -2,8,-2 1 1 -2,4,True
+signed_exhaustive,hadamard,2,0.14743708074092865,-2 -2 -1 2 2 -2 2 1,8,-2 -2 -1 2 2 1,6,True
+signed_exhaustive,hadamard,3,0.14743708074092865,-2 -2 1 2 1 -2 1 -2,8,-2 -2 1 2 1 -2 1 -2,8,True
+signed_exhaustive,hadamard,4,0.14743708074092865,-2 1 1 1 1 2 1 1,8,-2 1 1 1 1 2 1 1,8,True
+signed_exhaustive,hadamard,5,0.14743708074092865,-2 1 1 1 2 1 2 1,8,-2 1 1 1 2 1 2 1,8,True
+signed_exhaustive,hadamard,6,0.14743708074092865,-2 1 1 1 2 2 1 2,8,-2 1 1 1 2 2 1 2,8,True
+signed_exhaustive,hadamard,7,0.14743708074092865,-2 1 1 2 1 2 2 1,8,-2 1 1 2 1 2 2 1,8,True
+signed_exhaustive,hadamard,8,0.14743708074092865,1 -2 -2 -2 -2 -2 -2 1,8,1 -2 -2 -2 -2 -2 -2 1,8,True
+signed_exhaustive,hadamard,9,0.14743708074092865,1 2 1 1 -2 -2 -2 -1,8,1 2 1 1 -2 -2 -2 -1,8,True
+signed_exhaustive,hadamard,10,0.14743708074092865,1 2 1 1 -2 1 2 2,8,1 2 1 1 -2 1 2 2,8,True
+signed_exhaustive,phase_t,1,0.16622266173362732,1 1 -2 2 1 1 1 1,8,1 1 1 1 1 1,6,True
+signed_exhaustive,phase_t,2,0.16622284054756165,-2 -1 -2 -2 -2 -2 1 2,8,-2 -1 -2 -2 -2 -2 1 2,8,True
+signed_exhaustive,phase_t,3,0.16622284054756165,1 2 1 -2 -2 -2 1 2,8,1 2 1 -2 -2 -2 1 2,8,True
+signed_exhaustive,phase_t,4,0.16622284054756165,2 -2 2 1 -2 -2 1 2,8,2 1 -2 -2 1 2,6,True
+signed_exhaustive,phase_t,5,0.16622284054756165,2 1 -2 -2 -2 1 2 1,8,2 1 -2 -2 -2 1 2 1,8,True
+signed_exhaustive,phase_t,6,0.16622301936149597,-1 -2 -1 -2 -2 -2 1 2,8,-1 -2 -1 -2 -2 -2 1 2,8,True
+signed_exhaustive,phase_t,7,0.16622301936149597,-1 -2 2 2 1 -2 1 2,8,-1 2 1 -2 1 2,6,True
+signed_exhaustive,phase_t,8,0.16622301936149597,-1 -2 2 2 1 1 2 -1,8,-1 2 1 1 2 -1,6,True
+signed_exhaustive,phase_t,9,0.16622301936149597,-1 2 1 -2 -2 1 2 1,8,-1 2 1 -2 -2 1 2 1,8,True
+signed_exhaustive,phase_t,10,0.16622301936149597,1 1 -2 -1 -1 -2 1 1,8,1 1 -2 -1 -1 -2 1 1,8,True

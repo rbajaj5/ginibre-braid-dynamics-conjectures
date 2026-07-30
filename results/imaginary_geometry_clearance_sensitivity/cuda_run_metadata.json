@@ -1,0 +1,26 @@
+{
+  "backend": "PyTorch CUDA",
+  "cuda_required": true,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "torch_version": "2.12.0.dev20260408+cu128",
+  "seeds": 512,
+  "grid_size": 128,
+  "cutoffs": [
+    8,
+    16,
+    32,
+    48
+  ],
+  "steps": 384,
+  "chi_values": [
+    0.7,
+    1.0,
+    1.4
+  ],
+  "angle_spreads": [
+    0.25,
+    0.45,
+    0.7
+  ],
+  "paired_realizations_across_configurations": true
+}

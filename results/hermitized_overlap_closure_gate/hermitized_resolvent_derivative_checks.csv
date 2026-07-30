@@ -1,0 +1,2 @@
+arithmetic,coupling_a,center_z,regulator_w,first_derivative_inverse_equation_zero,second_derivative_inverse_equation_zero,zero_regulator_block_inverse_matches,normalized_trace_resolvent,normalized_trace_first_derivative,normalized_trace_second_derivative
+exact_rational,2,1/3,4,True,True,True,-2007/5738,1739367/16462322,-15804546741/94460803636

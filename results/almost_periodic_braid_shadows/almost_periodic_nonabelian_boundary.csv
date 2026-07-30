@@ -1,0 +1,2 @@
+fixture,braid_word,is_pure,pair_winding_12,pair_winding_13,pair_winding_23,pair_winding_mod_3,matrix_00,matrix_01,matrix_10,matrix_11,matrix_trace,mapping_class_shadow,abelian_shadow_detects,nonabelian_matrix_detects
+pure_commutator_sigma1sq_sigma2sq,1 1 2 2 -1 -1 -2 -2,True,0,0,0,0 0 0,13,8,8,5,18,hyperbolic_pseudo_anosov_shadow,False,True

@@ -1,0 +1,6 @@
+paper_component,paper_status,role,braid_transfer
+sectorial_shifted_rays,proved,"avoid collisions, the real axis, and the principal-branch cut while separation grows linearly","analytic continuation control, not a stochastic braid path"
+square_free_derivative_reduction,proved,reduce the PDE hierarchy to a finite radial block system,a possible closure template; no winding observable included
+spectral_gap_and_volterra_contraction,proved,construct one normalized holomorphic solution per sign sector,uniqueness at infinity; no path-law uniqueness follows
+beta_2_mixed_vandermonde_gauge,proved,reduce the deformed system to a scalar A-type CMS system,explicit scalar collision exponents are integral
+beta_2_bulk_and_edge_bases,proved,plane-wave rational factors in bulk and Airy determinant factors at the edge,displayed scalar branches are single-valued; no nontrivial scalar collision phase

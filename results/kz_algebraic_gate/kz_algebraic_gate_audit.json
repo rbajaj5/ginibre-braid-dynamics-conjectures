@@ -1,0 +1,11 @@
+{
+  "all_positive_relations_pass": true,
+  "all_positive_flatness_checks_pass": true,
+  "negative_control_rejected": true,
+  "all_collision_channel_checks_pass": true,
+  "simulation_used": false,
+  "floating_point_used_for_proof_checks": false,
+  "constructive_qft_claim": false,
+  "string_theory_claim": "worldsheet_CFT_and_topological_string_research_interface_only",
+  "novelty_status": "implementation_and_scope_audit_of_standard_results"
+}

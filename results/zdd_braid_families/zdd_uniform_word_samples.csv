@@ -1,0 +1,7 @@
+word_length,accepted_family_count,sample_rank,sample_word,sample_shadow_is_identity
+2,8,5,-1 1,True
+4,96,15,-2 2 1 1,True
+6,1408,48,-2 -2 -1 -2 -2 -1,True
+8,22016,13353,-1 2 -1 1 -1 -1 -2 1,True
+10,350208,314254,1 -1 2 2 1 2 2 2 2 -1,True
+12,5595136,2113742,2 -1 -2 -2 -1 -1 -1 1 1 -2 1 -1,True

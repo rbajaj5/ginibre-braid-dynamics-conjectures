@@ -1,0 +1,59 @@
+{
+  "event_boundary": {
+    "measure_theoretic_event": "measurable subset of a sample space",
+    "discrete_simulation_event": "state-changing occurrence at a time",
+    "simulation_is_proof": false
+  },
+  "smith_fixture": {
+    "processing_times": {
+      "A": 100.0,
+      "B": 1.0,
+      "C": 2.0
+    },
+    "weights": {
+      "A": 3.0,
+      "B": 2.0,
+      "C": 1.0
+    },
+    "score_descending_order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "smith_order": [
+      "B",
+      "C",
+      "A"
+    ],
+    "score_descending_cost": 605.0,
+    "smith_cost": 314.0,
+    "improvement_fraction": 0.4809917355371901,
+    "exhaustive_minimum_order": [
+      "B",
+      "C",
+      "A"
+    ],
+    "exhaustive_minimum_cost": 314.0,
+    "passed": true
+  },
+  "mg1_fixture": {
+    "arrival_rate": 0.6,
+    "shared_service_mean": 1.0,
+    "max_simulation_relative_error": 0.012381500383793044,
+    "exact_wait_increases_with_second_moment": true,
+    "simulation_is_regression_only": true
+  },
+  "service_meta_measure_fixture": {
+    "meta_law": "equal mixture of dirac_0.5 and dirac_1.4",
+    "frozen_environment_mean_wait": 1.8910714285714278,
+    "jobwise_mixture_mean_wait": 0.7709302325581393,
+    "frozen_exceeds_mixture": true,
+    "uniform_measure_on_all_service_laws_assumed": false
+  },
+  "policy_boundary": {
+    "boltzmann_allocation_is_queue_discipline": false,
+    "known_single_server_sizes": "Smith or SPT/SRPT-type analysis",
+    "unknown_or_multiserver_sizes": "separate stochastic scheduling model",
+    "current_research_queue_has_runtime_model": false
+  }
+}

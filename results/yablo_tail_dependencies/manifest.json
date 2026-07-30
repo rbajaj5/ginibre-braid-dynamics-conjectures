@@ -1,0 +1,7 @@
+{
+  "artifacts": {
+    "YABLO_TAIL_DEPENDENCY_REPORT.md": "ac6e6dfd6cacc9a9d7e4035ff9c555fd71c02fd63e1f80457f107f052bc1efec",
+    "finite_horizon_fixed_points.csv": "a29f16bc5ca91837d5d3733860dafb2c2d53d15a1214d847ef39b84a504765dd"
+  },
+  "generator": "scripts/check_yablo_tail_dependencies.py"
+}

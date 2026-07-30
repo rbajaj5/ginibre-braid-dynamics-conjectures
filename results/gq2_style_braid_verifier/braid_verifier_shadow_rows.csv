@@ -1,0 +1,73 @@
+fixture,left_word,right_word,prime,level,modulus,finite_shadow_equal,falsifies_braid_equality,exact_b3_equal,soundness_check
+braid_relation,1 2 1,2 1 2,2,1,2,True,False,True,True
+braid_relation,1 2 1,2 1 2,3,1,3,True,False,True,True
+braid_relation,1 2 1,2 1 2,2,2,4,True,False,True,True
+braid_relation,1 2 1,2 1 2,5,1,5,True,False,True,True
+braid_relation,1 2 1,2 1 2,2,3,8,True,False,True,True
+braid_relation,1 2 1,2 1 2,3,2,9,True,False,True,True
+braid_relation,1 2 1,2 1 2,2,4,16,True,False,True,True
+braid_relation,1 2 1,2 1 2,5,2,25,True,False,True,True
+braid_relation,1 2 1,2 1 2,3,3,27,True,False,True,True
+braid_relation,1 2 1,2 1 2,3,4,81,True,False,True,True
+braid_relation,1 2 1,2 1 2,5,3,125,True,False,True,True
+braid_relation,1 2 1,2 1 2,5,4,625,True,False,True,True
+inverse_cancellation,1 -1,,2,1,2,True,False,True,True
+inverse_cancellation,1 -1,,3,1,3,True,False,True,True
+inverse_cancellation,1 -1,,2,2,4,True,False,True,True
+inverse_cancellation,1 -1,,5,1,5,True,False,True,True
+inverse_cancellation,1 -1,,2,3,8,True,False,True,True
+inverse_cancellation,1 -1,,3,2,9,True,False,True,True
+inverse_cancellation,1 -1,,2,4,16,True,False,True,True
+inverse_cancellation,1 -1,,5,2,25,True,False,True,True
+inverse_cancellation,1 -1,,3,3,27,True,False,True,True
+inverse_cancellation,1 -1,,3,4,81,True,False,True,True
+inverse_cancellation,1 -1,,5,3,125,True,False,True,True
+inverse_cancellation,1 -1,,5,4,625,True,False,True,True
+false_commutation,1 2,2 1,2,1,2,False,True,False,True
+false_commutation,1 2,2 1,3,1,3,False,True,False,True
+false_commutation,1 2,2 1,2,2,4,False,True,False,True
+false_commutation,1 2,2 1,5,1,5,False,True,False,True
+false_commutation,1 2,2 1,2,3,8,False,True,False,True
+false_commutation,1 2,2 1,3,2,9,False,True,False,True
+false_commutation,1 2,2 1,2,4,16,False,True,False,True
+false_commutation,1 2,2 1,5,2,25,False,True,False,True
+false_commutation,1 2,2 1,3,3,27,False,True,False,True
+false_commutation,1 2,2 1,3,4,81,False,True,False,True
+false_commutation,1 2,2 1,5,3,125,False,True,False,True
+false_commutation,1 2,2 1,5,4,625,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,2,1,2,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,3,1,3,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,2,2,4,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,5,1,5,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,2,3,8,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,3,2,9,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,2,4,16,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,5,2,25,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,3,3,27,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,3,4,81,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,5,3,125,False,True,False,True
+commutator_vs_identity,1 2 -1 -2,,5,4,625,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,2,1,2,True,False,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,3,1,3,True,False,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,2,2,4,True,False,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,5,1,5,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,2,3,8,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,3,2,9,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,2,4,16,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,5,2,25,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,3,3,27,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,3,4,81,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,5,3,125,False,True,False,True
+central_matrix_collision,1 2 1 2 1 2 1 2 1 2 1 2,,5,4,625,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,2,1,2,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,3,1,3,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,2,2,4,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,5,1,5,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,2,3,8,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,3,2,9,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,2,4,16,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,5,2,25,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,3,3,27,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,3,4,81,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,5,3,125,False,True,False,True
+same_exponent_order_change,1 1 2 2,1 2 1 2,5,4,625,False,True,False,True

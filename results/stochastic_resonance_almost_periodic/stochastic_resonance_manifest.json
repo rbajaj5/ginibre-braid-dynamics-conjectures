@@ -1,0 +1,18 @@
+{
+  "generated_utc": "2026-07-28T02:16:13.085624+00:00",
+  "generator": "scripts/check_stochastic_resonance_almost_periodic.py",
+  "artifacts": {
+    "single_mode_noise_optima.csv": {
+      "sha256": "db7f2d476f640070cb8ab19aa166a12dd59d75a56ac36f6f337ebbddf4dcbd46",
+      "bytes": 469
+    },
+    "bohr_mode_response.csv": {
+      "sha256": "117688484a61e56d44c82e13af73bdc2d655f3cd0366a84b32c110e3b9d1680a",
+      "bytes": 2358
+    },
+    "STOCHASTIC_RESONANCE_BOHR_REPORT.md": {
+      "sha256": "dc10964efda527fa4a64efb99dd5e5f388c69272a06b3294506949b9dc743a79",
+      "bytes": 2119
+    }
+  }
+}
