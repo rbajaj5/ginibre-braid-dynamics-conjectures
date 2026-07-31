@@ -136,6 +136,9 @@ promoted to asymptotic theorems.
 - [FOURIER_WINDING_CERTIFICATE.md](FOURIER_WINDING_CERTIFICATE.md):
   a clearance-certified finite-Fourier winding gate, together with the
   maximum-radius counterexample and bounded CUDA stress-test scope.
+- [BRAID_ZERO_SHOT_COORDINATION_GATE.md](BRAID_ZERO_SHOT_COORDINATION_GATE.md):
+  an exact four-action separation of state coverage, private conventions,
+  oracle consistency, and bounded test-time protocol adaptation.
 - [CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md](CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md):
   endpoint-rank information loss, the circular-Dyson path-LDP boundary, and
   the Brownian-loop winding L2 correction.
@@ -267,6 +270,9 @@ promoted to asymptotic theorems.
 - [results/fourier_winding_certificate/FOURIER_WINDING_CERTIFICATE_REPORT.md](results/fourier_winding_certificate/FOURIER_WINDING_CERTIFICATE_REPORT.md):
   36,864 CUDA truncation comparisons testing the clearance certificate and
   the invalid maximum-radius shortcut.
+- [results/braid_zero_shot_coordination/BRAID_ZERO_SHOT_COORDINATION_REPORT.md](results/braid_zero_shot_coordination/BRAID_ZERO_SHOT_COORDINATION_REPORT.md):
+  exact convention enumeration and 131,072-pair CUDA protocol adaptation
+  results for the signed local-B3 action alphabet.
 - [results/NONLINEAR_WINDING_PERTURBATION_RESULTS.md](results/NONLINEAR_WINDING_PERTURBATION_RESULTS.md):
   deterministic checks of nonlinear reweighting bounds, Cauchy-cell tails,
   and the quartic-OU score.
@@ -445,6 +451,8 @@ promoted to asymptotic theorems.
   circle discrete-Gaussian winding, and twisted-generator checks.
 - `scripts/run_fourier_winding_certificate_gpu.py`: bounded CUDA stress test
   for finite-Fourier winding preservation under a certified clearance gate.
+- `scripts/run_braid_zero_shot_coordination_gpu.py`: bounded CUDA cross-play
+  and online convention-learning experiment over four signed B3 actions.
 - `scripts/check_nonlinear_winding_perturbations.py`: bounded Gibbs,
   Cauchy-cell tail, and quartic-OU regression fixtures.
 - `scripts/check_overlap_angular_clock_claims.py`: deterministic T51-T53

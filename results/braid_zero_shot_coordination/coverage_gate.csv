@@ -1,0 +1,6 @@
+covered_actions,action_count,grounded_success_rate
+0,4,0.0
+1,4,0.25
+2,4,0.5
+3,4,0.75
+4,4,1.0

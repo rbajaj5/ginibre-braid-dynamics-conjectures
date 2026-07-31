@@ -1,0 +1,13 @@
+{
+  "exact_convention_pairs": 576,
+  "exact_mean_cross_play": 0.25,
+  "pair_count": 131072,
+  "episodes": 64,
+  "observed_fixed_mean": 0.24920177459716797,
+  "adaptive_final_success": 1.0,
+  "adaptive_cumulative_final": 0.90625,
+  "maximum_adaptive_failures": 6,
+  "theoretical_failure_bound": 6,
+  "mean_adaptive_failures": 6.0,
+  "elapsed_seconds": 0.3608805000258144
+}
