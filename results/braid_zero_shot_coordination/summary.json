@@ -9,5 +9,5 @@
   "maximum_adaptive_failures": 6,
   "theoretical_failure_bound": 6,
   "mean_adaptive_failures": 6.0,
-  "elapsed_seconds": 0.3608805000258144
+  "elapsed_seconds": 0.386822399974335
 }
