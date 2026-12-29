@@ -13,6 +13,39 @@ The project is exploratory. It is not affiliated with the authors cited in the
 literature notes, and it does not claim that its open conjectures are new
 theorems.
 
+## Same crossings, different knots
+
+What happens if you take the same twelve moves on three strands and
+rearrange them? Follow one color from left to right. At the right edge,
+continue at the left edge **on the same row**. In both diagrams you will
+trace a single knot.
+
+![Two three-strand braids with the same signed moves in different orders](results/alexander_braids.svg)
+
+Move 1 exchanges the top two positions and move 2 exchanges the bottom two.
+The upper strand passes over for a positive move and under for a negative one.
+Both braids finish in the same order. Even the signed crossing totals for
+the three pairs of colors agree, and both knots have **determinant 25**.
+
+The Alexander polynomial tells them apart. Its span is the highest exponent
+minus the lowest exponent with a nonzero coefficient.
+
+| Braid | Coefficients from lowest to highest power | Span |
+| --- | --- | ---: |
+| A | `1, -2, 3, -4, 5, -4, 3, -2, 1` | 8 |
+| B | `-1, 3, -5, 7, -5, 3, -1` | 6 |
+
+Run `python scripts/check_alexander_closures.py` with standard Python.
+The script recovers the two words from sampled half-twists and checks the
+polynomials using exact integer arithmetic. These are controlled examples.
+How often such pairs occur in random matrix paths remains open.
+
+[See the calculation](NUMBER_THEORY_AND_PRIME_KNOTS.md#what-the-determinant-forgets)
+and [the separate short-word audit](results/alexander_closures.json).
+For a second experiment, [follow A and then retrace B](BRAID_EXCHANGE_AND_MONODROMY.md).
+Every pair of strands has zero net winding, but the order of their motions
+still shows up in the second-order term of parallel transport.
+
 ## Central Question
 
 What probability law on braid words and braid closures is induced by a
@@ -129,6 +162,7 @@ promoted to asymptotic theorems.
   and the quartic-OU score.
 - [REVIEW.md](REVIEW.md): external proof-review checklist.
 - `src/braid_stats.py`: exact word operations and canonical spectral-loop fixtures.
+- `src/alexander.py`: normalized Alexander coefficients for closed three-braid knots.
 - `src/controlled_braids.py`: finite target synthesis and bridge perturbations.
 - `scripts/check_finite_claims.py`: bounded proof and regression checks.
 - `scripts/run_controlled_braid_sandbox.py`: bounded control experiment.
@@ -148,6 +182,7 @@ Only the Python standard library is required.
 ```bash
 python -m unittest discover -s tests -v
 python scripts/check_finite_claims.py --max-word-length 8 --write-results
+python scripts/check_alexander_closures.py --max-word-length 8 --write-results
 python scripts/run_controlled_braid_sandbox.py --trials 500 --write-results
 python scripts/check_control_energy_claims.py --max-word-length 7 --write-results
 python scripts/check_moving_well_claims.py --write-results

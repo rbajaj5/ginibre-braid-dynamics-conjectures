@@ -70,6 +70,50 @@ det(K) = |2-tr(rho_-1(beta))|.
 This identity turns every validated B3 knot closure into an exact integer
 matrix statistic. It does not name the knot and does not prove primality.
 
+### What the determinant forgets
+
+The [two braids in the introduction](README.md#same-crossings-different-knots)
+have the same signed letter counts, writhe zero, seven changes of generator,
+and endpoint labels `(1,2,0)`. Their signed crossing totals for the original
+label pairs `01,02,12` are both `(-1,-3,4)`. The braids permute the labels,
+so these totals cannot be interpreted as integral pure-braid windings.
+
+Keep the indeterminate in the reduced Burau generators
+
+~~~text
+B1 = [[-t, 1], [0,  1]]
+B2 = [[ 1, 0], [t, -t]].
+~~~
+
+For their signed product `B` and writhe `w`, the numerator of the
+[Burau–Alexander formula](https://arxiv.org/abs/math/9803138) is
+`1 - tr(B) + (-t)^w`. The [implementation](src/alexander.py) removes the
+lowest monomial, divides exactly by `1+t+t^2`, centers the exponents at
+zero, and fixes the sign by requiring `Delta(1)=1`. It rejects closures
+with more than one component.
+
+~~~python
+from src.alexander import three_braid_alexander
+
+a = (1, -2, -2, -2, 1, -2, -1, 2, 2, 2, -1, 2)
+b = (-1, 2, 1, -2, -1, 2, 2, 2, 1, -2, -2, -2)
+print(three_braid_alexander(a))  # powers -4 through 4
+print(three_braid_alexander(b))  # powers -3 through 3
+~~~
+
+Both polynomials evaluate to 25 at `t=-1`. A has span eight and B has
+span six. Multiplication by a unit `+/- t^k` preserves span, so the closures
+are distinct knots. Equal Alexander polynomials alone would leave the
+question undecided.
+
+The [reproducible audit](scripts/check_alexander_closures.py) also enumerates
+all 87,381 signed three-braid words of length zero through eight. Of these,
+46,376 have one-component closures. For all 46,376, the absolute value at
+`t=-1` agrees with the existing integer trace calculation. There are 16
+determinants and 22 normalized polynomials. These count invariant values
+across raw words, which may represent the same knot many times. The two
+12-letter examples are checked separately from this enumeration.
+
 ## 3. Parity Is a Structural Check
 
 The closure of a three-braid is one-component exactly when its induced
