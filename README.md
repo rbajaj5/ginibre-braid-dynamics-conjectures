@@ -42,7 +42,12 @@ How often such pairs occur in random matrix paths remains open.
 
 [See the calculation](NUMBER_THEORY_AND_PRIME_KNOTS.md#what-the-determinant-forgets)
 and [the separate short-word audit](results/alexander_closures.json).
-For a second experiment, [follow A and then retrace B](BRAID_EXCHANGE_AND_MONODROMY.md).
+
+[The eñe product and Frobenius displacement](ENE_AND_FROBENIUS.md) give two
+ways to compare the full polynomials. The displacement coefficients have
+greatest common divisor 4 for A and 2 for B.
+
+To test what the ordered paths remember, [follow A and then retrace B](BRAID_EXCHANGE_AND_MONODROMY.md).
 Every pair of strands has zero net winding, but the order of their motions
 still shows up in the second-order term of parallel transport.
 
@@ -181,6 +186,7 @@ Only the Python standard library is required.
 
 ```bash
 python -m unittest discover -s tests -v
+python -m doctest -v ENE_AND_FROBENIUS.md
 python scripts/check_finite_claims.py --max-word-length 8 --write-results
 python scripts/check_alexander_closures.py --max-word-length 8 --write-results
 python scripts/run_controlled_braid_sandbox.py --trials 500 --write-results
