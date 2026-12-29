@@ -1,0 +1,106 @@
+{
+  "matched_pair": {
+    "shared": {
+      "signed_letter_counts": {
+        "-2": 4,
+        "-1": 2,
+        "1": 2,
+        "2": 4
+      },
+      "writhe": 0,
+      "endpoint_labels": [
+        1,
+        2,
+        0
+      ],
+      "pair_crossing_sums_01_02_12": [
+        -1,
+        -3,
+        4
+      ],
+      "generator_switches": 7,
+      "determinant": 25
+    },
+    "examples": {
+      "A": {
+        "word": [
+          1,
+          -2,
+          -2,
+          -2,
+          1,
+          -2,
+          -1,
+          2,
+          2,
+          2,
+          -1,
+          2
+        ],
+        "coefficients_low_to_high": [
+          1,
+          -2,
+          3,
+          -4,
+          5,
+          -4,
+          3,
+          -2,
+          1
+        ],
+        "span": 8
+      },
+      "B": {
+        "word": [
+          -1,
+          2,
+          1,
+          -2,
+          -1,
+          2,
+          2,
+          2,
+          1,
+          -2,
+          -2,
+          -2
+        ],
+        "coefficients_low_to_high": [
+          -1,
+          3,
+          -5,
+          7,
+          -5,
+          3,
+          -1
+        ],
+        "span": 6
+      }
+    }
+  },
+  "short_word_audit": {
+    "max_word_length": 8,
+    "signed_words": 87381,
+    "words_with_knot_closure": 46376,
+    "distinct_determinants": 16,
+    "distinct_polynomials": 22,
+    "polynomials_per_determinant": {
+      "1": 1,
+      "3": 2,
+      "5": 2,
+      "7": 2,
+      "9": 1,
+      "11": 1,
+      "13": 2,
+      "15": 2,
+      "17": 2,
+      "21": 1,
+      "23": 1,
+      "25": 1,
+      "27": 1,
+      "35": 1,
+      "37": 1,
+      "45": 1
+    }
+  }
+}
