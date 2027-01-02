@@ -139,6 +139,10 @@ promoted to asymptotic theorems.
 - [BRAID_ZERO_SHOT_COORDINATION_GATE.md](BRAID_ZERO_SHOT_COORDINATION_GATE.md):
   an exact four-action separation of state coverage, private conventions,
   oracle consistency, and bounded test-time protocol adaptation.
+- [Arithmetic linking](ARITHMETIC_LINKING.md) reproduces Dot's census and
+  checks 9,100 Redei triples. [Triple linking and Burau reduction](BURAU_TRIPLE_LINKING.md)
+  derives the exact residue retained at each matrix modulus for pure
+  three-strand braids with zero pairwise linking.
 - [CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md](CIRCULAR_DYSON_PATH_AND_WINDING_BOUNDARY.md):
   endpoint-rank information loss, the circular-Dyson path-LDP boundary, and
   the Brownian-loop winding L2 correction.
